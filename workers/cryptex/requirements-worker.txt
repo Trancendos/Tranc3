@@ -3,7 +3,7 @@ fastapi==0.141.1
 starlette==1.6.0
 uvicorn==0.52.4
 pydantic==2.13.5
-httpx==0.28.1
+httpx==0.29.0
 # Optional engine SDKs (install only if using that engine):
 # pyclamd==0.4.1         # ClamAV client
 # yara-python==4.5.1     # YARA rules engine

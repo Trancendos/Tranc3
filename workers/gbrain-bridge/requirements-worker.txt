@@ -18,7 +18,7 @@ fastapi==0.141.1
 starlette==1.6.0
 uvicorn==0.52.4
 pydantic==2.13.5
-httpx==0.28.1
+httpx==0.29.0
 python-jose[cryptography]==3.5.0
 ecdsa==0.19.2
 pyasn1==0.6.5
