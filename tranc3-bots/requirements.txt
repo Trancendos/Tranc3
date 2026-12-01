@@ -6,7 +6,7 @@
 fastapi==0.141.1
 starlette==1.6.0
 uvicorn[standard]==0.52.4
-httpx==0.28.1
+httpx==0.29.0
 redis==8.1.0
 pydantic==2.13.5
 psutil==7.2.2
