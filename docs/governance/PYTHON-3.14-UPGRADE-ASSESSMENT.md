@@ -128,10 +128,11 @@ to a 93-file sub-package (`aeonmind/python/`), not the FastAPI backend, the 84 P
 ## 2. Dependency compatibility risk
 
 Root `requirements.txt` / `requirements-ai.txt` (installed and verified against in this sandbox —
-see §4) carry the packages most likely to be version-sensitive. Actual installed versions in this
-Python 3.11.15 sandbox, confirmed by `import` + `__version__`:
+see §4) carry the packages most likely to be version-sensitive. The versions below are the
+assessment's Python 3.11.15 sandbox baseline, confirmed by `import` + `__version__`, not a list
+of the pins to install for Stage 1:
 
-| Package | Pinned / installed version | Risk on 3.14 |
+| Package | Version in assessment sandbox | Risk on 3.14 |
 |---|---|---|
 | `numpy` | 2.1.3 | **Likely** — NumPy has shipped 3.13/3.14 wheels within weeks of each CPython GA in recent cycles; 2.1.3 is itself over a year old by the time 3.14 GA'd, so the *currently pinned* version may predate 3.14 wheel availability even if newer 2.x releases have it. Needs a real `pip install numpy==2.1.3` against a 3.14 interpreter to confirm — not assumed here. |
 | `torch` | 2.13.0+cu130 | **Uncertain** — PyTorch has historically lagged new CPython minors by a release cycle or two (e.g. 3.12 support arrived several torch minors after 3.12 GA). 2.13.0 is a recent release, but whether *this exact pin* has a 3.14 wheel is a fact to verify against the real PyPI/download.pytorch.org index, not to assume. |
@@ -354,9 +355,11 @@ about "what does 3.14 support mean" later.
 **Stage 1 — Verify the "uncertain" dependencies against a real 3.14 interpreter.**
 Before touching any Dockerfile, get access to an actual Python 3.14 environment (this sandbox
 only has 3.11) and run `pip install` for each package flagged "uncertain" or "genuine risk" in
-§2 — `qiskit-aer==0.17.2` above all, then `torch==2.13.0`, `psycopg2-binary==2.9.12`,
-`sentencepiece==0.2.1`, and `opentelemetry-exporter-otlp-proto-grpc`/`grpcio`. Record which
-resolve to a prebuilt wheel vs. fall back to source compilation. This is the one step that
+§2 — `qiskit-aer` above all, then `torch`, `psycopg2-binary`, `sentencepiece`, and
+`opentelemetry-exporter-otlp-proto-grpc`/`grpcio`. Use the exact pins from `requirements.txt` and
+`requirements-ai.txt` rather than the sandbox versions in §2, and record the `grpcio` version
+resolved by the exporter. Record which resolve to a prebuilt wheel vs. fall back to source
+compilation. This is the one step that
 converts every "likely/uncertain" judgment in this document from historical-pattern reasoning
 into verified fact, for both this document and the existing `docs/architecture/` one.
 

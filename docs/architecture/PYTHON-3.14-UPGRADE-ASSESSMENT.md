@@ -87,6 +87,11 @@ a macOS or Windows cp314 wheel proves nothing about whether the image builds.
 | (not mentioned at all) | **`duckdb==1.3.0` was a real blocker** — no cp314 wheel at that version; the lowest stable release that has one is **1.4.2**. Affected `analytics-service`, `cache-service`, `storage-service`. |
 | (not mentioned at all) | **`pyyaml==6.0.2` was a real blocker** — 6.0.3 is the patch release that added 3.14 wheels. Affected `infinity-ai`, `swarm-coordinator-service`. |
 
+The wheel results above apply to the exact versions checked. Before Stage 5, check the pins in
+`requirements.txt`, `requirements-ai.txt`, and `tranc3-bots/requirements.txt` separately from
+the worker scan. In particular, recheck `qiskit`, `qiskit-aer`, and the `grpcio` version resolved
+by `opentelemetry-exporter-otlp-proto-grpc` rather than relying on the wheel results above.
+
 The lesson worth keeping: the packages that felt risky (heavy C++/Rust extensions with visible
 maintenance) had all kept pace, and the packages that blocked were mundane ones nobody thought to
 check. Ranking dependency risk by "how complicated does this package feel" produced exactly the
