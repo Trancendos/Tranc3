@@ -476,3 +476,49 @@ class TestDesignPackIsALookupNotAPathBuild:
 
         for slug, rel in _packs_on_disk().items():
             assert (REPO / rel).is_file(), f"{slug} maps to a file that is not there"
+
+
+@pytest.mark.asyncio
+async def test_routing_authority_uses_authenticated_principal(monkeypatch):
+    from types import SimpleNamespace
+
+    from src.townhall import routing_routes
+
+    calls = []
+
+    def route(**kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(to_dict=lambda: kwargs)
+
+    monkeypatch.setattr(
+        routing_routes, "get_routing_registry", lambda: SimpleNamespace(route=route)
+    )
+    body = routing_routes.RouteItemRequest(
+        item_key="CB:card-1", location="Cryptex", reason="Security work", authority="CEO"
+    )
+    result = await routing_routes.route_item(body, {"role": "admin", "sub": "admin-17"})
+    assert result["decision"]["authority"] == "admin-17"
+    assert calls[0]["authority"] == "admin-17"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "principal",
+    [{"role": "admin"}, {"role": "admin", "sub": "  "}, {"role": "user", "sub": "user-1"}],
+)
+async def test_unattributed_or_unauthorised_routing_does_not_write(monkeypatch, principal):
+    from fastapi import HTTPException
+
+    from src.townhall import routing_routes
+
+    monkeypatch.setattr(
+        routing_routes,
+        "get_routing_registry",
+        lambda: type("Registry", (), {"route": lambda self, **kw: pytest.fail("unexpected write")})(),
+    )
+    body = routing_routes.RouteItemRequest(
+        item_key="CB:card-1", location="Cryptex", reason="Security work", authority="CEO"
+    )
+    with pytest.raises(HTTPException) as error:
+        await routing_routes.route_item(body, principal)
+    assert error.value.status_code == 403

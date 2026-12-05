@@ -20,6 +20,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from auth import get_current_user
+from src.townhall.route_auth import actor as _actor
 from src.townhall.route_auth import require_admin as _require_admin
 from src.townhall.routing import EXPORT, REPO, RoutingRefused, get_routing_registry
 
@@ -38,6 +39,7 @@ class RouteItemRequest(BaseModel):
     item_key: str = Field(min_length=1)
     location: str = Field(min_length=1)
     reason: str = Field(min_length=1)
+    # Legacy compatibility only; never use a caller-supplied authority as identity.
     authority: str = Field(min_length=1)
 
 
@@ -82,7 +84,7 @@ async def route_item(
             item_key=body.item_key,
             location=body.location,
             reason=body.reason,
-            authority=body.authority,
+            authority=_actor(current_user),
         )
     except (RoutingRefused, ValueError) as exc:
         raise HTTPException(400, str(exc)) from exc
