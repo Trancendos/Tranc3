@@ -1,4 +1,5 @@
 """Run the existing pip-audit scanner strictly for each selected manifest."""
+
 from __future__ import annotations
 
 import subprocess

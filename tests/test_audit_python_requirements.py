@@ -19,7 +19,9 @@ def test_propagate_scanner_result(tmp_path, monkeypatch, code):
 
     monkeypatch.setattr(subprocess, "run", run)
     assert audit(["requirements.txt"]) == (0 if code == 0 else 1)
-    assert calls == [[sys.executable, "-m", "pip_audit", "--strict", "-r", str(tmp_path / "requirements.txt")]]
+    assert calls == [
+        [sys.executable, "-m", "pip_audit", "--strict", "-r", str(tmp_path / "requirements.txt")]
+    ]
 
 
 def test_all_manifests_checked_even_after_failure(tmp_path, monkeypatch):
