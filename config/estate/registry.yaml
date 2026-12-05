@@ -1,7 +1,7 @@
 # Trancendos Platform Estate Registry
 # PLM-style reference system — immutable TRC-P{priority}-{sequence} IDs
 # Format version: 1.0.0
-# Last updated: 2026-06-05
+# Last updated: 2026-12-05 (The Spark lead_ai corrected to Imfy; see #1429)
 # Source of truth for naming, ports, ownership, and lifecycle status
 #
 # Ref format:  TRC-P{0-3}-{3-digit sequence}
@@ -10,7 +10,7 @@
 # Version:     semver (MAJOR.MINOR.PATCH)
 
 schema_version: "1.0.0"
-generated: "2026-06-05"
+generated: "2026-12-05"
 
 components:
 

@@ -17,7 +17,11 @@ This is a measurement, not a second register. The rules below are the owner's; t
 | registry.yaml Lead AI drift | 0 |
 | Locations with Local Online vs Web unrecorded | 43 |
 
+The span rule (D2) and the three-mode rule (D6) were ruled by the owner on 5 Dec 2026. Both are reported until platform.py implements them.
+
 ## Registry drift
+
+Drift means registry.yaml and platform.py name different sets of Lead AIs for a Location, in either direction, or registry.yaml has no entry.
 
 None.
 
@@ -26,6 +30,8 @@ None.
 - **Cornelius MacIntyre** (Tier 1) is Prime for 12: Infinity, Luminous, Royal Bank of Arcadia, The Citadel, The HIVE, The Lab, The Nexus, The Observatory, The Studio, The Town Hall, Think Tank, Tranquility
 
 ## AIs by tier
+
+The tier shown is the name's entry in `ORCHESTRATION_TIER` (Tier 3 when absent), not a per-seat tier. A name can hold seats at two tiers: Norman Hawkins is The Observatory's Lead AI (Tier 3) and The Spark's Prime (Tier 2), and appears here once, at Tier 2.
 
 | Tier | AI | Leads |
 |---|---|---|

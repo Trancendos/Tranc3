@@ -98,8 +98,8 @@ def build() -> dict:
                 "pillar": e.pillar.value,
                 "lead_ais": lead_ais,
                 "primes": list(e.primes),
-                "agents": [{"name": a.code_name, "sid": a.sid} for a in agents],
-                "bots": [{"name": b.code_name, "nid": b.nid} for b in bots],
+                "agents": [{"name": a.code_name, "sid": a.sid, "tier": 4} for a in agents],
+                "bots": [{"name": b.code_name, "nid": b.nid, "tier": 5} for b in bots],
                 "modes": {
                     "offline": bool(e.offline_mode.strip()),
                     "online": bool(e.online_mode.strip()),
@@ -130,27 +130,34 @@ def build() -> dict:
                 tier_ceiling.append({"location": name, "seat": "prime", "holder": prime})
 
         reg_value = registry.get(name)
-        expected = set(lead_ais) | {e.lead_ai}
+        expected = set(lead_ais)
+        aliases = {e.lead_ai}
         if name == "The Nexus":  # same entity: AID name vs common name, see CLAUDE.md
-            expected.add("The Nexus")
+            aliases.add("The Nexus")
         # registry.yaml abbreviates shared surnames ("Ann, George ... Porter"),
-        # so a bare given name counts when exactly one expected name starts with it.
-        reg_names = {
-            n
-            if n in expected
-            else next(
-                (x for x in expected if x.startswith(n + " ")),
-                n,
-            )
-            for n in _names_in(reg_value)
-        }
-        if reg_value is not None and not reg_names <= expected:
+        # so a bare given name counts only when exactly one expected name starts
+        # with it. Two candidates is ambiguous and stays unresolved, so it shows
+        # as drift instead of being silently matched to whichever came first.
+        reg_names: set[str] = set()
+        for n in _names_in(reg_value):
+            if n in expected or n in aliases:
+                reg_names.add(e.lead_ai if n in aliases and n not in expected else n)
+                continue
+            candidates = [x for x in expected if x.startswith(n + " ")]
+            reg_names.add(candidates[0] if len(candidates) == 1 else n)
+        # Agreement means the same set both ways: a registry entry that is
+        # absent, null, or names only some of a multi-AI Location's leads is
+        # drift, not a match.
+        missing = sorted(expected - reg_names)
+        unexpected = sorted(reg_names - expected - aliases)
+        if reg_value is None or missing or unexpected:
             drift.append(
                 {
                     "location": name,
                     "registry_yaml": reg_value,
                     "platform_py": lead_ais,
-                    "unexpected": sorted(reg_names - expected),
+                    "missing": missing,
+                    "unexpected": unexpected,
                 }
             )
 
@@ -165,8 +172,12 @@ def build() -> dict:
         ],
         "rules": {
             "span": f"{SPAN_AGENTS} Agent + {SPAN_BOTS} Bot types per AI",
+            "span_status": "ruled by the owner 5 Dec 2026 (D2): numbered bots become "
+            "instances of a type; not yet implemented in platform.py, so reported only",
             "tier_ceiling": "a Tier-1 Orchestrator does not hold a Tier-2 Prime seat",
             "modes": "Offline, Local Online and Web per AI",
+            "modes_status": "ruled by the owner 5 Dec 2026 (D6): add Local Online and Web "
+            "fields to every Location; not yet in LocationEntity, so counted as unrecorded",
         },
         "summary": {
             "locations": len(locations),
@@ -213,14 +224,25 @@ def render_md(index: dict) -> str:
         f"| registry.yaml Lead AI drift | {s['registry_drift']} |",
         f"| Locations with Local Online vs Web unrecorded | {s['mode_gap_local_online_vs_web']} |",
         "",
+        "The span rule (D2) and the three-mode rule (D6) were ruled by the owner "
+        "on 5 Dec 2026. Both are reported until platform.py implements them.",
+        "",
         "## Registry drift",
+        "",
+        "Drift means registry.yaml and platform.py name different sets of Lead AIs "
+        "for a Location, in either direction, or registry.yaml has no entry.",
         "",
     ]
     if index["registry_drift"]:
-        lines += ["| Location | registry.yaml | platform.py |", "|---|---|---|"]
+        lines += [
+            "| Location | registry.yaml | platform.py | Missing | Unexpected |",
+            "|---|---|---|---|---|",
+        ]
         for d in index["registry_drift"]:
             lines.append(
-                f"| {d['location']} | {d['registry_yaml']} | {', '.join(d['platform_py'])} |"
+                f"| {d['location']} | {d['registry_yaml'] or '—'} | "
+                f"{', '.join(d['platform_py'])} | {', '.join(d['missing']) or '—'} | "
+                f"{', '.join(d['unexpected']) or '—'} |"
             )
     else:
         lines.append("None.")
@@ -236,6 +258,11 @@ def render_md(index: dict) -> str:
     lines += [
         "",
         "## AIs by tier",
+        "",
+        "The tier shown is the name's entry in `ORCHESTRATION_TIER` (Tier 3 when "
+        "absent), not a per-seat tier. A name can hold seats at two tiers: Norman "
+        "Hawkins is The Observatory's Lead AI (Tier 3) and The Spark's Prime "
+        "(Tier 2), and appears here once, at Tier 2.",
         "",
         "| Tier | AI | Leads |",
         "|---|---|---|",

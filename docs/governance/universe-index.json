@@ -5,8 +5,10 @@
   ],
   "rules": {
     "span": "1 Agent + 3 Bot types per AI",
+    "span_status": "ruled by the owner 5 Dec 2026 (D2): numbered bots become instances of a type; not yet implemented in platform.py, so reported only",
     "tier_ceiling": "a Tier-1 Orchestrator does not hold a Tier-2 Prime seat",
-    "modes": "Offline, Local Online and Web per AI"
+    "modes": "Offline, Local Online and Web per AI",
+    "modes_status": "ruled by the owner 5 Dec 2026 (D6): add Local Online and Web fields to every Location; not yet in LocationEntity, so counted as unrecorded"
   },
   "summary": {
     "locations": 43,
@@ -430,29 +432,35 @@
       "agents": [
         {
           "name": "The Broker",
-          "sid": "SID-APM-01"
+          "sid": "SID-APM-01",
+          "tier": 4
         },
         {
           "name": "The Diplomat",
-          "sid": "SID-APM-02"
+          "sid": "SID-APM-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "GET-Bot",
-          "nid": "NID-APM-01"
+          "nid": "NID-APM-01",
+          "tier": 5
         },
         {
           "name": "POST-Bot",
-          "nid": "NID-APM-02"
+          "nid": "NID-APM-02",
+          "tier": 5
         },
         {
           "name": "PUT-Bot",
-          "nid": "NID-APM-03"
+          "nid": "NID-APM-03",
+          "tier": 5
         },
         {
           "name": "DELETE-Bot",
-          "nid": "NID-APM-04"
+          "nid": "NID-APM-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -483,29 +491,35 @@
       "agents": [
         {
           "name": "Forum-Mod",
-          "sid": "SID-ARC-01"
+          "sid": "SID-ARC-01",
+          "tier": 4
         },
         {
           "name": "Campaign-Mgr",
-          "sid": "SID-ARC-02"
+          "sid": "SID-ARC-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Mail-Sorter-Bot",
-          "nid": "NID-ARC-01"
+          "nid": "NID-ARC-01",
+          "tier": 5
         },
         {
           "name": "Thread-Pumper-Bot",
-          "nid": "NID-ARC-02"
+          "nid": "NID-ARC-02",
+          "tier": 5
         },
         {
           "name": "UI-Renderer-Bot",
-          "nid": "NID-ARC-03"
+          "nid": "NID-ARC-03",
+          "tier": 5
         },
         {
           "name": "Cache-Fetch-Bot",
-          "nid": "NID-ARC-04"
+          "nid": "NID-ARC-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -540,61 +554,75 @@
       "agents": [
         {
           "name": "The Speculator-C",
-          "sid": "SID-AEX-01"
+          "sid": "SID-AEX-01",
+          "tier": 4
         },
         {
           "name": "The Trader-C",
-          "sid": "SID-AEX-02"
+          "sid": "SID-AEX-02",
+          "tier": 4
         },
         {
           "name": "The Speculator-A",
-          "sid": "SID-AEX-03"
+          "sid": "SID-AEX-03",
+          "tier": 4
         },
         {
           "name": "The Trader-A",
-          "sid": "SID-AEX-04"
+          "sid": "SID-AEX-04",
+          "tier": 4
         },
         {
           "name": "The Speculator-G",
-          "sid": "SID-AEX-05"
+          "sid": "SID-AEX-05",
+          "tier": 4
         },
         {
           "name": "The Trader-G",
-          "sid": "SID-AEX-06"
+          "sid": "SID-AEX-06",
+          "tier": 4
         },
         {
           "name": "The Speculator-E",
-          "sid": "SID-AEX-07"
+          "sid": "SID-AEX-07",
+          "tier": 4
         },
         {
           "name": "The Trader-E",
-          "sid": "SID-AEX-08"
+          "sid": "SID-AEX-08",
+          "tier": 4
         },
         {
           "name": "The Speculator-J",
-          "sid": "SID-AEX-09"
+          "sid": "SID-AEX-09",
+          "tier": 4
         },
         {
           "name": "The Trader-J",
-          "sid": "SID-AEX-10"
+          "sid": "SID-AEX-10",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Bidder-Bot",
-          "nid": "NID-AEX-01"
+          "nid": "NID-AEX-01",
+          "tier": 5
         },
         {
           "name": "Asker-Bot",
-          "nid": "NID-AEX-02"
+          "nid": "NID-AEX-02",
+          "tier": 5
         },
         {
           "name": "Miner-Bot",
-          "nid": "NID-AEX-03"
+          "nid": "NID-AEX-03",
+          "tier": 5
         },
         {
           "name": "Harvester-Bot",
-          "nid": "NID-AEX-04"
+          "nid": "NID-AEX-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -625,29 +653,35 @@
       "agents": [
         {
           "name": "The Timekeeper",
-          "sid": "SID-CHR-01"
+          "sid": "SID-CHR-01",
+          "tier": 4
         },
         {
           "name": "The Time-Weaver",
-          "sid": "SID-CHR-02"
+          "sid": "SID-CHR-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Tick-Bot",
-          "nid": "NID-CHR-01"
+          "nid": "NID-CHR-01",
+          "tier": 5
         },
         {
           "name": "Tock-Bot",
-          "nid": "NID-CHR-02"
+          "nid": "NID-CHR-02",
+          "tier": 5
         },
         {
           "name": "Pendulum-Bot",
-          "nid": "NID-CHR-03"
+          "nid": "NID-CHR-03",
+          "tier": 5
         },
         {
           "name": "Sandglass-Bot",
-          "nid": "NID-CHR-04"
+          "nid": "NID-CHR-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -678,29 +712,35 @@
       "agents": [
         {
           "name": "The Shield",
-          "sid": "SID-CRX-01"
+          "sid": "SID-CRX-01",
+          "tier": 4
         },
         {
           "name": "The Spear",
-          "sid": "SID-CRX-02"
+          "sid": "SID-CRX-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Blocker-Bot",
-          "nid": "NID-CRX-01"
+          "nid": "NID-CRX-01",
+          "tier": 5
         },
         {
           "name": "Trace-Bot",
-          "nid": "NID-CRX-02"
+          "nid": "NID-CRX-02",
+          "tier": 5
         },
         {
           "name": "Patcher-Bot",
-          "nid": "NID-CRX-03"
+          "nid": "NID-CRX-03",
+          "tier": 5
         },
         {
           "name": "Honeypot-Bot",
-          "nid": "NID-CRX-04"
+          "nid": "NID-CRX-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -731,29 +771,35 @@
       "agents": [
         {
           "name": "The Foreman",
-          "sid": "SID-DEV-01"
+          "sid": "SID-DEV-01",
+          "tier": 4
         },
         {
           "name": "The Dispatcher",
-          "sid": "SID-DEV-02"
+          "sid": "SID-DEV-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Crane-Bot",
-          "nid": "NID-DEV-01"
+          "nid": "NID-DEV-01",
+          "tier": 5
         },
         {
           "name": "Wrench-Bot",
-          "nid": "NID-DEV-02"
+          "nid": "NID-DEV-02",
+          "tier": 5
         },
         {
           "name": "Gear-Bot",
-          "nid": "NID-DEV-03"
+          "nid": "NID-DEV-03",
+          "tier": 5
         },
         {
           "name": "Belt-Bot",
-          "nid": "NID-DEV-04"
+          "nid": "NID-DEV-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -784,29 +830,35 @@
       "agents": [
         {
           "name": "The Filer",
-          "sid": "SID-DOC-01"
+          "sid": "SID-DOC-01",
+          "tier": 4
         },
         {
           "name": "The Tagger",
-          "sid": "SID-DOC-02"
+          "sid": "SID-DOC-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Scanner-Bot",
-          "nid": "NID-DOC-01"
+          "nid": "NID-DOC-01",
+          "tier": 5
         },
         {
           "name": "Stapler-Bot",
-          "nid": "NID-DOC-02"
+          "nid": "NID-DOC-02",
+          "tier": 5
         },
         {
           "name": "Folder-Bot",
-          "nid": "NID-DOC-03"
+          "nid": "NID-DOC-03",
+          "tier": 5
         },
         {
           "name": "Shredder-Bot",
-          "nid": "NID-DOC-04"
+          "nid": "NID-DOC-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -837,29 +889,35 @@
       "agents": [
         {
           "name": "The Tailor",
-          "sid": "SID-FAB-01"
+          "sid": "SID-FAB-01",
+          "tier": 4
         },
         {
           "name": "The Weaver",
-          "sid": "SID-FAB-02"
+          "sid": "SID-FAB-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Pixel-Pusher-Bot",
-          "nid": "NID-FAB-01"
+          "nid": "NID-FAB-01",
+          "tier": 5
         },
         {
           "name": "Hex-Code-Bot",
-          "nid": "NID-FAB-02"
+          "nid": "NID-FAB-02",
+          "tier": 5
         },
         {
           "name": "Font-Fetcher-Bot",
-          "nid": "NID-FAB-03"
+          "nid": "NID-FAB-03",
+          "tier": 5
         },
         {
           "name": "Padding-Bot",
-          "nid": "NID-FAB-04"
+          "nid": "NID-FAB-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -890,29 +948,35 @@
       "agents": [
         {
           "name": "The Counselor",
-          "sid": "SID-IMD-01"
+          "sid": "SID-IMD-01",
+          "tier": 4
         },
         {
           "name": "The Listener",
-          "sid": "SID-IMD-02"
+          "sid": "SID-IMD-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Journal-Bot",
-          "nid": "NID-IMD-01"
+          "nid": "NID-IMD-01",
+          "tier": 5
         },
         {
           "name": "Mood-Bot",
-          "nid": "NID-IMD-02"
+          "nid": "NID-IMD-02",
+          "tier": 5
         },
         {
           "name": "Reflect-Bot",
-          "nid": "NID-IMD-03"
+          "nid": "NID-IMD-03",
+          "tier": 5
         },
         {
           "name": "Soothe-Bot",
-          "nid": "NID-IMD-04"
+          "nid": "NID-IMD-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -943,29 +1007,35 @@
       "agents": [
         {
           "name": "The Alchemist",
-          "sid": "SID-IMG-01"
+          "sid": "SID-IMG-01",
+          "tier": 4
         },
         {
           "name": "The Architect",
-          "sid": "SID-IMG-02"
+          "sid": "SID-IMG-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Mixer-Bot",
-          "nid": "NID-IMG-01"
+          "nid": "NID-IMG-01",
+          "tier": 5
         },
         {
           "name": "Blender-Bot",
-          "nid": "NID-IMG-02"
+          "nid": "NID-IMG-02",
+          "tier": 5
         },
         {
           "name": "Welder-Bot",
-          "nid": "NID-IMG-03"
+          "nid": "NID-IMG-03",
+          "tier": 5
         },
         {
           "name": "Polisher-Bot",
-          "nid": "NID-IMG-04"
+          "nid": "NID-IMG-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -997,37 +1067,45 @@
       "agents": [
         {
           "name": "The Gatekeeper",
-          "sid": "SID-INF-01"
+          "sid": "SID-INF-01",
+          "tier": 4
         },
         {
           "name": "The Bouncer",
-          "sid": "SID-INF-02"
+          "sid": "SID-INF-02",
+          "tier": 4
         },
         {
           "name": "The Seer",
-          "sid": "SID-INF-03"
+          "sid": "SID-INF-03",
+          "tier": 4
         },
         {
           "name": "The Cartographer",
-          "sid": "SID-INF-04"
+          "sid": "SID-INF-04",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Token-Minter-Bot",
-          "nid": "NID-INF-01"
+          "nid": "NID-INF-01",
+          "tier": 5
         },
         {
           "name": "Auth-Check-Bot",
-          "nid": "NID-INF-02"
+          "nid": "NID-INF-02",
+          "tier": 5
         },
         {
           "name": "Key-Gen-Bot",
-          "nid": "NID-INF-03"
+          "nid": "NID-INF-03",
+          "tier": 5
         },
         {
           "name": "Sentry-Bot",
-          "nid": "NID-INF-04"
+          "nid": "NID-INF-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1058,29 +1136,35 @@
       "agents": [
         {
           "name": "Synapse",
-          "sid": "SID-LUM-01"
+          "sid": "SID-LUM-01",
+          "tier": 4
         },
         {
           "name": "Cortex",
-          "sid": "SID-LUM-02"
+          "sid": "SID-LUM-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Neuron-1-Bot",
-          "nid": "NID-LUM-01"
+          "nid": "NID-LUM-01",
+          "tier": 5
         },
         {
           "name": "Neuron-2-Bot",
-          "nid": "NID-LUM-02"
+          "nid": "NID-LUM-02",
+          "tier": 5
         },
         {
           "name": "Dendrite-Bot",
-          "nid": "NID-LUM-03"
+          "nid": "NID-LUM-03",
+          "tier": 5
         },
         {
           "name": "Axon-Bot",
-          "nid": "NID-LUM-04"
+          "nid": "NID-LUM-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1111,29 +1195,35 @@
       "agents": [
         {
           "name": "The Tuner",
-          "sid": "SID-RES-01"
+          "sid": "SID-RES-01",
+          "tier": 4
         },
         {
           "name": "The Balancer",
-          "sid": "SID-RES-02"
+          "sid": "SID-RES-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Frequency-Bot",
-          "nid": "NID-RES-01"
+          "nid": "NID-RES-01",
+          "tier": 5
         },
         {
           "name": "Wave-Bot",
-          "nid": "NID-RES-02"
+          "nid": "NID-RES-02",
+          "tier": 5
         },
         {
           "name": "Pitch-Bot",
-          "nid": "NID-RES-03"
+          "nid": "NID-RES-03",
+          "tier": 5
         },
         {
           "name": "Harmonic-Bot",
-          "nid": "NID-RES-04"
+          "nid": "NID-RES-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1164,29 +1254,35 @@
       "agents": [
         {
           "name": "The Treasurer",
-          "sid": "SID-RBA-01"
+          "sid": "SID-RBA-01",
+          "tier": 4
         },
         {
           "name": "The Actuary",
-          "sid": "SID-RBA-02"
+          "sid": "SID-RBA-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Ledger-Bot",
-          "nid": "NID-RBA-01"
+          "nid": "NID-RBA-01",
+          "tier": 5
         },
         {
           "name": "Coin-Bot",
-          "nid": "NID-RBA-02"
+          "nid": "NID-RBA-02",
+          "tier": 5
         },
         {
           "name": "Ticker-Bot",
-          "nid": "NID-RBA-03"
+          "nid": "NID-RBA-03",
+          "tier": 5
         },
         {
           "name": "Receipt-Bot",
-          "nid": "NID-RBA-04"
+          "nid": "NID-RBA-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1217,29 +1313,35 @@
       "agents": [
         {
           "name": "The Retoucher",
-          "sid": "SID-SPS-01"
+          "sid": "SID-SPS-01",
+          "tier": 4
         },
         {
           "name": "Prompt-Smith",
-          "sid": "SID-SPS-02"
+          "sid": "SID-SPS-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Aperture-Bot",
-          "nid": "NID-SPS-01"
+          "nid": "NID-SPS-01",
+          "tier": 5
         },
         {
           "name": "Shutter-Bot",
-          "nid": "NID-SPS-02"
+          "nid": "NID-SPS-02",
+          "tier": 5
         },
         {
           "name": "Flash-Bot",
-          "nid": "NID-SPS-03"
+          "nid": "NID-SPS-03",
+          "tier": 5
         },
         {
           "name": "Lens-Bot",
-          "nid": "NID-SPS-04"
+          "nid": "NID-SPS-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1270,29 +1372,35 @@
       "agents": [
         {
           "name": "The Spy",
-          "sid": "SID-DUT-01"
+          "sid": "SID-DUT-01",
+          "tier": 4
         },
         {
           "name": "The Oracle",
-          "sid": "SID-DUT-02"
+          "sid": "SID-DUT-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Scraper-Bot",
-          "nid": "NID-DUT-01"
+          "nid": "NID-DUT-01",
+          "tier": 5
         },
         {
           "name": "Parser-Bot",
-          "nid": "NID-DUT-02"
+          "nid": "NID-DUT-02",
+          "tier": 5
         },
         {
           "name": "Crawler-Bot",
-          "nid": "NID-DUT-03"
+          "nid": "NID-DUT-03",
+          "tier": 5
         },
         {
           "name": "Whisper-Bot",
-          "nid": "NID-DUT-04"
+          "nid": "NID-DUT-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1324,37 +1432,45 @@
       "agents": [
         {
           "name": "The Director-B",
-          "sid": "SID-TKG-01"
+          "sid": "SID-TKG-01",
+          "tier": 4
         },
         {
           "name": "The Editor-B",
-          "sid": "SID-TKG-02"
+          "sid": "SID-TKG-02",
+          "tier": 4
         },
         {
           "name": "The Director-S",
-          "sid": "SID-TKG-03"
+          "sid": "SID-TKG-03",
+          "tier": 4
         },
         {
           "name": "The Editor-S",
-          "sid": "SID-TKG-04"
+          "sid": "SID-TKG-04",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Cutter-Bot",
-          "nid": "NID-TKG-01"
+          "nid": "NID-TKG-01",
+          "tier": 5
         },
         {
           "name": "Splicer-Bot",
-          "nid": "NID-TKG-02"
+          "nid": "NID-TKG-02",
+          "tier": 5
         },
         {
           "name": "Renderer-Bot",
-          "nid": "NID-TKG-03"
+          "nid": "NID-TKG-03",
+          "tier": 5
         },
         {
           "name": "Scrubber-Bot",
-          "nid": "NID-TKG-04"
+          "nid": "NID-TKG-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1385,29 +1501,35 @@
       "agents": [
         {
           "name": "The Tutor",
-          "sid": "SID-ACA-01"
+          "sid": "SID-ACA-01",
+          "tier": 4
         },
         {
           "name": "The Proctor",
-          "sid": "SID-ACA-02"
+          "sid": "SID-ACA-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Chalk-Bot",
-          "nid": "NID-ACA-01"
+          "nid": "NID-ACA-01",
+          "tier": 5
         },
         {
           "name": "Board-Bot",
-          "nid": "NID-ACA-02"
+          "nid": "NID-ACA-02",
+          "tier": 5
         },
         {
           "name": "Eraser-Bot",
-          "nid": "NID-ACA-03"
+          "nid": "NID-ACA-03",
+          "tier": 5
         },
         {
           "name": "Bell-Bot",
-          "nid": "NID-ACA-04"
+          "nid": "NID-ACA-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1438,29 +1560,35 @@
       "agents": [
         {
           "name": "The Librarian",
-          "sid": "SID-ART-01"
+          "sid": "SID-ART-01",
+          "tier": 4
         },
         {
           "name": "The Archivist",
-          "sid": "SID-ART-02"
+          "sid": "SID-ART-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Packer-Bot",
-          "nid": "NID-ART-01"
+          "nid": "NID-ART-01",
+          "tier": 5
         },
         {
           "name": "Unpacker-Bot",
-          "nid": "NID-ART-02"
+          "nid": "NID-ART-02",
+          "tier": 5
         },
         {
           "name": "Checksum-Bot",
-          "nid": "NID-ART-03"
+          "nid": "NID-ART-03",
+          "tier": 5
         },
         {
           "name": "Versioner-Bot",
-          "nid": "NID-ART-04"
+          "nid": "NID-ART-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1491,29 +1619,35 @@
       "agents": [
         {
           "name": "The Undertaker",
-          "sid": "SID-BSM-01"
+          "sid": "SID-BSM-01",
+          "tier": 4
         },
         {
           "name": "The Miner",
-          "sid": "SID-BSM-02"
+          "sid": "SID-BSM-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Compressor-Bot",
-          "nid": "NID-BSM-01"
+          "nid": "NID-BSM-01",
+          "tier": 5
         },
         {
           "name": "Extractor-Bot",
-          "nid": "NID-BSM-02"
+          "nid": "NID-BSM-02",
+          "tier": 5
         },
         {
           "name": "Dust-Bunny-Bot",
-          "nid": "NID-BSM-03"
+          "nid": "NID-BSM-03",
+          "tier": 5
         },
         {
           "name": "Mothball-Bot",
-          "nid": "NID-BSM-04"
+          "nid": "NID-BSM-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1545,37 +1679,45 @@
       "agents": [
         {
           "name": "The March Hare",
-          "sid": "SID-TCP-01"
+          "sid": "SID-TCP-01",
+          "tier": 4
         },
         {
           "name": "The Dormouse",
-          "sid": "SID-TCP-02"
+          "sid": "SID-TCP-02",
+          "tier": 4
         },
         {
           "name": "The White Rabbit",
-          "sid": "SID-TCP-03"
+          "sid": "SID-TCP-03",
+          "tier": 4
         },
         {
           "name": "The Looking-Glass",
-          "sid": "SID-TCP-04"
+          "sid": "SID-TCP-04",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Teapot-Bot",
-          "nid": "NID-TCP-01"
+          "nid": "NID-TCP-01",
+          "tier": 5
         },
         {
           "name": "Pocket-Watch-Bot",
-          "nid": "NID-TCP-02"
+          "nid": "NID-TCP-02",
+          "tier": 5
         },
         {
           "name": "Sugar-Cube-Bot",
-          "nid": "NID-TCP-03"
+          "nid": "NID-TCP-03",
+          "tier": 5
         },
         {
           "name": "Jam-Tart-Bot",
-          "nid": "NID-TCP-04"
+          "nid": "NID-TCP-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1606,29 +1748,35 @@
       "agents": [
         {
           "name": "The General",
-          "sid": "SID-CTL-01"
+          "sid": "SID-CTL-01",
+          "tier": 4
         },
         {
           "name": "The Tactician",
-          "sid": "SID-CTL-02"
+          "sid": "SID-CTL-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Map-Bot",
-          "nid": "NID-CTL-01"
+          "nid": "NID-CTL-01",
+          "tier": 5
         },
         {
           "name": "Compass-Bot",
-          "nid": "NID-CTL-02"
+          "nid": "NID-CTL-02",
+          "tier": 5
         },
         {
           "name": "Clock-Bot",
-          "nid": "NID-CTL-03"
+          "nid": "NID-CTL-03",
+          "tier": 5
         },
         {
           "name": "Radio-Bot",
-          "nid": "NID-CTL-04"
+          "nid": "NID-CTL-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1659,29 +1807,35 @@
       "agents": [
         {
           "name": "The Flow-Weaver",
-          "sid": "SID-DGR-01"
+          "sid": "SID-DGR-01",
+          "tier": 4
         },
         {
           "name": "Event-Broker",
-          "sid": "SID-DGR-02"
+          "sid": "SID-DGR-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Trigger-Bot",
-          "nid": "NID-DGR-01"
+          "nid": "NID-DGR-01",
+          "tier": 5
         },
         {
           "name": "Action-Bot",
-          "nid": "NID-DGR-02"
+          "nid": "NID-DGR-02",
+          "tier": 5
         },
         {
           "name": "Condition-Bot",
-          "nid": "NID-DGR-03"
+          "nid": "NID-DGR-03",
+          "tier": 5
         },
         {
           "name": "Loop-Bot",
-          "nid": "NID-DGR-04"
+          "nid": "NID-DGR-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1712,29 +1866,35 @@
       "agents": [
         {
           "name": "Swarm-Leader",
-          "sid": "SID-HVE-01"
+          "sid": "SID-HVE-01",
+          "tier": 4
         },
         {
           "name": "Hive-Mind",
-          "sid": "SID-HVE-02"
+          "sid": "SID-HVE-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Worker-Bee-Bot",
-          "nid": "NID-HVE-01"
+          "nid": "NID-HVE-01",
+          "tier": 5
         },
         {
           "name": "Drone-7-Bot",
-          "nid": "NID-HVE-02"
+          "nid": "NID-HVE-02",
+          "tier": 5
         },
         {
           "name": "Nectar-Fetch-Bot",
-          "nid": "NID-HVE-03"
+          "nid": "NID-HVE-03",
+          "tier": 5
         },
         {
           "name": "Comb-Builder-Bot",
-          "nid": "NID-HVE-04"
+          "nid": "NID-HVE-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1765,29 +1925,35 @@
       "agents": [
         {
           "name": "The Jailer",
-          "sid": "SID-ICB-01"
+          "sid": "SID-ICB-01",
+          "tier": 4
         },
         {
           "name": "The Interrogator",
-          "sid": "SID-ICB-02"
+          "sid": "SID-ICB-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Frostbite-Bot",
-          "nid": "NID-ICB-01"
+          "nid": "NID-ICB-01",
+          "tier": 5
         },
         {
           "name": "Icicle-Bot",
-          "nid": "NID-ICB-02"
+          "nid": "NID-ICB-02",
+          "tier": 5
         },
         {
           "name": "Glacier-Bot",
-          "nid": "NID-ICB-03"
+          "nid": "NID-ICB-03",
+          "tier": 5
         },
         {
           "name": "Permafrost-Bot",
-          "nid": "NID-ICB-04"
+          "nid": "NID-ICB-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1819,37 +1985,45 @@
       "agents": [
         {
           "name": "The Hounds",
-          "sid": "SID-LAB-01"
+          "sid": "SID-LAB-01",
+          "tier": 4
         },
         {
           "name": "Syntax-Sage",
-          "sid": "SID-LAB-02"
+          "sid": "SID-LAB-02",
+          "tier": 4
         },
         {
           "name": "The Root-Causer",
-          "sid": "SID-LAB-03"
+          "sid": "SID-LAB-03",
+          "tier": 4
         },
         {
           "name": "The Patch-Weaver",
-          "sid": "SID-LAB-04"
+          "sid": "SID-LAB-04",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Lint-Bot",
-          "nid": "NID-LAB-01"
+          "nid": "NID-LAB-01",
+          "tier": 5
         },
         {
           "name": "Compile-Bot",
-          "nid": "NID-LAB-02"
+          "nid": "NID-LAB-02",
+          "tier": 5
         },
         {
           "name": "Debug-Bot",
-          "nid": "NID-LAB-03"
+          "nid": "NID-LAB-03",
+          "tier": 5
         },
         {
           "name": "Test-Bot",
-          "nid": "NID-LAB-04"
+          "nid": "NID-LAB-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1880,29 +2054,35 @@
       "agents": [
         {
           "name": "The Curator",
-          "sid": "SID-LIB-01"
+          "sid": "SID-LIB-01",
+          "tier": 4
         },
         {
           "name": "The Indexer",
-          "sid": "SID-LIB-02"
+          "sid": "SID-LIB-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Page-Bot",
-          "nid": "NID-LIB-01"
+          "nid": "NID-LIB-01",
+          "tier": 5
         },
         {
           "name": "Bookmark-Bot",
-          "nid": "NID-LIB-02"
+          "nid": "NID-LIB-02",
+          "tier": 5
         },
         {
           "name": "Spine-Bot",
-          "nid": "NID-LIB-03"
+          "nid": "NID-LIB-03",
+          "tier": 5
         },
         {
           "name": "Dust-Jacket-Bot",
-          "nid": "NID-LIB-04"
+          "nid": "NID-LIB-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1933,29 +2113,35 @@
       "agents": [
         {
           "name": "The Minter",
-          "sid": "SID-LTH-01"
+          "sid": "SID-LTH-01",
+          "tier": 4
         },
         {
           "name": "The Stamper",
-          "sid": "SID-LTH-02"
+          "sid": "SID-LTH-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Seal-Bot",
-          "nid": "NID-LTH-01"
+          "nid": "NID-LTH-01",
+          "tier": 5
         },
         {
           "name": "Wax-Bot",
-          "nid": "NID-LTH-02"
+          "nid": "NID-LTH-02",
+          "tier": 5
         },
         {
           "name": "Signet-Bot",
-          "nid": "NID-LTH-03"
+          "nid": "NID-LTH-03",
+          "tier": 5
         },
         {
           "name": "Seal-Stamp-Bot",
-          "nid": "NID-LTH-04"
+          "nid": "NID-LTH-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -1986,29 +2172,35 @@
       "agents": [
         {
           "name": "Pathfinder",
-          "sid": "SID-NXS-01"
+          "sid": "SID-NXS-01",
+          "tier": 4
         },
         {
           "name": "Omni-Router",
-          "sid": "SID-NXS-02"
+          "sid": "SID-NXS-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Ping-Bot",
-          "nid": "NID-NXS-01"
+          "nid": "NID-NXS-01",
+          "tier": 5
         },
         {
           "name": "Ack-Bot",
-          "nid": "NID-NXS-02"
+          "nid": "NID-NXS-02",
+          "tier": 5
         },
         {
           "name": "Syn-Bot",
-          "nid": "NID-NXS-03"
+          "nid": "NID-NXS-03",
+          "tier": 5
         },
         {
           "name": "Fin-Bot",
-          "nid": "NID-NXS-04"
+          "nid": "NID-NXS-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2039,29 +2231,35 @@
       "agents": [
         {
           "name": "The Watcher",
-          "sid": "SID-OBS-01"
+          "sid": "SID-OBS-01",
+          "tier": 4
         },
         {
           "name": "The Scribe",
-          "sid": "SID-OBS-02"
+          "sid": "SID-OBS-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Log-Alpha-Bot",
-          "nid": "NID-OBS-01"
+          "nid": "NID-OBS-01",
+          "tier": 5
         },
         {
           "name": "Log-Beta-Bot",
-          "nid": "NID-OBS-02"
+          "nid": "NID-OBS-02",
+          "tier": 5
         },
         {
           "name": "Tracer-Bot",
-          "nid": "NID-OBS-03"
+          "nid": "NID-OBS-03",
+          "tier": 5
         },
         {
           "name": "Timestamp-Bot",
-          "nid": "NID-OBS-04"
+          "nid": "NID-OBS-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2092,29 +2290,35 @@
       "agents": [
         {
           "name": "The Matchmaker",
-          "sid": "SID-SPK-01"
+          "sid": "SID-SPK-01",
+          "tier": 4
         },
         {
           "name": "The Router",
-          "sid": "SID-SPK-02"
+          "sid": "SID-SPK-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Spark-1-Bot",
-          "nid": "NID-SPK-01"
+          "nid": "NID-SPK-01",
+          "tier": 5
         },
         {
           "name": "Spark-2-Bot",
-          "nid": "NID-SPK-02"
+          "nid": "NID-SPK-02",
+          "tier": 5
         },
         {
           "name": "Linker-Bot",
-          "nid": "NID-SPK-03"
+          "nid": "NID-SPK-03",
+          "tier": 5
         },
         {
           "name": "Pinger-Bot",
-          "nid": "NID-SPK-04"
+          "nid": "NID-SPK-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2145,29 +2349,35 @@
       "agents": [
         {
           "name": "The Conductor",
-          "sid": "SID-STD-01"
+          "sid": "SID-STD-01",
+          "tier": 4
         },
         {
           "name": "The Muse",
-          "sid": "SID-STD-02"
+          "sid": "SID-STD-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Palette-Bot",
-          "nid": "NID-STD-01"
+          "nid": "NID-STD-01",
+          "tier": 5
         },
         {
           "name": "Easel-Bot",
-          "nid": "NID-STD-02"
+          "nid": "NID-STD-02",
+          "tier": 5
         },
         {
           "name": "Clay-Bot",
-          "nid": "NID-STD-03"
+          "nid": "NID-STD-03",
+          "tier": 5
         },
         {
           "name": "Layout-Bot",
-          "nid": "NID-STD-04"
+          "nid": "NID-STD-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2198,29 +2408,35 @@
       "agents": [
         {
           "name": "The Auditor",
-          "sid": "SID-TWH-01"
+          "sid": "SID-TWH-01",
+          "tier": 4
         },
         {
           "name": "The Bailiff",
-          "sid": "SID-TWH-02"
+          "sid": "SID-TWH-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Gavel-Bot",
-          "nid": "NID-TWH-01"
+          "nid": "NID-TWH-01",
+          "tier": 5
         },
         {
           "name": "Scroll-Bot",
-          "nid": "NID-TWH-02"
+          "nid": "NID-TWH-02",
+          "tier": 5
         },
         {
           "name": "Red-Tape-Bot",
-          "nid": "NID-TWH-03"
+          "nid": "NID-TWH-03",
+          "tier": 5
         },
         {
           "name": "Stamp-Bot",
-          "nid": "NID-TWH-04"
+          "nid": "NID-TWH-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2251,29 +2467,35 @@
       "agents": [
         {
           "name": "Crypt-Keeper",
-          "sid": "SID-VOI-01"
+          "sid": "SID-VOI-01",
+          "tier": 4
         },
         {
           "name": "The Silencer",
-          "sid": "SID-VOI-02"
+          "sid": "SID-VOI-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Hash-Bot",
-          "nid": "NID-VOI-01"
+          "nid": "NID-VOI-01",
+          "tier": 5
         },
         {
           "name": "Salt-Bot",
-          "nid": "NID-VOI-02"
+          "nid": "NID-VOI-02",
+          "tier": 5
         },
         {
           "name": "Cipher-Bot",
-          "nid": "NID-VOI-03"
+          "nid": "NID-VOI-03",
+          "tier": 5
         },
         {
           "name": "Padlock-Bot",
-          "nid": "NID-VOI-04"
+          "nid": "NID-VOI-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2304,29 +2526,35 @@
       "agents": [
         {
           "name": "The Warden",
-          "sid": "SID-WTP-01"
+          "sid": "SID-WTP-01",
+          "tier": 4
         },
         {
           "name": "The Inspector",
-          "sid": "SID-WTP-02"
+          "sid": "SID-WTP-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Scan-Bot",
-          "nid": "NID-WTP-01"
+          "nid": "NID-WTP-01",
+          "tier": 5
         },
         {
           "name": "Sniffer-Bot",
-          "nid": "NID-WTP-02"
+          "nid": "NID-WTP-02",
+          "tier": 5
         },
         {
           "name": "Beam-Bot",
-          "nid": "NID-WTP-03"
+          "nid": "NID-WTP-03",
+          "tier": 5
         },
         {
           "name": "Portal-Bot",
-          "nid": "NID-WTP-04"
+          "nid": "NID-WTP-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2357,29 +2585,35 @@
       "agents": [
         {
           "name": "Branch-Manager",
-          "sid": "SID-WRK-01"
+          "sid": "SID-WRK-01",
+          "tier": 4
         },
         {
           "name": "Merge-Master",
-          "sid": "SID-WRK-02"
+          "sid": "SID-WRK-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Commit-Bot",
-          "nid": "NID-WRK-01"
+          "nid": "NID-WRK-01",
+          "tier": 5
         },
         {
           "name": "Push-Bot",
-          "nid": "NID-WRK-02"
+          "nid": "NID-WRK-02",
+          "tier": 5
         },
         {
           "name": "Pull-Bot",
-          "nid": "NID-WRK-03"
+          "nid": "NID-WRK-03",
+          "tier": 5
         },
         {
           "name": "Clone-Bot",
-          "nid": "NID-WRK-04"
+          "nid": "NID-WRK-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2410,29 +2644,35 @@
       "agents": [
         {
           "name": "The Professor",
-          "sid": "SID-TNK-01"
+          "sid": "SID-TNK-01",
+          "tier": 4
         },
         {
           "name": "The Visionary",
-          "sid": "SID-TNK-02"
+          "sid": "SID-TNK-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Beaker-Bot",
-          "nid": "NID-TNK-01"
+          "nid": "NID-TNK-01",
+          "tier": 5
         },
         {
           "name": "Bunsen-Bot",
-          "nid": "NID-TNK-02"
+          "nid": "NID-TNK-02",
+          "tier": 5
         },
         {
           "name": "Pipette-Bot",
-          "nid": "NID-TNK-03"
+          "nid": "NID-TNK-03",
+          "tier": 5
         },
         {
           "name": "Petri-Bot",
-          "nid": "NID-TNK-04"
+          "nid": "NID-TNK-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2463,29 +2703,35 @@
       "agents": [
         {
           "name": "Mesh-Weaver",
-          "sid": "SID-TFL-01"
+          "sid": "SID-TFL-01",
+          "tier": 4
         },
         {
           "name": "The Physicist",
-          "sid": "SID-TFL-02"
+          "sid": "SID-TFL-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Voxel-1-Bot",
-          "nid": "NID-TFL-01"
+          "nid": "NID-TFL-01",
+          "tier": 5
         },
         {
           "name": "Collider-Bot",
-          "nid": "NID-TFL-02"
+          "nid": "NID-TFL-02",
+          "tier": 5
         },
         {
           "name": "Ray-Tracer-Bot",
-          "nid": "NID-TFL-03"
+          "nid": "NID-TFL-03",
+          "tier": 5
         },
         {
           "name": "Sprite-Bot",
-          "nid": "NID-TFL-04"
+          "nid": "NID-TFL-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2516,29 +2762,35 @@
       "agents": [
         {
           "name": "The Guide",
-          "sid": "SID-TRQ-01"
+          "sid": "SID-TRQ-01",
+          "tier": 4
         },
         {
           "name": "The Healer",
-          "sid": "SID-TRQ-02"
+          "sid": "SID-TRQ-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Breath-Bot",
-          "nid": "NID-TRQ-01"
+          "nid": "NID-TRQ-01",
+          "tier": 5
         },
         {
           "name": "Pulse-Bot",
-          "nid": "NID-TRQ-02"
+          "nid": "NID-TRQ-02",
+          "tier": 5
         },
         {
           "name": "Calm-Bot",
-          "nid": "NID-TRQ-03"
+          "nid": "NID-TRQ-03",
+          "tier": 5
         },
         {
           "name": "Aura-Bot",
-          "nid": "NID-TRQ-04"
+          "nid": "NID-TRQ-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2569,29 +2821,35 @@
       "agents": [
         {
           "name": "The Sculptor",
-          "sid": "SID-THB-01"
+          "sid": "SID-THB-01",
+          "tier": 4
         },
         {
           "name": "The Geneticist",
-          "sid": "SID-THB-02"
+          "sid": "SID-THB-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Wireframe-Bot",
-          "nid": "NID-THB-01"
+          "nid": "NID-THB-01",
+          "tier": 5
         },
         {
           "name": "Texture-Bot",
-          "nid": "NID-THB-02"
+          "nid": "NID-THB-02",
+          "tier": 5
         },
         {
           "name": "Vocoder-Bot",
-          "nid": "NID-THB-03"
+          "nid": "NID-THB-03",
+          "tier": 5
         },
         {
           "name": "Optic-Bot",
-          "nid": "NID-THB-04"
+          "nid": "NID-THB-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2622,29 +2880,35 @@
       "agents": [
         {
           "name": "World-Builder",
-          "sid": "SID-VR3-01"
+          "sid": "SID-VR3-01",
+          "tier": 4
         },
         {
           "name": "The VR-Guide",
-          "sid": "SID-VR3-02"
+          "sid": "SID-VR3-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Render-Bot",
-          "nid": "NID-VR3-01"
+          "nid": "NID-VR3-01",
+          "tier": 5
         },
         {
           "name": "Track-Bot",
-          "nid": "NID-VR3-02"
+          "nid": "NID-VR3-02",
+          "tier": 5
         },
         {
           "name": "Haptic-Bot",
-          "nid": "NID-VR3-03"
+          "nid": "NID-VR3-03",
+          "tier": 5
         },
         {
           "name": "VR-Lens-Bot",
-          "nid": "NID-VR3-04"
+          "nid": "NID-VR3-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2675,29 +2939,35 @@
       "agents": [
         {
           "name": "The DJ",
-          "sid": "SID-WRA-01"
+          "sid": "SID-WRA-01",
+          "tier": 4
         },
         {
           "name": "The Maestro",
-          "sid": "SID-WRA-02"
+          "sid": "SID-WRA-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Play-Bot",
-          "nid": "NID-WRA-01"
+          "nid": "NID-WRA-01",
+          "tier": 5
         },
         {
           "name": "Pause-Bot",
-          "nid": "NID-WRA-02"
+          "nid": "NID-WRA-02",
+          "tier": 5
         },
         {
           "name": "Skip-Bot",
-          "nid": "NID-WRA-03"
+          "nid": "NID-WRA-03",
+          "tier": 5
         },
         {
           "name": "Volume-Bot",
-          "nid": "NID-WRA-04"
+          "nid": "NID-WRA-04",
+          "tier": 5
         }
       ],
       "modes": {
@@ -2728,29 +2998,35 @@
       "agents": [
         {
           "name": "The Shadow",
-          "sid": "SID-TMR-01"
+          "sid": "SID-TMR-01",
+          "tier": 4
         },
         {
           "name": "The Scheduler",
-          "sid": "SID-TMR-02"
+          "sid": "SID-TMR-02",
+          "tier": 4
         }
       ],
       "bots": [
         {
           "name": "Sync-Bot",
-          "nid": "NID-TMR-01"
+          "nid": "NID-TMR-01",
+          "tier": 5
         },
         {
           "name": "Fetch-Bot",
-          "nid": "NID-TMR-02"
+          "nid": "NID-TMR-02",
+          "tier": 5
         },
         {
           "name": "Nudge-Bot",
-          "nid": "NID-TMR-03"
+          "nid": "NID-TMR-03",
+          "tier": 5
         },
         {
           "name": "Alert-Bot",
-          "nid": "NID-TMR-04"
+          "nid": "NID-TMR-04",
+          "tier": 5
         }
       ],
       "modes": {
