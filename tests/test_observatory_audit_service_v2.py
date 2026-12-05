@@ -147,3 +147,73 @@ def test_export_and_event_query_include_hash_version_for_forensic_replay(audit):
     row = json.loads(exported.text.splitlines()[0])
     assert row["hash_version"] == 2
     assert row["hash"] == listed.json()[0]["hash"]
+
+
+_REPLAY_BODY = {
+    "event_id": "OB-00112233445566778899AABBCCDDEEFF",
+    "timestamp": "2026-12-05T21:00:00+00:00",
+    "service": "townhall",
+    "action": "plm.gate.passed",
+    "actor": "admin-1",
+    "resource": "DL-001",
+    "details": {"a": 1, "b": 2},
+}
+_REPLAY_HEADERS = {"X-Internal-Secret": "test-only-audit-secret"}
+
+
+def test_identical_replay_returns_original_receipt(audit):
+    _, client = audit
+    first = client.post("/events", json=_REPLAY_BODY, headers=_REPLAY_HEADERS)
+    replay = client.post(
+        "/events", json={**_REPLAY_BODY, "details": {"b": 2, "a": 1}}, headers=_REPLAY_HEADERS
+    )
+    assert first.status_code == 201
+    assert replay.status_code == 201
+    assert first.json() == replay.json()
+    assert client.get("/verify").json() == {"valid": True, "checked": 1, "first_break_at": None}
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"actor": "other"},
+        {"severity": "critical"},
+        {"details": {"a": True, "b": 2}},
+        {"timestamp": "2026-12-05T22:00:00+00:00"},
+        {"timestamp": None},
+    ],
+)
+def test_conflicting_replay_does_not_append(audit, change):
+    _, client = audit
+    assert client.post("/events", json=_REPLAY_BODY, headers=_REPLAY_HEADERS).status_code == 201
+    response = client.post("/events", json={**_REPLAY_BODY, **change}, headers=_REPLAY_HEADERS)
+    assert response.status_code == 409
+    assert client.get("/verify").json()["checked"] == 1
+
+
+def test_replay_requires_authentication(audit):
+    _, client = audit
+    assert client.post("/events", json=_REPLAY_BODY, headers=_REPLAY_HEADERS).status_code == 201
+    assert client.post("/events", json=_REPLAY_BODY).status_code == 403
+
+
+def test_replay_refuses_a_damaged_row(audit):
+    module, client = audit
+    assert client.post("/events", json=_REPLAY_BODY, headers=_REPLAY_HEADERS).status_code == 201
+    with module._connect() as conn:
+        conn.execute("UPDATE audit_log SET actor='altered' WHERE event_id=?", (_REPLAY_BODY["event_id"],))
+    assert client.post("/events", json=_REPLAY_BODY, headers=_REPLAY_HEADERS).status_code == 409
+    assert client.get("/verify").json()["valid"] is False
+
+
+def test_concurrent_replays_append_once(audit):
+    from concurrent.futures import ThreadPoolExecutor
+
+    _, client = audit
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(
+            pool.map(lambda _: client.post("/events", json=_REPLAY_BODY, headers=_REPLAY_HEADERS), range(4))
+        )
+    assert [response.status_code for response in results] == [201] * 4
+    assert len({response.json()["hash"] for response in results}) == 1
+    assert client.get("/verify").json()["checked"] == 1

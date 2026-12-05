@@ -512,6 +512,50 @@ async def append_event(
         # Serialize chain-tip selection across processes, not only threads.
         # BEGIN IMMEDIATE obtains SQLite's writer lock before SELECT.
         conn.execute("BEGIN IMMEDIATE")
+        existing = conn.execute(
+            "SELECT * FROM audit_log WHERE event_id = ?", (event_id,)
+        ).fetchone()
+        if existing is not None:
+            # Only explicitly timestamped, identical v2 events can be replayed.
+            # Never turn an event-ID collision or damaged row into a receipt.
+            if not body.timestamp or existing["hash_version"] != 2:
+                raise HTTPException(status_code=409, detail="Conflicting audit event")
+            try:
+                stored_hash = compute_v2_hash(
+                    existing["prev_hash"],
+                    existing["event_id"],
+                    existing["timestamp"],
+                    existing["service"],
+                    existing["action"],
+                    existing["actor"],
+                    existing["resource"],
+                    existing["outcome"],
+                    existing["severity"],
+                    existing["details_json"],
+                )
+                replay_hash = compute_v2_hash(
+                    existing["prev_hash"],
+                    event_id,
+                    ts,
+                    body.service,
+                    body.action,
+                    body.actor,
+                    body.resource,
+                    body.outcome,
+                    body.severity,
+                    details_json,
+                )
+            except (ValueError, TypeError) as exc:
+                raise HTTPException(status_code=409, detail="Conflicting audit event") from exc
+            if stored_hash != existing["hash"] or replay_hash != stored_hash:
+                raise HTTPException(status_code=409, detail="Conflicting audit event")
+            return AuditEventCreated(
+                id=existing["id"],
+                event_id=event_id,
+                timestamp=existing["timestamp"],
+                hash=existing["hash"],
+                prev_hash=existing["prev_hash"],
+            )
         prev = _tail_hash(conn)
         chain_hash = compute_v2_hash(
             prev,
