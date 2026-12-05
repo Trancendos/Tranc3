@@ -98,8 +98,6 @@ DECLARED_CODE_OWNERS: Dict[str, Tuple[Optional[str], str]] = {
     ".github": (None, "GitHub-native checks; CLAUDE.md keeps these apart from The Workshop"),
 }
 
-_SOURCE_PREFIXES = ("src/", "workers/")
-
 
 @dataclass(frozen=True)
 class PathOwner:
