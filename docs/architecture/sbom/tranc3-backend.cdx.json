@@ -99,13 +99,6 @@
     },
     {
       "type": "library",
-      "name": "safety",
-      "bom-ref": "pkg:pypi/safety@3.8.1",
-      "purl": "pkg:pypi/safety@3.8.1",
-      "version": "3.8.1"
-    },
-    {
-      "type": "library",
       "name": "pip-audit",
       "bom-ref": "pkg:pypi/pip-audit@2.10.1",
       "purl": "pkg:pypi/pip-audit@2.10.1",
