@@ -226,3 +226,20 @@ def test_generate_totp_provisioning_uri():
     assert uri.startswith("otpauth://totp/")
     assert "alice" in uri
     assert "Trancendos" in uri
+
+
+def test_token_signing_available_reflects_jose(monkeypatch):
+    import builtins
+
+    import service
+
+    assert service.token_signing_available() is True
+    real_import = builtins.__import__
+
+    def _no_jose(name, *args, **kwargs):
+        if name == "jose" or name.startswith("jose."):
+            raise ImportError("simulated: python-jose not installed")
+        return real_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", _no_jose)
+    assert service.token_signing_available() is False

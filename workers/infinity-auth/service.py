@@ -127,6 +127,22 @@ def hash_backup_code(code: str) -> str:
 # ── JWT Token Management ───────────────────────────────────────────────────────
 
 
+def token_signing_available() -> bool:
+    """Whether a signed access token can be issued right now.
+
+    Routes that write to the database before issuing a token (register, login,
+    refresh) call this first, so a missing signer is refused *before* any row is
+    created or rotated. Without it, create_access_token raising after the commit
+    left a registered user with no token, or a refresh that had already revoked
+    the old session with no replacement.
+    """
+    try:
+        from jose import jwt  # noqa: F401
+    except ImportError:
+        return False
+    return True
+
+
 def create_access_token(
     user_id: str,
     username: str,
