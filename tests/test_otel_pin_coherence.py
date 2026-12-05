@@ -28,8 +28,8 @@ _CONTRIB = (
     "opentelemetry-util-http",
 )
 # Explicitly reviewed core/contrib release pair. Extend only after checking the
-# contrib release metadata and pip resolution; update generated SBOMs with it.
-_APPROVED_CORE_CONTRIB_PAIRS = {("1.45.1", "0.66b1")}
+# contrib release metadata; CI must still prove pip resolution. Update SBOMs too.
+_APPROVED_CORE_CONTRIB_PAIRS = {("1.45.1", "0.66b1"), ("1.45.2", "0.66b2")}
 _EXCLUDED_DIRECTORIES = {".git", ".venv", "venv", "node_modules", "build", "dist"}
 
 
