@@ -123,7 +123,7 @@ def test_an_unreadable_pyproject_is_reported_rather_than_read_as_empty(tmp_path)
         cis.ruff_rule_config(bad)
 
 
-def test_main_reports_unknown_when_the_config_cannot_be_read(tmp_path, monkeypatch):
+def test_main_reports_unknown_when_the_config_cannot_be_read(tmp_path):
     """And the exit code is a failure, matching the missing-ceiling branch."""
     (tmp_path / "pyproject.toml").write_text("not = = toml", encoding="utf-8")
     assert cis.main(["--root", str(tmp_path)]) == 1

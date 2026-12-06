@@ -95,7 +95,7 @@ def _get(path: str, token: str) -> object:
     )
     # The URL is built from the `API` constant, a literal https://api.github.com,
     # so no caller-supplied scheme reaches urlopen.
-    with urllib.request.urlopen(request, timeout=30) as response:  # nosec B310 - fixed https API constant
+    with urllib.request.urlopen(request, timeout=30) as response:  # nosec B310 - literal API URL
         return json.loads(response.read().decode("utf-8"))
 
 
@@ -164,7 +164,7 @@ def sweep(repo: str, token: str, ttl_hours: float, now: datetime) -> list[dict]:
     for label, sha in heads:
         conclusion, when = gate_conclusion(repo, sha, token)
         if conclusion != "success" or when is None:
-            # Nothing is relying on a green here, so there is nothing to expire.
+            # Nothing relies on a green here, so there is nothing to expire.
             continue
         age = (now - when).total_seconds() / 3600.0
         records.append(
@@ -188,6 +188,7 @@ def sweep(repo: str, token: str, ttl_hours: float, now: datetime) -> list[dict]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Measure the relied-upon verdicts and print the plan. See the module docstring."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo", required=True, help="owner/name")
     parser.add_argument(
@@ -215,7 +216,10 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
 
-    if not args.ttl_hours > 0 or args.ttl_hours != args.ttl_hours:
+    # `not x > 0` rejects NaN as well as zero and negatives, because every
+    # comparison against NaN is False. Spelled this way round deliberately: the
+    # earlier `x != x` NaN idiom said the same thing and read as a mistake.
+    if not args.ttl_hours > 0:
         print("Verdict sweep: UNKNOWN — --ttl-hours must be positive.", file=sys.stderr)
         return 2
 

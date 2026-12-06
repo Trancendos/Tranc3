@@ -31,6 +31,12 @@
 # with this one for no gain.
 name: Mark stale issues and pull requests
 
+# Declared at the top level because an undeclared block inherits whatever the
+# repository default is, which Scorecard scores 0 on Token-Permissions. The job
+# below keeps the two writes it genuinely needs.
+permissions:
+  contents: read
+
 on:
   schedule:
   - cron: '29 6 * * *'
