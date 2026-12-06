@@ -319,7 +319,37 @@ jobs:
       # is what keeps that true as containers are added: a new service with no
       # SBOM, or an SBOM that no longer matches its manifests, fails here.
       - name: Container SBOMs are current
+        id: container_sbom_check
         run: python scripts/build_container_sboms.py --check
+
+      # The failed gate stays failed. Generate a candidate on the ephemeral
+      # PR runner only, never commit, push, deploy, or suppress a finding.
+      - name: Prepare reviewable source SBOM repair
+        id: container_sbom_repair
+        if: ${{ failure() && github.event_name == 'pull_request' && steps.container_sbom_check.outcome == 'failure' }}
+        run: |
+          set -euo pipefail
+          python scripts/build_container_sboms.py
+          python scripts/build_container_sboms.py --check
+          out="$RUNNER_TEMP/source-sbom-repair"
+          mkdir -p "$out"
+          git add -N -- docs/architecture/sbom/
+          git diff --binary HEAD -- docs/architecture/sbom/ > "$out/sbom.patch"
+          test -s "$out/sbom.patch"
+          git apply --reverse --check "$out/sbom.patch"
+          git rev-parse HEAD > "$out/checkout-sha.txt"
+          git rev-parse 'HEAD^{tree}' > "$out/checkout-tree.txt"
+          git diff --stat HEAD -- docs/architecture/sbom/ > "$out/sbom-stat.txt"
+          echo 'Source SBOM candidate generated; review against the recorded checkout. Original gate remains failed.'
+
+      - name: Upload source SBOM repair candidate
+        if: ${{ failure() && github.event_name == 'pull_request' && steps.container_sbom_repair.outcome == 'success' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: source-sbom-repair-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-sbom-repair/
+          if-no-files-found: error
+          retention-days: 7
 
       # The domain model generates the database schema, the row-level security
       # policies and the route table from one description, so the three cannot
