@@ -272,15 +272,37 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   defaults to 24h, which is not invented — it is the interval
   `supply-chain-watch.yml` already commits to, for CRA Art. 14(1).
 
-  **What this does NOT close, stated plainly** because five reviewers raised it
-  and they are right: the step runs only when the gate runs, immediately after a
-  fresh census. An idle pull request whose head stops moving keeps its recorded
-  green, and GitHub keeps accepting it. This change makes every *new* gate run
-  prove its answer is current; it cannot expire an answer already recorded.
-  Closing it needs a scheduled job that re-evaluates each relied-upon head and
-  publishes a separate commit status beside the aging one — which is exactly what
-  `--github-output` and `immune/census-verdict` were built to feed, and is not in
-  this change
+  **The gap this left, and how it was closed.** Five reviewers raised the same
+  limitation and they were right: the in-gate step runs only when the gate runs,
+  immediately after a fresh census. An idle pull request whose head stops moving
+  keeps its recorded green, and GitHub keeps accepting it — so that change made
+  every *new* gate run prove its answer is current, and could not expire an answer
+  already recorded.
+
+  That is no longer theoretical, and it is no longer open. Measured 2026-12-06:
+  **#1408** ("Sentinel: [CRITICAL] Fix authentication bypass in token
+  verification") merged on a `Production merge gate` green timestamped
+  2026-10-19T22:05:46Z — **47 days** earlier — while the same commit carried
+  `Pytest` **failure** @ 22:11:12Z and `Service Topology` **failure** @ 22:01:11Z.
+  The green predated both failures by minutes, and a CRITICAL security fix went in
+  on it. A sweep of the repository the same day found **29 open heads relying on a
+  recorded gate green, all 29 expired**, the oldest by 2,175 hours.
+
+  `verdict-sweep.yml` + `scripts/sweep_relied_upon_verdicts.py` close it, on a
+  schedule rather than a push, because what they watch is the passage of time and
+  the head does not move. For every open pull request and the default branch the
+  sweep reads the recorded gate conclusion, measures its age against the same TTL,
+  and publishes `immune/census-verdict` — the context
+  `check_verdict_freshness.py` already writes, so the two speak with one voice —
+  as a status **beside** the aging conclusion rather than over it. The recorded
+  green is history and stays visible; what is new is a current answer about
+  whether it still means anything. Nothing writes to `check-runs` or
+  `check-suites`. The sweep measures and never posts: a separate step holds the
+  write token, inherited from `check_verdict_freshness.py`'s own rule that "a step
+  that measures should not also hold a write token". It does not re-run the gate —
+  an expired pass is a statement about what is *not* known, and re-measuring is an
+  owner's decision. A sweep that cannot read the API exits 2 and is never reported
+  as clean
 
   **The App register** (`config/estate/github_apps.yaml`,
   `scripts/check_app_inventory.py`, run in `ci.yml`) is the fourth register of
@@ -314,9 +336,11 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   never raises it here. Probed: a file containing `os.system(user_input)`,
   `subprocess.call(..., shell=True)`, `exec()` and `eval()` passes this repo's ruff
   config with "All checks passed!", and reports four findings under `--select S`.
-  Measured: **177 of 804** suppression codes in the tree are inert (22%), **61** of
-  them in the security family, plus **2** bare directives that silence every rule on
-  their line forever. Both counts are ratcheted — they may fall, never rise —
+  Measured 2026-12-06: **174 of 803** suppression codes in the tree are inert (22%),
+  **58** of them in the security family (`S` followed by digits — flake8-bandit; the
+  earlier 61 counted `SLF001`, which is flake8-self), plus **2** bare directives that
+  silence every rule on their line forever. (First measured at 177 of 804; the ratchet
+  is why that fell rather than drifted.) Both counts are ratcheted — they may fall, never rise —
   following `check_nosec_specificity.py`'s reasoning that a guard failing on the
   backlog gets bypassed rather than satisfied. The finding surfaced only because
   CodeFactor runs bandit with its own config while this repo's `[tool.bandit]`
@@ -332,8 +356,9 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   reliably read the issue tracker and reliably invent the aggregates.** Document 3
   named all eleven cited issues correctly (#284, #337, #336, #334, #1180, #995,
   #991, #990, #1146, #969, #474) — the whole open backlog — and then described that
-  backlog as 863 issues. Measured: **12 open issues, 3,118 tracked files** (not 863
-  and 2,259). So act on their findings and ignore their counts, and do not build the
+  backlog as 863 issues. Measured when that review was written: **12 open issues,
+  3,118 tracked files** (not 863 and 2,259); re-measured 2026-12-06, **16 open issues
+  and 3,368 tracked files**, which moves neither conclusion. So act on their findings and ignore their counts, and do not build the
   "triage blitz" machinery all three propose for a backlog that does not exist.
   Read it before acting on any externally generated report of this estate
 - `docs/governance/AGENT-DAEMON-FLEET-DECISION.md` — why all fourteen
@@ -342,8 +367,9 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   agent is a grant of authority, not a document** — `charliecreates` already held
   the write access it used to open those PRs, nothing in this repo reads
   `.agents/`, so merging a `DAEMON.md` arms an agent rather than documenting one.
-  Measured against each: no Linear integration exists (4 of them), 12 open issues
-  is not a backlog needing triage machinery (3), `pr-metadata` would normalise
+  Measured against each: no Linear integration exists (4 of them), an open backlog in
+  the low tens — 12 when that decision was taken, 16 on 2026-12-06 — is not a backlog
+  needing triage machinery (3), `pr-metadata` would normalise
   away the measured evidence this estate writes into PR bodies (1), two push to
   PR branches across a 78-deep queue against `CLAUDE.md`'s own rate-limit policy,
   and `pr-review` would be the ninth review bot. Read it before merging any
@@ -626,7 +652,7 @@ pipelines — but it is dormant, so today GitHub Actions is the only CI that act
 an act-runner on the Citadel host that the cloud-only phase defers standing back up. None of them
 execute. Describe them as the target state, not as a system currently gating anything.
 
-`.github/workflows/` has **28** files (this said 12 until 2026-08-28, 20 until 2026-09-03 when
+`.github/workflows/` has **29** files (this said 12 until 2026-08-28, 20 until 2026-09-03 when
 `codecov.yml` was retired, and **19 until 2026-09-28, against 28 on disk**). Several gate this
 repo's PRs directly (`ci.yml`'s Ruff/lint, Service Topology and Pytest jobs, `codeql.yml`,
 `trivy.yml`, `python.yml`, `rust.yml`, `go.yml`, `production-gate.yml`, `submodule-pins.yml`,
