@@ -93,7 +93,9 @@ def _get(path: str, token: str) -> object:
             "User-Agent": "trancendos-verdict-sweep",
         },
     )
-    with urllib.request.urlopen(request, timeout=30) as response:  # nosec B310
+    # The URL is built from the `API` constant, a literal https://api.github.com,
+    # so no caller-supplied scheme reaches urlopen.
+    with urllib.request.urlopen(request, timeout=30) as response:  # nosec B310 - fixed https API constant
         return json.loads(response.read().decode("utf-8"))
 
 
