@@ -31,7 +31,7 @@ jobs:
     - name: Build the Docker image
       run: docker build . --file Dockerfile --tag localbuild/testimage:latest
     - name: Scan the image and upload dependency results
-      uses: anchore/sbom-action@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26
+      uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56
       with:
         image: "localbuild/testimage:latest"
         artifact-name: image.spdx.json
