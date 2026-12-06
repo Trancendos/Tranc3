@@ -40,10 +40,10 @@ on:
 
 jobs:
   # ──────────────────────────────────────────────────────────────
-  # Python Security: pip-audit + bandit + safety + ruff
+  # Python Security: pip-audit + bandit + ruff
   # ──────────────────────────────────────────────────────────────
   python-security:
-    name: Python — pip-audit + bandit + safety + ruff
+    name: Python — pip-audit + bandit + ruff
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

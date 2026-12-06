@@ -161,6 +161,26 @@ class Suppression:
         return f"{self.path}:{self.line}: {self.code} — {self.inert_because}"
 
 
+class ConfigUnreadable(RuntimeError):
+    """ruff's configuration could not be read, so no code can be classified.
+
+    Raised rather than returning an empty config, which is what this function
+    did until 2026-12-06. `[], set(), {}` is a legitimate return -- it is what a
+    readable `pyproject.toml` with no `select` yields -- so the caller could not
+    tell "ruff selects nothing" from "I could not read the file", and an
+    unreadable config silently classified EVERY suppression in the tree as
+    `not selected`. Raised by coderabbit on #1403.
+
+    The test that blessed the old behaviour justified it by saying "`scan`
+    reports it as such". It did not: `scan` reports unreadable *Python files*
+    and never looked at the config. So the one place this module still degraded
+    quietly was the input every classification depends on, while its docstrings
+    elsewhere are explicit that UNKNOWN is not a pass -- see `scan`'s fourth
+    return value and `main`'s missing-ceiling branch, which both fail loudly for
+    exactly this reason.
+    """
+
+
 def ruff_rule_config(pyproject: Path) -> tuple[list[str], set[str], dict[str, list[str]]]:
     """The selected prefixes and the globally ignored codes.
 
@@ -168,11 +188,15 @@ def ruff_rule_config(pyproject: Path) -> tuple[list[str], set[str], dict[str, li
     accepts both and this repository still uses the older top-level form.
     Reading only one would make the checker report on a configuration that is
     not in force -- the defect it exists to catch.
+
+    Raises `ConfigUnreadable` when the file cannot be read or parsed. An empty
+    config is indistinguishable from a readable one that omits `select`, and
+    guessing wrong in that direction marks the whole tree inert.
     """
     try:
         data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
-    except (OSError, tomllib.TOMLDecodeError):
-        return [], set(), {}
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        raise ConfigUnreadable(f"{pyproject}: {exc}") from exc
     ruff = (data.get("tool") or {}).get("ruff") or {}
     lint = ruff.get("lint") or ruff
     select = list(lint.get("select") or []) + list(lint.get("extend-select") or [])
@@ -461,7 +485,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list", action="store_true", help="print every inert suppression")
     args = parser.parse_args(argv)
 
-    inert, bare, live, unreadable = scan(args.root)
+    try:
+        inert, bare, live, unreadable = scan(args.root)
+    except ConfigUnreadable as exc:
+        print(
+            f"Inert suppressions: UNKNOWN — ruff's configuration could not be read "
+            f"({exc}).\nEvery code's classification depends on `select`, so nothing "
+            "was measured. This is\nnot a pass: an unreadable config would otherwise "
+            "mark the whole tree inert."
+        )
+        return 1
     _report(inert, bare, live)
 
     if unreadable:

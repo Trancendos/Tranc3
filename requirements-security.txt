@@ -3,7 +3,19 @@
 # These tools enforce proactive vulnerability management and compliance
 
 # === Dependency Vulnerability Scanning ===
-safety==3.8.1         # Scan Python dependencies for known CVEs (3.8.0 accepts filelock>=3.16.1)
+# safety: NOT pinned here, deliberately. Its only live effect in this file was
+# its `filelock<4.0` ceiling, and that ceiling is what held filelock on the 3.x
+# line -- where OSV reports 40 open advisories. Measured 2026-12-06: safety is
+# invoked in exactly one place in this repository, `scripts/run-security-scan.sh`
+# line 69, under `|| true`. No .github workflow installs or runs it; the Forgejo
+# job named "pip-audit + bandit + safety + ruff" installs
+# `pip-audit bandit ruff cyclonedx-bom` and never calls safety. The pre-commit
+# hook `python-safety-dependencies-check` brings its own copy
+# (Lucas-C/pre-commit-hooks-safety v1.4.2) in an isolated environment and does
+# not read this file. So this pin bought no coverage and cost the shared install
+# a vulnerable filelock. Where safety is genuinely wanted, install it on its own
+# -- it is a CLI, nothing here imports it -- rather than constraining every
+# environment that installs this file.
 pip-audit==2.10.1     # Audit pip packages against OSV/NVD databases (2.10.0 accepts cyclonedx-python-lib<12)
 bandit==1.9.4         # Security linter — finds common Python security issues
 
@@ -25,22 +37,45 @@ hashin==1.0.5         # Add package hashes to requirements for integrity
 #   1.179.0 -> pyjwt[crypto]<3,>=2.15.0  mcp==1.29.0  click~=8.4.2
 # Resolving this file at 1.179.0 then measures pyjwt 2.15.1 / mcp 1.29.0 / click 8.4.2,
 # all with zero advisories.
-semgrep==1.179.0      # Pattern-based static analysis for security anti-patterns
+#
+# 1.179.0 -> 1.188.0, measured 2026-12-06 by the same procedure, for a reason that
+# has nothing to do with advisories: semgrep is the only thing in this file that
+# constrains OpenTelemetry, and 1.179.0 wanted `opentelemetry-api~=1.37.0` while
+# requirements.txt pins the 1.45.2 / 0.66b2 family. The Production merge gate
+# installs BOTH files into one environment, so that pair was ResolutionImpossible.
+# 1.188.0 requires `opentelemetry-{api,sdk,exporter-otlp-proto-http}~=1.45.2` and
+# `opentelemetry-instrumentation-*~=0.66b2` -- exactly what this estate already
+# pins -- plus `jsonschema~=4.25.1`, which is why that pin moved too. Transitives
+# are equal or better, not merely different:
+#   1.179.0 -> pyjwt[crypto]<3,>=2.15.0  mcp==1.29.0  click~=8.4.2  otel ~=1.37.0
+#   1.188.0 -> pyjwt[crypto]<3,>=2.15.0  mcp==1.29.0  click~=8.4.2  otel ~=1.45.2
+# so the 13 cleared PyJWT advisories stay cleared and the environment becomes
+# resolvable. The pre-commit hook rev moves with it; check_security_toolchain_pins.py
+# fails CI if it does not.
+semgrep==1.188.0      # Pattern-based static analysis for security anti-patterns
 
 # === SBOM Generation ===
 # CycloneDX for Software Bill of Materials (compliance requirement)
 cyclonedx-bom==7.4.0  # Generate SBOM from requirements/pip environment
 
 # === Transitive dependency overrides (security pins) ===
-# filelock: CVE-2025-68146, CVE-2026-22701 (fix: >=3.20.3) — transitive via semgrep
-# safety==3.8.1 requires `filelock<4.0,>=3.16.1` -- measured from its wheel
-# metadata, not inferred. The previous note read only the lower bound and
-# concluded 4.2.1 was "compatible"; pip disagreed and the Production merge
-# gate's own `Install dependencies` step failed, so the gate could not run at
-# all. 3.32.7 is the newest release satisfying both the CVE floor (>=3.20.3)
-# and safety's ceiling; `pip install --dry-run safety==3.8.1 filelock==3.32.7`
-# exits 0.
-filelock==3.32.7
+# filelock: transitive via semgrep. Pinned to the newest release OSV reports as
+# clean, which is the whole 4.3.x line.
+#
+# Both earlier answers here were wrong, and wrong in opposite directions. The
+# note this replaces said 3.32.7 "satisfies the CVE floor (>=3.20.3)" -- true of
+# the two advisories it named, and false of the package: queried directly
+# (`POST https://api.osv.dev/v1/query`, 2026-12-06) filelock 3.32.7 has **40**
+# open advisories. Before it, 4.2.1 was called CVE-free; it has **30**. 4.3.0
+# and every release after it report **0**, so the fix was never sideways along
+# the 3.x line -- it was upward, and `safety`'s `filelock<4.0` ceiling is the
+# only thing that made upward look impossible. That pin is gone (see the note
+# at the top of this file), so this one can be correct.
+#
+# The lesson is the one SECURITY_ALERT_REGISTER.md keeps relearning: a pin
+# justified against the advisories someone happened to name is not justified
+# against the package. Both notes cited specific IDs and neither counted.
+filelock==4.3.3
 # cyclonedx-python-lib: pin to 11.x so pip resolves lxml<7,>=4 → lxml 6.1.1
 # (cyclonedx-bom 7.3.0 accepts cyclonedx-python-lib<12,>=8.0; 11.7.0 satisfies that
 #  AND requires lxml<7 which pins to 6.1.1, fixing PYSEC-2026-87)

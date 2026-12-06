@@ -75,7 +75,13 @@ if command -v safety &>/dev/null; then
         EXIT_CODE=1
     fi
 else
-    echo -e "  ${YELLOW}⚠️  Safety not installed. Run: pip install safety${NC}"
+    # Safety was removed from this estate on licensing grounds -- "no longer free
+    # for commercial use", .forgejo/workflows/security-scan.yml line 27 -- and
+    # requirements-security.txt no longer pins it, so this branch is now the
+    # normal path rather than a missing-tool accident. Say so, and say what still
+    # covers the surface, instead of advising an install that would reintroduce
+    # safety's filelock<4.0 ceiling.
+    echo -e "  ${YELLOW}⚠️  Safety not run: removed on licensing grounds; PyPI advisories are covered by pip-audit above${NC}"
 fi
 
 # ─── Gitleaks (Secret Detection) ───────────────────────────────────

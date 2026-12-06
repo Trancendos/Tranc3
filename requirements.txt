@@ -175,7 +175,15 @@ nats-py==2.16.0
 #   (src/compliance/escalation_fsm.py, AI Governance Constitution Phase 2). Previously an
 #   unpinned soft dependency (try/except ImportError) — CharterRegistry now fails closed if
 #   this is missing rather than silently skipping validation of governance permissions.
-jsonschema==4.26.0
+# Held at 4.25.1, not 4.26.0, because semgrep requires `jsonschema~=4.25.1` and the
+# Production merge gate installs this file and requirements-security.txt into ONE
+# environment. Measured 2026-12-06: `pip install --dry-run -r requirements.txt
+# -r requirements-security.txt` at 4.26.0 is ResolutionImpossible. The gate's two
+# sequential `pip install` calls hid it -- the second silently re-resolved
+# jsonschema, so the gate ran its tests against a different version than ci.yml
+# did, and neither reported anything. Both 4.25.1 and 4.26.0 have zero OSV
+# advisories, so this costs no security and buys one coherent environment.
+jsonschema==4.25.1
 
 # === Redis Client ===
 # redis: Used by api.py, src/core/redis_store.py, src/core/feature_flags.py,

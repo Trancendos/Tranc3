@@ -104,13 +104,29 @@ def test_a_per_file_ignore_outranks_any_select():
     assert cis.classify("D205", ["D205"], set(), frozenset({"D"})) == cis.INERT_IGNORED
 
 
-def test_an_unreadable_pyproject_yields_no_select_rather_than_a_guess(tmp_path):
-    """Failing closed here would mark every suppression in the tree inert.
-    Returning an empty config is honest, and `scan` reports it as such."""
-    assert cis.ruff_rule_config(tmp_path / "absent.toml") == ([], set(), {})
+def test_an_unreadable_pyproject_is_reported_rather_than_read_as_empty(tmp_path):
+    """An unreadable config must not be returned as an empty one.
+
+    This test previously asserted the opposite, justified by "returning an empty
+    config is honest, and `scan` reports it as such". The second half was false:
+    `scan` reported unreadable *Python files* and never inspected the config. And
+    the first half is not honest, because `[], set(), {}` is exactly what a
+    readable `pyproject.toml` with no `select` returns -- so the caller could not
+    distinguish the two, and with `select == []` every code classifies as
+    `not selected`, marking the whole tree inert. Raised by coderabbit on #1403.
+    """
+    with pytest.raises(cis.ConfigUnreadable):
+        cis.ruff_rule_config(tmp_path / "absent.toml")
     bad = tmp_path / "pyproject.toml"
     bad.write_text("this is not = = toml", encoding="utf-8")
-    assert cis.ruff_rule_config(bad) == ([], set(), {})
+    with pytest.raises(cis.ConfigUnreadable):
+        cis.ruff_rule_config(bad)
+
+
+def test_main_reports_unknown_when_the_config_cannot_be_read(tmp_path, monkeypatch):
+    """And the exit code is a failure, matching the missing-ceiling branch."""
+    (tmp_path / "pyproject.toml").write_text("not = = toml", encoding="utf-8")
+    assert cis.main(["--root", str(tmp_path)]) == 1
 
 
 def test_the_newer_lint_table_is_read_as_well_as_the_legacy_top_level(tmp_path):
