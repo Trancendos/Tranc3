@@ -1,7 +1,7 @@
 """Where this repository ends, every counting control must stop.
 
 Some jobs check out with `submodules: recursive` and most do not. Measured
-across both workflow trees on 2026-10-17: **6 of 122 checkout steps** pass it
+across both workflow trees, 123 checkout steps as of 2026-12-06: **6 of 123** pass it
 — in `.github` (the tree that actually runs) `ci.yml`'s `topology` and `test`
 jobs and `test.yml`'s `test` job; in the dormant `.forgejo` tree `ci.yml`'s
 `full-suite` and the two CranBania sync workflows. `submodule-pins.yml` sets
@@ -490,9 +490,13 @@ def test_the_jobs_that_check_out_submodules_are_the_ones_named_here():
         "name it (this file's header, check_inert_suppressions._python_files, "
         f"check_bandit_coverage.submodule_exclusions) and must be updated: {sorted(found)}"
     )
-    # The denominators the statements quote, so "6 of 122" cannot quietly
-    # become "6 of 300" and still read as a measurement.
-    assert checkouts == {".github/workflows": 44, ".forgejo/workflows": 78}, checkouts
+    # The denominators the statements quote, so "6 of 123" cannot quietly
+    # become "6 of 300" and still read as a measurement. 122 -> 123 on
+    # 2026-12-06: `.github/workflows/verdict-sweep.yml` added one checkout, and
+    # this assertion is what required the three docstrings to be corrected with
+    # it rather than left reading 122. It does not check out submodules, so the
+    # numerator is unchanged.
+    assert checkouts == {".github/workflows": 45, ".forgejo/workflows": 78}, checkouts
 
 
 # --- the other half: the validator that refuses the evasion --------------

@@ -267,7 +267,8 @@ def submodule_exclusions(root: Path, targets: list[str], excluded: list[str]) ->
     findings in the jobs that check submodules out. A ceiling that means one
     thing locally and another in CI is not a ceiling.
 
-    Which jobs, measured 2026-10-17 rather than remembered: six of the 122
+    Which jobs, measured rather than remembered (2026-10-17, re-counted
+    2026-12-06 when `verdict-sweep.yml` added one): six of the 123
     checkout steps across both workflow trees pass `submodules: recursive` --
     `.github`'s `ci.yml/topology` (where this checker runs), `ci.yml/test` and
     `test.yml/test`, plus three in the dormant `.forgejo` tree. This said

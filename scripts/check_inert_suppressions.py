@@ -335,7 +335,7 @@ def _python_files(root: Path) -> list[Path]:
 
     A submodule is a different repository with its own reviewers and its own
     ceilings, and only some jobs check them out. Measured across both workflow
-    trees on 2026-10-17: SIX of 122 checkout steps pass `submodules: recursive`
+    trees, re-counted 2026-12-06: SIX of 123 checkout steps pass `submodules: recursive`
     -- in `.github`, `ci.yml`'s `topology` and `test` jobs and `test.yml`'s
     `test` job; in the dormant `.forgejo` tree, `ci.yml`'s `full-suite` and the
     two CranBania sync workflows. `submodule-pins.yml` sets it `false`
