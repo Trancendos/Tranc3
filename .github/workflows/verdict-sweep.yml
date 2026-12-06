@@ -39,9 +39,19 @@ on:
   workflow_dispatch:
 
 # Minimal at the top level, and the one write this needs is scoped to the single
-# job that needs it. Scorecard scores a top-level `statuses: write` as 0 on
-# Token-Permissions, and it is right to: a top-level write grant applies to every
-# job a workflow grows later, including ones nobody re-reviewed.
+# job that needs it. Scorecard scored a top-level `statuses: write` as 0 on
+# Token-Permissions, and it was right to: a top-level write grant applies to
+# every job a workflow grows later, including ones nobody re-reviewed.
+#
+# Scorecard still reports the job-level grant (alert 14303, "jobLevel 'statuses'
+# permission set to 'write'"), and that one is irreducible rather than unfixed.
+# Token-Permissions scores 0 for ANY write grant, and this workflow's entire
+# purpose is to publish a commit status; a version of it that satisfied the check
+# would publish nothing. What the check is really asking for -- least privilege --
+# is what the shape below gives: one write, on one scope, in the one job that
+# posts, with the measuring step holding no token at all (see the step comment).
+# Recorded here rather than argued in a review thread, so the next reader of this
+# file does not have to rediscover it.
 permissions:
   contents: read
 
