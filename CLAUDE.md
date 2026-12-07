@@ -685,7 +685,7 @@ pytest output was `....E`. The suppression was not "run everything and ignore fa
 `tests/test_backup_service.py` executing during collection; `scripts/check_test_env_isolation.py`
 now fails CI on that pattern.
 
-Two of the 28 are deliberate, narrow exceptions for GitHub-native features with no Forgejo
+Two of the 29 are deliberate, narrow exceptions for GitHub-native features with no Forgejo
 equivalent — `publish-wiki.yml` (GitHub Wiki) and `publish-matrix-site.yml` (GitHub Pages, publishing
 `docs/architecture/ea-workbook/Trancendos_Master_Service_Matrix.xlsx`). Prefer Forgejo for new
 deployment/build automation; GitHub Actions stays in play for checks GitHub itself needs to run
