@@ -194,46 +194,38 @@ def test_a_missing_act_runner_image_is_rejected(tmp_path, at):
     assert at(tree) == 1
 
 
-def test_the_runner_image_does_not_ship_safety():
-    """The act-runner image must not install a tool this estate removed.
+def test_requirements_security_does_not_reintroduce_safety():
+    """Safety must not come back into the shared requirements file.
 
-    `.forgejo/workflows/security-scan.yml` says, at the top of the file: "Safety
-    removed — no longer free for commercial use." `requirements-security.txt`
-    nonetheless still pins it, so pointing the runner image at that file (which is
-    what ends the version drift this module exists for) brings Safety back into an
-    image that never shipped it.
+    `.forgejo/workflows/security-scan.yml` line 27 removed Safety -- "no longer
+    free for commercial use" -- and `requirements-security.txt` went on pinning it
+    for months afterwards. That is not a harmless leftover. The pin carried
+    safety's `filelock<4.0` ceiling into every environment that installs this
+    file, which held filelock on the 3.x line; queried on 2026-12-06, filelock
+    3.32.7 had 40 open OSV advisories and 4.3.0 onwards had none. A licensing
+    removal that leaves the pin in place does not remove the tool, and in this
+    case it also pinned a vulnerability in.
 
-    Both halves are asserted, because the first without the second is a comment:
-    the Dockerfile must uninstall it, and the build must then prove it is gone.
-    Checked as text rather than by building the image — there is no Docker daemon
-    in the test environment — so this guards the instruction, not the layer.
-    """
-    dockerfile = (
-        Path(__file__).resolve().parent.parent / "deploy/forgejo/runner.Dockerfile"
-    ).read_text(encoding="utf-8")
-    assert "pip uninstall -y safety" in dockerfile, (
-        "the runner image installs requirements-security.txt, which pins safety; "
-        "it must uninstall it again or the image ships a tool removed on licensing grounds"
-    )
-    assert "! python3 -m pip show safety" in dockerfile, (
-        "the uninstall is unverified: the build must fail if safety survives it"
-    )
-
-
-def test_the_contradiction_this_exclusion_works_around_still_exists():
-    """If Safety ever leaves requirements-security.txt, delete the workaround.
-
-    The exclusion above is only warranted while the shared requirements file pins
-    a tool the security workflow removed. That contradiction is the owner's to
-    settle; this test fails when it is settled, so the workaround cannot outlive
-    its reason.
+    Two guards replaced by this one: the act-runner image used to install the file
+    and then `pip uninstall -y safety`, and a test asserted that round trip
+    existed. Both were correct while the pin survived and are dead now, exactly as
+    the test they replace instructed ("delete the workaround").
     """
     requirements = (Path(__file__).resolve().parent.parent / "requirements-security.txt").read_text(
         encoding="utf-8"
     )
-    assert "\nsafety==" in requirements, (
-        "requirements-security.txt no longer pins safety, so the runner image's "
-        "uninstall-and-assert workaround is dead code — remove it and this test"
+    assert "\nsafety==" not in requirements, (
+        "requirements-security.txt pins safety again. It was removed on licensing "
+        "grounds and its filelock<4.0 ceiling pins a vulnerable filelock; install "
+        "safety separately if it is wanted, rather than constraining this file"
+    )
+
+    dockerfile = (
+        Path(__file__).resolve().parent.parent / "deploy/forgejo/runner.Dockerfile"
+    ).read_text(encoding="utf-8")
+    assert "pip uninstall -y safety" not in dockerfile, (
+        "the runner image still uninstalls safety, but nothing installs it any "
+        "more — remove the workaround"
     )
 
 

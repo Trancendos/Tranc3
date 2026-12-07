@@ -1,13 +1,46 @@
-# This workflow warns and then closes issues and PRs that have had no activity for a specified amount of time.
+# Marks issues and pull requests that have had no activity, so a reader can tell
+# a live queue from a parked one.
 #
-# You can adjust the behavior by modifying this file.
-# For more information, see:
-# https://github.com/actions/stale
+# WHAT CHANGED AND WHY (2026-12-06)
+#
+# This workflow was the GitHub starter template with two strings edited. Its
+# messages were still the placeholders -- literally 'Stale issue message' and
+# 'Stale pull request message' -- so anyone who received one learned nothing from
+# it, and it set no `days-before-close`, which meant the action's default of 7
+# applied silently.
+#
+# On 2026-12-05 it labelled seven open pull requests `no-pr-activity`: #1289,
+# #1365, #1372, #1373, #1374, #1375 and #1377. Two of those (#1373, #1377) were
+# blocked by a red `Production merge gate` dated 2026-10-06, whose cause was an
+# uninstallable `requirements.txt` on the default branch -- nothing either pull
+# request did or could fix. They were seven days from being closed for failing to
+# move while the thing stopping them was an unresolved decision elsewhere. #1365
+# is "bump actions/stale from 5 to 11": the bot marked the pull request that would
+# upgrade the bot.
+#
+# So closing is now off (`days-before-close: -1`) rather than tuned. The reasoning
+# is the same one `docs/governance/IMMUNE-SYSTEM.md` applies to sensors: a signal
+# that cannot tell "nobody has looked at this" from "this is blocked on something
+# only an owner can decide" must not be given an irreversible action. Labelling is
+# reversible and informative; closing destroys work and loses the thread. If
+# closing is wanted later, it wants an exemption for blocked work and a message
+# that says what the author should do, not a 7-day default nobody chose.
+#
+# The action pin stays at v5 deliberately: #1365 is the open pull request that
+# upgrades it to v11, and bumping it here would make that pull request conflict
+# with this one for no gain.
 name: Mark stale issues and pull requests
+
+# Declared at the top level because an undeclared block inherits whatever the
+# repository default is, which Scorecard scores 0 on Token-Permissions. The job
+# below keeps the two writes it genuinely needs.
+permissions:
+  contents: read
 
 on:
   schedule:
   - cron: '29 6 * * *'
+  workflow_dispatch:
 
 jobs:
   stale:
@@ -21,7 +54,32 @@ jobs:
     - uses: actions/stale@v5
       with:
         repo-token: ${{ secrets.GITHUB_TOKEN }}
-        stale-issue-message: 'Stale issue message'
-        stale-pr-message: 'Stale pull request message'
+
+        # 60 days, which is the action's default, stated rather than inherited.
+        days-before-stale: 60
+
+        # Never close. See the note above.
+        days-before-close: -1
+
         stale-issue-label: 'no-issue-activity'
         stale-pr-label: 'no-pr-activity'
+
+        # Work that is explicitly blocked, or that an owner has asked to keep, is
+        # not idle work and is not labelled as such.
+        exempt-issue-labels: 'blocked,keep,security'
+        exempt-pr-labels: 'blocked,keep,security'
+
+        stale-issue-message: >-
+          No activity on this issue for 60 days, so it now carries
+          `no-issue-activity`. Nothing is closed automatically: this label is a
+          marker for triage, not a countdown. Remove it, or comment, if the issue
+          is still live. If it is blocked on a decision rather than on work, add
+          `blocked` and it will not be marked again.
+
+        stale-pr-message: >-
+          No activity on this pull request for 60 days, so it now carries
+          `no-pr-activity`. Nothing is closed automatically: this label is a
+          marker for triage, not a countdown. If this pull request is red for a
+          reason it did not cause -- a failing check on the base branch, for
+          instance -- say so in a comment and add `blocked`, which exempts it from
+          being marked again.

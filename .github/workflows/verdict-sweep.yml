@@ -1,0 +1,126 @@
+# Re-evaluates the merge-gate greens that open pull requests are relying on, and
+# publishes a current status beside each aging one.
+#
+# WHY A SCHEDULE AND NOT A PUSH
+#
+# `production-gate.yml` runs `scripts/check_verdict_freshness.py`, which expires
+# a verdict at the moment the gate runs. It cannot expire one already recorded,
+# and `docs/governance/IMMUNE-SYSTEM.md` says so plainly: "an idle pull request
+# whose head stops moving keeps its recorded green, and GitHub keeps accepting
+# it." What this workflow watches is the passage of time, so a push is the wrong
+# trigger — the head does not move, which is the whole problem.
+#
+# Measured 2026-12-06, which is why this exists: #1408 ("Sentinel: [CRITICAL] Fix
+# authentication bypass in token verification") merged on a `Production merge
+# gate` green timestamped 2026-10-19T22:05:46Z — 47 days earlier — while the same
+# commit carried `Pytest` and `Service Topology` failures recorded minutes AFTER
+# that green. On the same day, a sweep of this repository found 29 open heads
+# relying on a recorded gate green and all 29 expired, the oldest by 2,175 hours.
+#
+# WHAT IT PUBLISHES
+#
+# A commit status in the `immune/census-verdict` context — the same context
+# `check_verdict_freshness.py` writes, so the in-gate check and this sweep speak
+# with one voice. The status sits BESIDE the recorded check-run rather than
+# replacing it: the old green is history and stays visible, and the current
+# answer about whether that green still means anything is a second signal next to
+# it. Nothing here writes to `check-runs` or `check-suites`.
+#
+# It does not re-run the gate. An expired pass is a statement about what is not
+# known, and deciding to re-measure is an owner's call.
+name: Verdict sweep
+
+on:
+  schedule:
+    # 04:17 UTC: off the hour, because a job on minute 0 queues behind everyone
+    # else's, and outside the 14:00-17:00 UTC window where runner contention is
+    # worst.
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+# Minimal at the top level, and the one write this needs is scoped to the single
+# job that needs it. Scorecard scored a top-level `statuses: write` as 0 on
+# Token-Permissions, and it was right to: a top-level write grant applies to
+# every job a workflow grows later, including ones nobody re-reviewed.
+#
+# Scorecard still reports the job-level grant (alert 14303, "jobLevel 'statuses'
+# permission set to 'write'"), and that one is irreducible rather than unfixed.
+# Token-Permissions scores 0 for ANY write grant, and this workflow's entire
+# purpose is to publish a commit status; a version of it that satisfied the check
+# would publish nothing. What the check is really asking for -- least privilege --
+# is what the shape below gives: one write, on one scope, in the one job that
+# posts, with the measuring step holding no token at all (see the step comment).
+# Recorded here rather than argued in a review thread, so the next reader of this
+# file does not have to rediscover it.
+permissions:
+  contents: read
+
+jobs:
+  sweep:
+    name: Re-evaluate relied-upon gate verdicts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.11'
+
+      # Measures only. The split is inherited from
+      # scripts/check_verdict_freshness.py: "this script measures, and a step
+      # that measures should not also hold a write token."
+      #
+      # Not `|| true`: exit 2 means the sweep could not look, which must not read
+      # as a sweep that found nothing. Exit 1 means it found expired verdicts,
+      # which is a result rather than a failure, so only 2 fails the job.
+      - name: Measure which relied-upon verdicts have expired
+        id: measure
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python3 scripts/sweep_relied_upon_verdicts.py \
+            --repo "${{ github.repository }}" > sweep.jsonl
+          code=$?
+          set -e
+          if [ "$code" = "2" ]; then
+            echo "::error::the sweep could not measure; not reporting clean"
+            exit 1
+          fi
+          echo "expired=$(grep -c '"expired": true' sweep.jsonl || true)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the current verdict beside each aging one
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Every head gets a status, not just the expired ones: a context that
+          # only ever appears as a failure cannot be made required, and a reader
+          # cannot tell "fresh" from "not yet swept".
+          while read -r line; do
+            [ -z "$line" ] && continue
+            sha=$(printf '%s' "$line" | python3 -c 'import json,sys; print(json.load(sys.stdin)["sha"])')
+            state=$(printf '%s' "$line" | python3 -c 'import json,sys; print(json.load(sys.stdin)["state"])')
+            ctx=$(printf '%s' "$line" | python3 -c 'import json,sys; print(json.load(sys.stdin)["context"])')
+            desc=$(printf '%s' "$line" | python3 -c 'import json,sys; print(json.load(sys.stdin)["description"])')
+            gh api -X POST "repos/${{ github.repository }}/statuses/$sha" \
+              -f state="$state" \
+              -f context="$ctx" \
+              --form-string description="$desc" \
+              --silent || echo "::warning::could not post status for $sha"
+          done < sweep.jsonl
+
+      - name: Summarise
+        if: always()
+        run: |
+          {
+            echo "### Verdict sweep"
+            echo
+            echo "Heads with an expired \`Production merge gate\` green: **${{ steps.measure.outputs.expired }}**"
+            echo
+            echo "A green older than the TTL is not a pass. Re-run the gate on the head, or"
+            echo "decide deliberately to rely on an answer that predates today's advisory feed."
+          } >> "$GITHUB_STEP_SUMMARY"
