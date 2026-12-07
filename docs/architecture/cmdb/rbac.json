@@ -1,0 +1,3321 @@
+{
+  "seats": [
+    {
+      "action": "read",
+      "ai": "Nexus-Prime",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Nexus-Prime",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Communications Officer",
+      "live_holder": "Nexus-Prime",
+      "location": "The Nexus",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Nexus",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Communications Officer (designed for Nexus-Prime, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Nexus-Prime",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Communications Officer' is one of 1 roles declared for 'The Nexus'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Nexus' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "The Queen",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "The Queen",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Data Transport & Swarm Operations",
+      "live_holder": "The Queen",
+      "location": "The HIVE",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The HIVE",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Data Transport & Swarm Operations (designed for The Queen, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by The Queen",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Trance-One",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Data Transport & Swarm Operations' is one of 1 roles declared for 'The HIVE'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The HIVE' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Lilli SC",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Lilli SC",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Community & Front-End Officer",
+      "live_holder": "Lilli SC",
+      "location": "Arcadia",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Arcadia",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Community & Front-End Officer (designed for Lilli SC, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Lilli SC",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Community & Front-End Officer' is one of 1 roles declared for 'Arcadia'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Arcadia' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Cornelius MacIntyre",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Cornelius MacIntyre",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Technology Officer",
+      "live_holder": "Cornelius MacIntyre",
+      "location": "Luminous",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Infinity, Luminous, Royal Bank of Arcadia, The Citadel, The HIVE, The Lab, The Nexus, The Observatory, The Studio, The Town Hall, Think Tank, Tranquility",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Technology Officer (designed for Cornelius MacIntyre, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Cornelius MacIntyre",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Trance-One",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Technology Officer' is one of 1 roles declared for 'Luminous'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Luminous' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Tristuran",
+      "broke_at": null,
+      "designed_for": "Tristuran",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Governance Officer",
+      "live_holder": "Tristuran",
+      "location": "The Town Hall",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Town Hall",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Governance Officer (designed for Tristuran, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Tristuran",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Governance Officer' is one of 1 roles declared for 'The Town Hall'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "grants *",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "allow"
+        }
+      ],
+      "verdict": "allow"
+    },
+    {
+      "action": "read",
+      "ai": "Voxx",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Voxx",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Creative Officer",
+      "live_holder": "Voxx",
+      "location": "The Studio",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Fabulousa, Imaginarium, Sashas Photo Studio, TateKing, The Studio, TranceFlow",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Creative Officer (designed for Voxx, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Voxx",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "T2ance",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Creative Officer' is one of 1 roles declared for 'The Studio'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Studio' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Madam Krystal",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Madam Krystal",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Photo & Image Generation",
+      "live_holder": "Madam Krystal",
+      "location": "Sashas Photo Studio",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Sashas Photo Studio",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Photo & Image Generation (designed for Madam Krystal, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Madam Krystal",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Photo & Image Generation' is one of 1 roles declared for 'Sashas Photo Studio'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Sashas Photo Studio' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Junior Cesar",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Junior Cesar",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of 3D & Game Development",
+      "live_holder": "Junior Cesar",
+      "location": "TranceFlow",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at TranceFlow",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of 3D & Game Development (designed for Junior Cesar, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Junior Cesar",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of 3D & Game Development' is one of 1 roles declared for 'TranceFlow'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'TranceFlow' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Benji Tate",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Benji Tate",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Video Production",
+      "live_holder": "Benji Tate",
+      "location": "TateKing",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at TateKing",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Video Production (designed for Benji Tate, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Benji Tate",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Video Production' is one of 2 roles declared for 'TateKing'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'TateKing' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Sam King",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Sam King",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Production Operations & Delivery",
+      "live_holder": "Sam King",
+      "location": "TateKing",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "sam-king",
+      "steps": [
+        {
+          "detail": "holds a role at TateKing",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Production Operations & Delivery (designed for Sam King, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Sam King",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Production Operations & Delivery' is one of 2 roles declared for 'TateKing'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'TateKing' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Baron Von Hilton",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Baron Von Hilton",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Design Officer",
+      "live_holder": "Baron Von Hilton",
+      "location": "Fabulousa",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Fabulousa",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Design Officer (designed for Baron Von Hilton, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Baron Von Hilton",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Design Officer' is one of 1 roles declared for 'Fabulousa'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Fabulousa' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Voxx",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Voxx",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Creative Orchestration Officer",
+      "live_holder": "Voxx",
+      "location": "Imaginarium",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Fabulousa, Imaginarium, Sashas Photo Studio, TateKing, The Studio, TranceFlow",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Creative Orchestration Officer (designed for Voxx, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Voxx",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "T2ance",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Creative Orchestration Officer' is one of 1 roles declared for 'Imaginarium'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Imaginarium' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Tyler Towncroft",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Tyler Towncroft",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Workflow Engineering",
+      "live_holder": "Tyler Towncroft",
+      "location": "The Digital Grid",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Digital Grid",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Workflow Engineering (designed for Tyler Towncroft, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Tyler Towncroft",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Workflow Engineering' is one of 1 roles declared for 'The Digital Grid'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Digital Grid' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "The Dr. (Nikolai O'denhime)",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "The Dr. (Nikolai O'denhime)",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Engineering Officer",
+      "live_holder": "The Dr. (Nikolai O'denhime)",
+      "location": "The Lab",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Chaos Party, The Digital Grid, The Lab, The Workshop",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Engineering Officer (designed for The Dr. (Nikolai O'denhime), internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by The Dr. (Nikolai O'denhime)",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "T2ance",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Engineering Officer' is one of 2 roles declared for 'The Lab'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Lab' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Slime",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Slime",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Diagnostics & Defect Remediation",
+      "live_holder": "Slime",
+      "location": "The Lab",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "slime",
+      "steps": [
+        {
+          "detail": "holds a role at The Lab",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Diagnostics & Defect Remediation (designed for Slime, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Slime",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Diagnostics & Defect Remediation' is one of 2 roles declared for 'The Lab'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Lab' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Larry Lowhammer",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Larry Lowhammer",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Source Control & CI/CD",
+      "live_holder": "Larry Lowhammer",
+      "location": "The Workshop",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Workshop",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Source Control & CI/CD (designed for Larry Lowhammer, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Larry Lowhammer",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Source Control & CI/CD' is one of 1 roles declared for 'The Workshop'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Workshop' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "The Mad Hatter",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "The Mad Hatter",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Quality Assurance & Testing",
+      "live_holder": "The Mad Hatter",
+      "location": "The Chaos Party",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Chaos Party",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Quality Assurance & Testing (designed for The Mad Hatter, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by The Mad Hatter",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Quality Assurance & Testing' is one of 2 roles declared for 'The Chaos Party'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Chaos Party' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Alice Dream",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Alice Dream",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Deterministic Assurance",
+      "live_holder": "Alice Dream",
+      "location": "The Chaos Party",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "alice-dream",
+      "steps": [
+        {
+          "detail": "holds a role at The Chaos Party",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Deterministic Assurance (designed for Alice Dream, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Alice Dream",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Deterministic Assurance' is one of 2 roles declared for 'The Chaos Party'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Chaos Party' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Lunascene",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Lunascene",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Artifact Management",
+      "live_holder": "Lunascene",
+      "location": "The Artifactory",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Artifactory",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Artifact Management (designed for Lunascene, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Lunascene",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Artifact Management' is one of 1 roles declared for 'The Artifactory'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Artifactory' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Solarscene",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Solarscene",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of API Integrations",
+      "live_holder": "Solarscene",
+      "location": "API Marketplace",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at API Marketplace",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of API Integrations (designed for Solarscene, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Solarscene",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of API Integrations' is one of 1 roles declared for 'API Marketplace'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'API Marketplace' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Dorris Fontaine",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Dorris Fontaine",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Financial Officer",
+      "live_holder": "Dorris Fontaine",
+      "location": "Royal Bank of Arcadia",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at API Marketplace, Arcadia, Arcadian Exchange, Royal Bank of Arcadia, The Artifactory, Warp Radio",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Financial Officer (designed for Dorris Fontaine, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Dorris Fontaine",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "T2ance",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Financial Officer' is one of 1 roles declared for 'Royal Bank of Arcadia'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Royal Bank of Arcadia' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Clarence Porter",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Clarence Porter",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Procurement Officer",
+      "live_holder": "Clarence Porter",
+      "location": "Arcadian Exchange",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Arcadian Exchange",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Procurement Officer (designed for Clarence Porter, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Clarence Porter",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Procurement Officer' is one of 10 roles declared for 'Arcadian Exchange'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Arcadian Exchange' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Ann Porter",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Ann Porter",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Storage Procurement",
+      "live_holder": "Ann Porter",
+      "location": "Arcadian Exchange",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "ann-porter",
+      "steps": [
+        {
+          "detail": "holds a role at Arcadian Exchange",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Storage Procurement (designed for Ann Porter, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Ann Porter",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Storage Procurement' is one of 10 roles declared for 'Arcadian Exchange'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Arcadian Exchange' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "George Porter",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "George Porter",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Model & Inference Procurement",
+      "live_holder": "George Porter",
+      "location": "Arcadian Exchange",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "george-porter",
+      "steps": [
+        {
+          "detail": "holds a role at Arcadian Exchange",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Model & Inference Procurement (designed for George Porter, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by George Porter",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Model & Inference Procurement' is one of 10 roles declared for 'Arcadian Exchange'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Arcadian Exchange' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Edward Porter",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Edward Porter",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Workflow Tooling Procurement",
+      "live_holder": "Edward Porter",
+      "location": "Arcadian Exchange",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "edward-porter",
+      "steps": [
+        {
+          "detail": "holds a role at Arcadian Exchange",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Workflow Tooling Procurement (designed for Edward Porter, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Edward Porter",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Workflow Tooling Procurement' is one of 10 roles declared for 'Arcadian Exchange'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Arcadian Exchange' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "James Porter",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "James Porter",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of API Credit Procurement",
+      "live_holder": "James Porter",
+      "location": "Arcadian Exchange",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "james-porter",
+      "steps": [
+        {
+          "detail": "holds a role at Arcadian Exchange",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of API Credit Procurement (designed for James Porter, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by James Porter",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of API Credit Procurement' is one of 10 roles declared for 'Arcadian Exchange'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Arcadian Exchange' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Clarence Porter",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Clarence Porter",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Revenue Officer",
+      "live_holder": "Clarence Porter",
+      "location": "Arcadian Exchange",
+      "mandate": "external",
+      "reassigned": false,
+      "seat_id": "clarence-porter-external",
+      "steps": [
+        {
+          "detail": "holds a role at Arcadian Exchange",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Revenue Officer (designed for Clarence Porter, external mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Clarence Porter",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "external \u2014 this seat acts outside the platform boundary",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Revenue Officer' is one of 10 roles declared for 'Arcadian Exchange'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Arcadian Exchange' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Ann Porter",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Ann Porter",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Capacity & Asset Monetisation",
+      "live_holder": "Ann Porter",
+      "location": "Arcadian Exchange",
+      "mandate": "external",
+      "reassigned": false,
+      "seat_id": "ann-porter-external",
+      "steps": [
+        {
+          "detail": "holds a role at Arcadian Exchange",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Capacity & Asset Monetisation (designed for Ann Porter, external mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Ann Porter",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "external \u2014 this seat acts outside the platform boundary",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Capacity & Asset Monetisation' is one of 10 roles declared for 'Arcadian Exchange'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Arcadian Exchange' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "George Porter",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "George Porter",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Market & Treasury Operations",
+      "live_holder": "George Porter",
+      "location": "Arcadian Exchange",
+      "mandate": "external",
+      "reassigned": false,
+      "seat_id": "george-porter-external",
+      "steps": [
+        {
+          "detail": "holds a role at Arcadian Exchange",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Market & Treasury Operations (designed for George Porter, external mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by George Porter",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "external \u2014 this seat acts outside the platform boundary",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Market & Treasury Operations' is one of 10 roles declared for 'Arcadian Exchange'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Arcadian Exchange' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Edward Porter",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Edward Porter",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Expert & Managed Services",
+      "live_holder": "Edward Porter",
+      "location": "Arcadian Exchange",
+      "mandate": "external",
+      "reassigned": false,
+      "seat_id": "edward-porter-external",
+      "steps": [
+        {
+          "detail": "holds a role at Arcadian Exchange",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Expert & Managed Services (designed for Edward Porter, external mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Edward Porter",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "external \u2014 this seat acts outside the platform boundary",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Expert & Managed Services' is one of 10 roles declared for 'Arcadian Exchange'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Arcadian Exchange' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "James Porter",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "James Porter",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Data, Knowledge & Audience Products",
+      "live_holder": "James Porter",
+      "location": "Arcadian Exchange",
+      "mandate": "external",
+      "reassigned": false,
+      "seat_id": "james-porter-external",
+      "steps": [
+        {
+          "detail": "holds a role at Arcadian Exchange",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Data, Knowledge & Audience Products (designed for James Porter, external mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by James Porter",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "external \u2014 this seat acts outside the platform boundary",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Data, Knowledge & Audience Products' is one of 10 roles declared for 'Arcadian Exchange'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Arcadian Exchange' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Norman Hawkins",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Norman Hawkins",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Audit & Monitoring Officer",
+      "live_holder": "Norman Hawkins",
+      "location": "The Observatory",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at DocUtari, The Academy, The Basement, The Library, The Observatory, The Spark",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Audit & Monitoring Officer (designed for Norman Hawkins, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Norman Hawkins",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "T2ance",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Audit & Monitoring Officer' is one of 1 roles declared for 'The Observatory'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Observatory' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Zimik",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Zimik",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Knowledge Officer",
+      "live_holder": "Zimik",
+      "location": "The Library",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Library",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Knowledge Officer (designed for Zimik, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Zimik",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Knowledge Officer' is one of 1 roles declared for 'The Library'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Library' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Shimshi",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Shimshi",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Learning & Development",
+      "live_holder": "Shimshi",
+      "location": "The Academy",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Academy",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Learning & Development (designed for Shimshi, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Shimshi",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Learning & Development' is one of 1 roles declared for 'The Academy'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Academy' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Fiddsy",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Fiddsy",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Document Management",
+      "live_holder": "Fiddsy",
+      "location": "DocUtari",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at DocUtari",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Document Management (designed for Fiddsy, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Fiddsy",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Document Management' is one of 1 roles declared for 'DocUtari'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'DocUtari' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Gary Glowman (Glow-Worm)",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Gary Glowman (Glow-Worm)",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Archives",
+      "live_holder": "Gary Glowman (Glow-Worm)",
+      "location": "The Basement",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Basement",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Archives (designed for Gary Glowman (Glow-Worm), internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Gary Glowman (Glow-Worm)",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Archives' is one of 1 roles declared for 'The Basement'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Basement' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Imfy",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Imfy",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of AI Tooling",
+      "live_holder": "Imfy",
+      "location": "The Spark",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Spark",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of AI Tooling (designed for Imfy, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Imfy",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of AI Tooling' is one of 1 roles declared for 'The Spark'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Spark' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "The Guardian (Marcus Magnolia)",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "The Guardian (Marcus Magnolia)",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Identity & Access Officer",
+      "live_holder": "The Guardian (Marcus Magnolia)",
+      "location": "Infinity",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Cryptex, Infinity, The Ice Box, The Lighthouse, The Void, The Warp Tunnel",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Identity & Access Officer (designed for The Guardian (Marcus Magnolia), internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by The Guardian (Marcus Magnolia)",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "T2ance",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Identity & Access Officer' is one of 2 roles declared for 'Infinity'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Infinity' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "The Orb of Orisis",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "The Orb of Orisis",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Architectural Foresight",
+      "live_holder": "The Orb of Orisis",
+      "location": "Infinity",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "the-orb-of-orisis",
+      "steps": [
+        {
+          "detail": "holds a role at Infinity",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Architectural Foresight (designed for The Orb of Orisis, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by The Orb of Orisis",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Architectural Foresight' is one of 2 roles declared for 'Infinity'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Infinity' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Prometheus",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Prometheus",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Secrets & Vault Officer",
+      "live_holder": "Prometheus",
+      "location": "The Void",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Void",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Secrets & Vault Officer (designed for Prometheus, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Prometheus",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Secrets & Vault Officer' is one of 1 roles declared for 'The Void'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Void' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Rocking Ricki",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Rocking Ricki",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Cryptographic Token Services",
+      "live_holder": "Rocking Ricki",
+      "location": "The Lighthouse",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Lighthouse, The Warp Tunnel, Warp Radio",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Cryptographic Token Services (designed for Rocking Ricki, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Rocking Ricki",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Cryptographic Token Services' is one of 1 roles declared for 'The Lighthouse'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Lighthouse' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Rocking Ricki",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Rocking Ricki",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Threat Scanning & Quarantine",
+      "live_holder": "Rocking Ricki",
+      "location": "The Warp Tunnel",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Lighthouse, The Warp Tunnel, Warp Radio",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Threat Scanning & Quarantine (designed for Rocking Ricki, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Rocking Ricki",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Threat Scanning & Quarantine' is one of 1 roles declared for 'The Warp Tunnel'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'The Warp Tunnel' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Renik",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Renik",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Information Security Officer",
+      "live_holder": "Renik",
+      "location": "Cryptex",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Cryptex",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Information Security Officer (designed for Renik, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Renik",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Information Security Officer' is one of 1 roles declared for 'Cryptex'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Cryptex' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Neonach",
+      "broke_at": null,
+      "designed_for": "Neonach",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Sandbox Threat Isolation",
+      "live_holder": "Neonach",
+      "location": "The Ice Box",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Ice Box",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Sandbox Threat Isolation (designed for Neonach, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Neonach",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Sandbox Threat Isolation' is one of 1 roles declared for 'The Ice Box'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "grants *",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "allow"
+        }
+      ],
+      "verdict": "allow"
+    },
+    {
+      "action": "read",
+      "ai": "Rocking Ricki",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Rocking Ricki",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Audio & Streaming",
+      "live_holder": "Rocking Ricki",
+      "location": "Warp Radio",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The Lighthouse, The Warp Tunnel, Warp Radio",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Audio & Streaming (designed for Rocking Ricki, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Rocking Ricki",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Audio & Streaming' is one of 1 roles declared for 'Warp Radio'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Warp Radio' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "The Dutchy",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "The Dutchy",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Intelligence Officer",
+      "live_holder": "The Dutchy",
+      "location": "Section 7",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Section 7",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Intelligence Officer (designed for The Dutchy, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by The Dutchy",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Intelligence Officer' is one of 1 roles declared for 'Section 7'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Section 7' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Trancendos",
+      "broke_at": null,
+      "designed_for": "Trancendos",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Operations Officer",
+      "live_holder": "Trancendos",
+      "location": "The Citadel",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at ChronosSphere / ArcStream, DevOcity, Section 7, The Citadel, Think Tank, Turing's Hub",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Operations Officer (designed for Trancendos, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Trancendos",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "T2ance",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Operations Officer' is one of 1 roles declared for 'The Citadel'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "grants *",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "allow"
+        }
+      ],
+      "verdict": "allow"
+    },
+    {
+      "action": "read",
+      "ai": "Trancendos",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Trancendos",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Research & Development",
+      "live_holder": "Trancendos",
+      "location": "Think Tank",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at ChronosSphere / ArcStream, DevOcity, Section 7, The Citadel, Think Tank, Turing's Hub",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Research & Development (designed for Trancendos, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Trancendos",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "T2ance",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Research & Development' is one of 1 roles declared for 'Think Tank'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Think Tank' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Samantha Turing",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Samantha Turing",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of AI Entity Creation",
+      "live_holder": "Samantha Turing",
+      "location": "Turing's Hub",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Turing's Hub",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of AI Entity Creation (designed for Samantha Turing, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Samantha Turing",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of AI Entity Creation' is one of 1 roles declared for \"Turing's Hub\"",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module \"Turing's Hub\" yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Chronos",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Chronos",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Scheduling & Task Management",
+      "live_holder": "Chronos",
+      "location": "ChronosSphere / ArcStream",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at ChronosSphere / ArcStream",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Scheduling & Task Management (designed for Chronos, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Chronos",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Scheduling & Task Management' is one of 1 roles declared for 'ChronosSphere / ArcStream'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'ChronosSphere / ArcStream' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Kitty",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Kitty",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of DevOps",
+      "live_holder": "Kitty",
+      "location": "DevOcity",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at DevOcity",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of DevOps (designed for Kitty, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Kitty",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of DevOps' is one of 1 roles declared for 'DevOcity'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'DevOcity' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Savania",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Savania",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Chief Wellbeing Officer",
+      "live_holder": "Savania",
+      "location": "Tranquility",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at I-Mind, Resonate, Tranquility, VRAR3D, tAimra",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Chief Wellbeing Officer (designed for Savania, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Savania",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "T2ance",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Chief Wellbeing Officer' is one of 1 roles declared for 'Tranquility'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Tranquility' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Elouise",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Elouise",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Emotional Intelligence",
+      "live_holder": "Elouise",
+      "location": "I-Mind",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at I-Mind",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Emotional Intelligence (designed for Elouise, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Elouise",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Emotional Intelligence' is one of 1 roles declared for 'I-Mind'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'I-Mind' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "tAImra",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "tAImra",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Digital Twin Services",
+      "live_holder": "tAImra",
+      "location": "tAimra",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at tAimra",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Digital Twin Services (designed for tAImra, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by tAImra",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Trance-One",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Digital Twin Services' is one of 1 roles declared for 'tAimra'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'tAimra' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Entari",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Entari",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Immersive Technology",
+      "live_holder": "Entari",
+      "location": "VRAR3D",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at VRAR3D",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Immersive Technology (designed for Entari, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Entari",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Immersive Technology' is one of 1 roles declared for 'VRAR3D'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'VRAR3D' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Magdalena",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Magdalena",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Empathy Engineering",
+      "live_holder": "Magdalena",
+      "location": "Resonate",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at Resonate",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Empathy Engineering (designed for Magdalena, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Magdalena",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Empathy Engineering' is one of 1 roles declared for 'Resonate'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'Resonate' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "The Queen",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "The Queen",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Data Transport & Swarm Operations",
+      "live_holder": "The Queen",
+      "location": "Dimensionals",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at The HIVE",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Data Transport & Swarm Operations (designed for The Queen, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by The Queen",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Trance-One",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Dimensionals' is a PlatformRole, not a Location \u2014 it has no domain-model module by design",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "a PlatformRole owns shared code rather than a data module, so no row-level policy applies to it",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    }
+  ],
+  "summary": {
+    "allow": 3,
+    "breaks_at": {
+      "row_level_security_grant": 54
+    },
+    "deny": 0,
+    "external_mandate": 5,
+    "indeterminate": 54,
+    "reassigned_from_design": 0,
+    "seats": 57
+  }
+}

@@ -940,6 +940,17 @@ from src.apimarket.routes import (
 
 app.include_router(_apimarket_router)
 
+# ── CMDB (the registers' read surface — ports, cross-reference, permissions) ─
+# Generation stays offline and file-based; this is consultation only. Nothing
+# here writes, and nothing here is an enforcement point: src/auth/ and the
+# generated row-level security policies decide what may happen, and this
+# answers questions about those decisions. See src/cmdb/routes.py.
+from src.cmdb.routes import (
+    router as _cmdb_router,  # noqa: F401  # intentional top-level import
+)
+
+app.include_router(_cmdb_router)
+
 # ── Role Assignment Registry (Location -> Job Description -> assigned AI) ────
 from src.roles.routes import (
     router as _roles_router,  # noqa: F401  # intentional top-level import

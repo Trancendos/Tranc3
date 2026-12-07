@@ -447,7 +447,7 @@ scrape_configs:
           lead_ai: 'Junior Cesar'
           category: '3d-games'
 
-  # ── vrar3d — VRAR3D immersion platform (Port 8063) ────────────────────
+  # ── vrar3d — VRAR3D immersion platform (Port 8060) ────────────────────
   - job_name: 'vrar3d'
     metrics_path: '/metrics'
     static_configs:

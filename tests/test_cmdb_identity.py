@@ -242,24 +242,66 @@ class TestTheInconsistencyReportingPathItself:
 
 
 class TestLocationsThatOwnNoService:
-    """Three of the 43 Locations have no service in the EA workbook —
-    API Marketplace, The Citadel and Think Tank. Asking for one is a real
-    question with a real answer, and the answer is not a silent None."""
+    """The serviceless-Location case, which the estate no longer has an example of.
 
-    @pytest.mark.parametrize("location", ["API Marketplace", "The Citadel", "Think Tank"])
-    def test_a_location_with_no_service_raises_naming_the_location(self, location):
+    Until 2026-12-07 three of the 43 Locations had no service row in the EA
+    workbook — API Marketplace, The Citadel and Think Tank — and these tests
+    named all three. They were the awkward ones: two in-process routers and the
+    platform itself, which is why nobody had added them. All three now have a
+    row (`SRV-APIMARKET-001`, `SRV-THINKTANK-001`, `SRV-CITADEL-PLATFORM-001`),
+    `scripts/pid_coverage.py` reports "Locations with no service in the CMDB: 0",
+    and this class's old assertions became assertions that the gap still exists.
+
+    The behaviour they covered still matters, so it is tested here against a
+    synthetic inventory rather than against whichever Location happens to be
+    undocumented this month. A test that pins a real gap as a contract makes
+    closing the gap look like a regression.
+    """
+
+    @pytest.fixture
+    def inventory(self, tmp_path, monkeypatch):
+        """The same synthetic-inventory fixture TestTheInconsistencyReportingPathItself
+        uses, reused rather than re-implemented so one definition of "a CSV this
+        test controls" exists."""
+
+        def _install(rows):
+            path = TestTheInconsistencyReportingPathItself._write_inventory(tmp_path, rows)
+            monkeypatch.setattr(identity, "_SERVICE_INVENTORY", path)
+            identity.reset_cache()
+            return path
+
+        yield _install
+        # The real CSV is cached process-wide; leaving a temp index in place
+        # would silently poison every later test in the session.
+        identity.reset_cache()
+
+    def test_a_location_with_no_service_raises_naming_the_location(self, inventory):
+        # The Spark owns the only row, so The Digital Grid owns none.
+        inventory([{"ServiceID": "SRV-ONLY-001", "ServiceName": "Only", "PID": "PID-SPK"}])
         with pytest.raises(IdentityResolutionError) as excinfo:
-            resolve(location)
+            resolve("The Digital Grid")
         message = str(excinfo.value)
-        assert location in message
+        assert "The Digital Grid" in message
         assert "no service in the EA workbook" in message
 
     def test_services_for_location_rejects_an_unknown_location(self):
         with pytest.raises(IdentityResolutionError):
             services_for_location("Definitely Not A Location")
 
-    def test_services_for_location_returns_empty_for_a_serviceless_location(self):
+    def test_services_for_location_returns_empty_for_a_serviceless_location(self, inventory):
         # Distinct from the unknown case above: the Location is real, it just
         # owns nothing. An empty list is the honest answer; an exception here
         # would conflate "no services" with "no such place".
-        assert services_for_location("The Citadel") == []
+        inventory([{"ServiceID": "SRV-ONLY-001", "ServiceName": "Only", "PID": "PID-SPK"}])
+        assert services_for_location("The Digital Grid") == []
+
+    def test_every_one_of_the_43_locations_now_owns_a_service(self):
+        """The gap the three parametrised cases used to pin, inverted.
+
+        Measured rather than asserted: if a 44th Location is added without a
+        service row, this fails and names it.
+        """
+        from src.entities.platform import PLATFORM_ENTITIES
+
+        missing = sorted(name for name in PLATFORM_ENTITIES if not services_for_location(name))
+        assert not missing, f"Locations with no service in the CMDB: {missing}"

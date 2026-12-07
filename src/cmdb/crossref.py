@@ -110,6 +110,21 @@ class LocationReference:
     compose_service: str = ""
     doc_pack: str = ""
     solution_pack: str = ""
+    #: The Job Descriptions register — the document, and the live endpoint that
+    #: says who currently holds each of this Location's seats. The title itself
+    #: is fixed in code (`JOB_DESCRIPTIONS`); the holder is mutable at runtime,
+    #: so a register that linked only the document would show a stale holder.
+    job_description_page: str = ""
+    job_description_api: str = ""
+    seats_api: str = ""
+    seats: List[str] = field(default_factory=list)
+    #: Infinity Shards — the platform's "power-ups": pluggable capability
+    #: modules an entity can be granted. The catalogue is fixed in the worker;
+    #: what a given entity actually holds is runtime state, so both the
+    #: catalogue and the per-entity endpoints are linked rather than one of them.
+    power_ups_api: str = ""
+    power_rating_api: str = ""
+    power_ups_available: List[str] = field(default_factory=list)
     ais: List[AIReference] = field(default_factory=list)
 
     @property
@@ -126,10 +141,98 @@ class LocationReference:
         return [a.name for a in self.ais if not a.resolvable]
 
 
+def _seats_for(location: str) -> List[object]:
+    """This Location's Job Description seats, or none if they cannot be read.
+
+    57 seats across the 43 Locations plus one PlatformRole, 13 of them
+    non-primary — so a Location's Job Description is not always a single title,
+    and a register carrying only the primary would hide 13 roles.
+    """
+    try:
+        from src.entities.platform import get_seats
+
+        return list(get_seats(location))
+    except Exception:
+        return []
+
+
 def _slug(location: str) -> str:
     from src.townhall.routing import pack_slug
 
     return pack_slug(location)
+
+
+#: The Infinity Shards worker, which owns the power-up catalogue and the
+#: per-entity grants. Read as source rather than over HTTP: the register is
+#: built in CI, where no worker is running, and a register that needs a live
+#: service to be generated cannot be generated.
+SHARDS_WORKER = REPO / "workers" / "infinity-shards-service" / "worker.py"
+SHARDS_PORT = 8045
+
+
+def power_up_catalogue() -> List[Dict[str, object]]:
+    """The power-up (Infinity Shard) catalogue, parsed from the worker source.
+
+    `ast.literal_eval` on the module's own `SHARD_CATALOGUE` assignment, not
+    `import` and not a regular expression: importing the worker would pull in
+    FastAPI and its dependencies for a lookup, and a regex over a nested dict
+    literal breaks on the first apostrophe in a description.
+
+    An unparseable catalogue returns an empty list and the caller reports the
+    power-up columns as unknown — never as "this Location has no power-ups
+    available", which is a different and false statement.
+    """
+    if not SHARDS_WORKER.is_file():
+        return []
+    import ast
+
+    try:
+        tree = ast.parse(SHARDS_WORKER.read_text(encoding="utf-8"))
+    except SyntaxError:
+        return []
+    for node in tree.body:
+        target = ""
+        if isinstance(node, ast.AnnAssign):
+            target = getattr(node.target, "id", "")
+            value = node.value
+        elif isinstance(node, ast.Assign) and node.targets:
+            target = getattr(node.targets[0], "id", "")
+            value = node.value
+        else:
+            continue
+        if target != "SHARD_CATALOGUE" or value is None:
+            continue
+        try:
+            catalogue = ast.literal_eval(value)
+        except ValueError:
+            return []
+        return [
+            {
+                "id": str(key),
+                "name": str(entry.get("name", "")),
+                "tier": str(entry.get("tier", "")),
+                "power_rating": entry.get("power_rating"),
+                "capabilities": list(entry.get("capabilities") or []),
+                "compatible_entities": entry.get("compatible_entities"),
+            }
+            for key, entry in catalogue.items()
+        ]
+    return []
+
+
+def _available_power_ups(pid: str, catalogue: List[Dict[str, object]]) -> List[str]:
+    """Which power-ups this Location's entity may be granted.
+
+    `compatible_entities` is `"*"` for all eight shards today, so every entity
+    may hold every one. That is read from the catalogue rather than assumed,
+    because the field exists precisely so it can stop being `"*"`.
+    """
+    out: List[str] = []
+    for shard in catalogue:
+        compatible = shard.get("compatible_entities")
+        if compatible == "*" or (isinstance(compatible, (list, tuple)) and pid in compatible):
+            out.append(str(shard["id"]))
+    return out
 
 
 def _profile_table() -> Dict[str, Optional[str]]:
@@ -186,6 +289,7 @@ def build() -> List[LocationReference]:
     by_location = {i.location: i for i in interfaces if i.location}
 
     profiles = _profile_table()
+    catalogue = power_up_catalogue()
     rows: List[LocationReference] = []
 
     for name, entity in sorted(PLATFORM_ENTITIES.items()):
@@ -230,6 +334,24 @@ def build() -> List[LocationReference]:
                 worker_port=entity.worker_port,
                 worker_path=entity.worker_path or "",
                 compose_service=(interface.service if interface else ""),
+                job_description_page="docs/governance/LOCATION-FUNCTIONS.md",
+                # /roles is mounted in api.py; the path segment is the Location
+                # name itself, which is why src/roles/routes.py declares
+                # {location:path} — "ChronosSphere / ArcStream" contains a slash.
+                job_description_api=f"/roles/{name}",
+                seats_api=f"/roles/{name}/seats",
+                seats=[s.job_description for s in _seats_for(name)],
+                power_ups_api=(
+                    f"http://infinity-shards-service:{SHARDS_PORT}/entities/{entity.pid}/shards"
+                    if entity.pid
+                    else ""
+                ),
+                power_rating_api=(
+                    f"http://infinity-shards-service:{SHARDS_PORT}/entities/{entity.pid}/power"
+                    if entity.pid
+                    else ""
+                ),
+                power_ups_available=_available_power_ups(entity.pid or "", catalogue),
                 doc_pack=doc_pack.relative_to(REPO).as_posix() if doc_pack.is_file() else "",
                 solution_pack=(
                     solution_pack.relative_to(REPO).as_posix() if solution_pack.is_file() else ""
