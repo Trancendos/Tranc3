@@ -71,7 +71,7 @@ mirrors `PLATFORM_ENTITIES.md` — update together.
 | **The Citadel** | ✅ Self-hosted | Trancendos | ✅ **Complete** | `docs/services/the-citadel/` |
 | **The Void** | 🔧 Migrating | Prometheus (Prime: The Guardian) | ✅ **Complete** | `docs/services/the-void/` [^void-port] |
 | **Luminous** | 🔧 Partial | Cornelius MacIntyre | ✅ **Complete** | `docs/services/luminous/` |
-| **Turing's Hub** | 🔧 Partial | Samantha Turing | ✅ **Complete** | `docs/services/turings-hub/` |
+| **Turing's Hub** | 🔧 Partial | Samantha Turing | ✅ **Complete** | `docs/services/turing-s-hub/` |
 | **Arcadia** | 🔧 Partial | Lilli SC (Prime: Dorris Fontaine) | ✅ **Complete** | `docs/services/arcadia/` |
 | **The Chaos Party** | 🔧 Partial | The Mad Hatter (Prime: The Doctor) | ✅ **Complete** | `docs/services/the-chaos-party/` |
 | **The Library** | ✅ In repo | Zimik | ✅ **Complete** | `docs/services/the-library/` |
@@ -91,9 +91,9 @@ mirrors `PLATFORM_ENTITIES.md` — update together.
 | **The Ice Box** | ✅ In repo | Neonach | ✅ **Complete** | `docs/services/the-ice-box/` |
 | **The Warp Tunnel** | ✅ In repo | Rocking Ricki | ✅ **Complete** | `docs/services/the-warp-tunnel/` |
 | **Warp Radio** | ✅ In repo | Rocking Ricki | ✅ **Complete** | `docs/services/warp-radio/` |
-| **Section 7** | ✅ In repo | The Dutchy | ✅ **Complete** | `docs/services/the-dutchy/` |
+| **Section 7** | ✅ In repo | The Dutchy | ✅ **Complete** | `docs/services/section-7/` |
 | **Think Tank** | ✅ In repo | Trancendos | ✅ **Complete** | `docs/services/think-tank/` |
-| **ChronosSphere / ArcStream** | ✅ In repo | Chronos | ✅ **Complete** | `docs/services/chronosphere-arcstream/` |
+| **ChronosSphere / ArcStream** | ✅ In repo | Chronos | ✅ **Complete** | `docs/services/chronossphere-arcstream/` |
 | **DevOcity** | ✅ In repo | Kitty | ✅ **Complete** | `docs/services/devocity/` |
 | **Tranquility** | ✅ In repo | Savania | ✅ **Complete** | `docs/services/tranquility/` |
 | **I-Mind** | ✅ In repo | Elouise | ✅ **Complete** | `docs/services/i-mind/` |

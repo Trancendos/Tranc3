@@ -19,6 +19,16 @@ rule_files:
   - /etc/prometheus/alerts/*.yml
   - /etc/prometheus/alerts/tranc3-core.yml
 
+# Scrape and probe ports are cross-checked against the CMDB port register by
+# src/cmdb/network.py's monitoring_mismatches(), run by
+# scripts/build_cmdb_network.py --check in CI. Six services, across seven
+# target lines, named a port belonging to a different service when that check
+# was first run — cryptex, observatory (twice), triposr-worker,
+# turings-hub-service, vrar3d and woodpecker-server — including
+# `observatory:8040`, which had the platform's audit log scraped on a port
+# nothing listens on. A wrong port here does not fail loudly: the target is
+# simply down, which is indistinguishable from the service being down. Change a
+# port here only together with the register it is checked against.
 scrape_configs:
   # ── OpenTelemetry Collector ───────────────────────────────────────────
   - job_name: 'otel-collector'
@@ -173,7 +183,7 @@ scrape_configs:
   - job_name: 'observatory'
     metrics_path: '/metrics'
     static_configs:
-      - targets: ['observatory:8040']
+      - targets: ['observatory:8065']
         labels:
           service: 'observatory'
           priority: 'P1'
@@ -306,23 +316,23 @@ scrape_configs:
           - http://ledger-service:8032/health
           - http://model-router-service:8033/health
           - http://workflow-engine-service:8034/health
-          - http://turings-hub-service:8035/health
+          - http://turings-hub-service:8058/health
           - http://langchain-integration-service:8036/health
           - http://deepagents-orchestrator-service:8037/health
           - http://vault-service:8038/health
           - http://mlflow-service:8039/health
           - http://sentinel-station-service:8041/health
           - http://blender-worker:8050/health
-          - http://triposr-worker:8051/health
+          - http://triposr-worker:8111/health
           - http://ffmpeg-worker:8052/health
           - http://qdrant:6333/healthz
           - http://langfuse:3000/api/public/health
           - http://calcom:3000/api/health
           - http://outline:3000/api/health.json
           - http://signoz-frontend:3301
-          - http://cryptex:8039/health
+          - http://cryptex:8053/health
           - http://kestra:8080/api/v1/flows/search?q=
-          - http://observatory:8040/health
+          - http://observatory:8065/health
           - http://jaeger:16686/
     relabel_configs:
       - source_labels: [__address__]
@@ -441,7 +451,7 @@ scrape_configs:
   - job_name: 'vrar3d'
     metrics_path: '/metrics'
     static_configs:
-      - targets: ['vrar3d:8063']
+      - targets: ['vrar3d:8060']
         labels:
           service: 'vrar3d'
           named: 'VRAR3D'
@@ -474,7 +484,7 @@ scrape_configs:
   - job_name: 'woodpecker'
     metrics_path: '/metrics'
     static_configs:
-      - targets: ['woodpecker-server:9000']
+      - targets: ['woodpecker-server:8000']
         labels:
           service: 'woodpecker'
           named: 'Woodpecker CI'
