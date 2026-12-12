@@ -24,7 +24,7 @@
 | Keyboard focus trap | `hooks/useFocusTrap.ts` | Traps Tab/Shift+Tab inside a modal/dialog container, restores focus to the triggering element on close, wired to Escape |
 | Keyboard shortcuts help | `components/KeyboardHelpModal.tsx` | `?`-triggered modal documenting every keyboard shortcut in the app, itself using `useFocusTrap` |
 | Component primitives | 15 `@radix-ui/*` packages (`web/package.json`) | Radix's accessible-by-default dialog/dropdown/tabs/etc. primitives underlie `components/shadcn/` and `components/ui/` |
-| Visual regression + a11y checks (dev-time + CI) | `@storybook/addon-a11y` + `@storybook/addon-vitest` (Storybook 10.4.6, `web/src/stories/`) | Runs axe-core checks against all 8 stories, both in the Storybook UI and headlessly via `npm run test` (Vitest browser mode, Playwright/Chromium) — wired into `.forgejo/workflows/frontend-build.yml` as a real CI step (§3) |
+| Visual regression + a11y checks (dev-time + CI) | `@storybook/addon-a11y` + `@storybook/addon-vitest` (Storybook 10.6.9, `web/src/stories/`) | Runs axe-core checks against all 8 stories, both in the Storybook UI and headlessly via `npm run test` (Vitest browser mode, Playwright/Chromium) — wired into `.forgejo/workflows/frontend-build.yml` as a real CI step (§3) |
 
 Grep confirms 61 files under `web/src/` use `aria-*`/`role=` attributes directly, on top of what
 Radix supplies internally.
