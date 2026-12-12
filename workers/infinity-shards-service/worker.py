@@ -572,37 +572,12 @@ async def invoke_shard(shard_type: str, req: InvokeShardRequest):
             detail=f"Entity '{req.entity_id}' does not have the {meta['name']} attached",
         )
 
-    config = json.loads(row["config"])
-
-    # Route to the appropriate backend based on shard type + capability
-    result = _dispatch_capability(shard_type, req.capability, req.payload, config)
-
-    # Log the invocation
-    now = datetime.now(timezone.utc).isoformat()
-    with get_db() as conn:
-        conn.execute(
-            """INSERT INTO shard_invocations
-               (id, entity_id, shard_type, capability, input_summary, result_summary, invoked_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?)""",
-            (
-                str(uuid.uuid4()),
-                req.entity_id,
-                shard_type,
-                req.capability,
-                str(req.payload)[:200],
-                str(result)[:200],
-                now,
-            ),
-        )
-        conn.commit()
-
-    return {
-        "entity_id": req.entity_id,
-        "shard_type": shard_type,
-        "capability": req.capability,
-        "result": result,
-        "timestamp": now,
-    }
+    # Routing acknowledgements are not evidence of execution. Do not dispatch
+    # or record payload text until the authenticated backend contract is ready.
+    raise HTTPException(
+        status_code=503,
+        detail="Shard backend execution unavailable pending verified integration",
+    )
 
 
 def _dispatch_capability(
