@@ -341,6 +341,25 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   **Standing** (`src/cmdb/relations.py`) is cohort-relative and never a single number,
   because a stability-based score would rank The Mad Hatter last for running the
   adversarial testing it exists to run. Read it before adding any score to this estate
+- `docs/governance/CMDB-COMPETITIVE-POSITION.md` — the CMDB, discovery and AI
+  registers measured against the companies selling the same thing, in the three
+  markets they land in: CMDB/discovery (ServiceNow, Device42 — **bought by
+  Freshworks for $230M in 2024**, which is the pattern: the service desk buying
+  the discovery engine), internal developer portals (Backstage's real cost is
+  ~2 dedicated engineers; this estate's portal is generated in CI and staffed by
+  nobody), and the **AI agent registry market that appeared in 2026** — Microsoft
+  Agent 365, AWS Bedrock AgentCore, Google Gemini Enterprise, MuleSoft on A2A,
+  SAP AI Agent Hub, Credo AI, SailPoint Agentic Fabric. The finding worth keeping:
+  every one of those ships an agent **card** — a declared description — and a card
+  is a claim. Nothing checks it against the system, nothing gives it a cohort, and
+  nothing distinguishes "unevaluated" from "fine". All three are already answered
+  here by `crossref.validate()`, `relations.py`'s cohorts and the `unknown`/`no`
+  split every register keeps. That is the narrow, defensible difference, and the
+  document names what would throw it away: adding an agent, a CI health score, or
+  enforcement from the register. Highest-leverage action it identifies is an
+  A2A-compatible export of the AI registry. Source discipline follows
+  `EXTERNAL-ASSESSMENT-REVIEW.md` — corporate facts from filings, capability
+  claims from vendor comparison pages marked directional
 - `docs/governance/UNDEPLOYED-WORKER-ANALYSIS.md` — the **seven workers that build,
   are documented in the worker map above with ports, and have no
   `docker-compose.production.yml` service at all**, so they cannot receive traffic:
