@@ -60,7 +60,7 @@ jobs:
 
       - name: Black Duck SCA scan
         if: steps.products.outputs.configured == 'true'
-        uses: blackduck-inc/black-duck-security-scan@152247222aa9cd38124acd5c0cf60f4db71adc3f
+        uses: blackduck-inc/black-duck-security-scan@d8375979d21af3848d894171815d0285f9a4d983
         with:
           ### ---------- BLACKDUCK SCA SCANNING: REQUIRED FIELDS ----------
           blackducksca_url: ${{ vars.BLACKDUCKSCA_URL }}
