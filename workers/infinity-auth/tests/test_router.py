@@ -239,3 +239,50 @@ def test_update_role_requires_admin(test_client):
         headers={"Authorization": f"Bearer {access_token}"},
     )
     assert resp.status_code == 403
+
+
+# ── Fail closed before any write when no token signer is installed ────────────
+
+
+def _signer_missing(monkeypatch):
+    import router as auth_router
+
+    monkeypatch.setattr(auth_router, "token_signing_available", lambda: False)
+
+
+def test_register_refused_before_user_is_created_without_signer(test_client, tmp_db, monkeypatch):
+    _signer_missing(monkeypatch)
+    resp = test_client.post(
+        "/auth/register",
+        json={"username": "nosigner", "email": "nosigner@example.com", "password": "securepass123"},
+    )
+    assert resp.status_code == 503
+    row = tmp_db.execute("SELECT user_id FROM users WHERE username = ?", ("nosigner",)).fetchone()
+    assert row is None, "register wrote a user row and then failed to issue a token"
+
+
+def test_refresh_refused_before_session_is_rotated_without_signer(test_client, tmp_db, monkeypatch):
+    reg = test_client.post(
+        "/auth/register",
+        json={"username": "rotator", "email": "rotator@example.com", "password": "securepass123"},
+    )
+    old_refresh = reg.json()["refresh_token"]
+    _signer_missing(monkeypatch)
+    resp = test_client.post("/auth/refresh", json={"refresh_token": old_refresh})
+    assert resp.status_code == 503
+    still_there = tmp_db.execute(
+        "SELECT session_id FROM sessions WHERE refresh_token = ?", (old_refresh,)
+    ).fetchone()
+    assert still_there is not None, "refresh revoked the old session without issuing a new one"
+
+
+def test_login_refused_without_signer(test_client, monkeypatch):
+    test_client.post(
+        "/auth/register",
+        json={"username": "lognosig", "email": "lognosig@example.com", "password": "securepass123"},
+    )
+    _signer_missing(monkeypatch)
+    resp = test_client.post(
+        "/auth/login", json={"username": "lognosig", "password": "securepass123"}
+    )
+    assert resp.status_code == 503

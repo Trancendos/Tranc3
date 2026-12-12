@@ -31,6 +31,7 @@ from service import (
     get_tier_for_role,
     hash_backup_code,
     hash_password,
+    token_signing_available,
     verify_password,
     verify_totp,
 )
@@ -105,6 +106,21 @@ async def rate_limit_check(request: Request) -> None:
         raise HTTPException(status_code=429, detail="Rate limit exceeded")
 
 
+async def require_token_signer() -> None:
+    """Refuse token-issuing requests with 503 before any database write.
+
+    Runs as a dependency so register, login, refresh and the OIDC token endpoint
+    stop before creating a user, consuming a backup code or rotating a session
+    when no signer is installed. The alternative — failing inside
+    create_access_token after commit — leaves state changed and no token issued.
+    """
+    if not token_signing_available():
+        raise HTTPException(
+            status_code=503,
+            detail="Token signing unavailable; authentication is temporarily disabled",
+        )
+
+
 # ── Health ──────────────────────────────────────────────────────────────────────
 
 
@@ -136,7 +152,11 @@ async def health():
 
 
 @router.post("/auth/register", response_model=TokenResponse)
-async def register(user: UserRegister, _=Depends(rate_limit_check)):
+async def register(
+    user: UserRegister,
+    _=Depends(rate_limit_check),
+    __=Depends(require_token_signer),
+):
     """Register a new user account.
 
     Phase 22.5: Includes role in JWT claims for Infinity Gate routing.
@@ -202,7 +222,11 @@ async def register(user: UserRegister, _=Depends(rate_limit_check)):
 
 
 @router.post("/auth/login", response_model=TokenResponse)
-async def login(credentials: UserLogin, _=Depends(rate_limit_check)):
+async def login(
+    credentials: UserLogin,
+    _=Depends(rate_limit_check),
+    __=Depends(require_token_signer),
+):
     """Authenticate a user and issue tokens.
 
     Phase 22.5: Includes role/tier/infinity_role in JWT claims.
@@ -307,7 +331,11 @@ async def login(credentials: UserLogin, _=Depends(rate_limit_check)):
 
 
 @router.post("/auth/refresh", response_model=TokenResponse)
-async def refresh_token(request: RefreshRequest, _=Depends(rate_limit_check)):
+async def refresh_token(
+    request: RefreshRequest,
+    _=Depends(rate_limit_check),
+    __=Depends(require_token_signer),
+):
     """Refresh an access token using a valid refresh token."""
     db = _get_db()
 
@@ -664,7 +692,7 @@ async def authorize(
 
 
 @router.post("/auth/token", tags=["oidc"])
-async def token_endpoint(req: TokenRequest):
+async def token_endpoint(req: TokenRequest, _=Depends(require_token_signer)):
     """OAuth2 token endpoint — authorization_code + refresh_token grant."""
     if req.grant_type == "refresh_token":
         if not req.refresh_token:
