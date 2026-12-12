@@ -256,14 +256,109 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   offer: a sensor that cannot see reports exactly what a clean estate reports,
   so every sensor declares a **probe** — a planted defect it must flag — and one
   that reports clean while failing its own probe is recorded blind. Read it
-  before adding any scanner to this estate
+  before adding any scanner to this estate.
+
+  **Verdict expiry** (`src/immune/verdict.py`, `scripts/check_verdict_freshness.py`,
+  run in both copies of `production-gate.yml`) applies the same rule to the gate
+  rather than only to the scanners under it. The census answers a question about a
+  *live* advisory feed, so its answer has a shelf life the recorded check-run
+  conclusion does not — and GitHub satisfies a required check from any green on the
+  head commit, however old. Measured 2026-10-13: **eight** open pull requests
+  and `main` itself — nine subjects — held a green Production merge gate timestamped inside one
+  forty-five-minute window on 2026-10-05, all predating the seventeen advisories
+  that landed in between; seven also read `mergeable_state: clean`. A stale verdict
+  no longer counts as a pass — `freshness()` keeps `stale` distinct from `unknown`,
+  and the gate refuses both — because the asymmetry matters: an expired *suppression* delays a fix, an expired *pass* ships. The TTL
+  defaults to 24h, which is not invented — it is the interval
+  `supply-chain-watch.yml` already commits to, for CRA Art. 14(1).
+
+  **The gap this left, and how it was closed.** Five reviewers raised the same
+  limitation and they were right: the in-gate step runs only when the gate runs,
+  immediately after a fresh census. An idle pull request whose head stops moving
+  keeps its recorded green, and GitHub keeps accepting it — so that change made
+  every *new* gate run prove its answer is current, and could not expire an answer
+  already recorded.
+
+  That is no longer theoretical, and it is no longer open. Measured 2026-12-06:
+  **#1408** ("Sentinel: [CRITICAL] Fix authentication bypass in token
+  verification") merged on a `Production merge gate` green timestamped
+  2026-10-19T22:05:46Z — **47 days** earlier — while the same commit carried
+  `Pytest` **failure** @ 22:11:12Z and `Service Topology` **failure** @ 22:01:11Z.
+  The green predated both failures by minutes, and a CRITICAL security fix went in
+  on it. A sweep of the repository the same day found **29 open heads relying on a
+  recorded gate green, all 29 expired**, the oldest by 2,175 hours.
+
+  `verdict-sweep.yml` + `scripts/sweep_relied_upon_verdicts.py` close it, on a
+  schedule rather than a push, because what they watch is the passage of time and
+  the head does not move. For every open pull request and the default branch the
+  sweep reads the recorded gate conclusion, measures its age against the same TTL,
+  and publishes `immune/census-verdict` — the context
+  `check_verdict_freshness.py` already writes, so the two speak with one voice —
+  as a status **beside** the aging conclusion rather than over it. The recorded
+  green is history and stays visible; what is new is a current answer about
+  whether it still means anything. Nothing writes to `check-runs` or
+  `check-suites`. The sweep measures and never posts: a separate step holds the
+  write token, inherited from `check_verdict_freshness.py`'s own rule that "a step
+  that measures should not also hold a write token". It does not re-run the gate —
+  an expired pass is a statement about what is *not* known, and re-measuring is an
+  owner's decision. A sweep that cannot read the API exits 2 and is never reported
+  as clean
+
+  **The App register** (`config/estate/github_apps.yaml`,
+  `scripts/check_app_inventory.py`, run in `ci.yml`) is the fourth register of
+  controls, after `.github/workflows/`, `.forgejo/workflows/` and
+  `.pre-commit-config.yaml` — counts deliberately not restated here, because
+  `check_workflow_inventory.py` matches only the original sentences by exact regex,
+  so a second copy would read 28/33/22 forever while CI corrected the first. The
+  first three work because a file on disk
+  can be counted; an installed GitHub App leaves no file, so nothing here could be
+  counted and nothing was. Measured 2026-10-16: **22** Apps act on this repository,
+  **11** publishing commit checks — and four of those eleven were not documented
+  as installed commit-check Apps: `debricked` (SCA), `gitguardian` (secret scanning),
+  `codefactor-io` and `mermaid-diagram-sync-assistant`. Two are security scanners,
+  which is precisely what the sentence above says to read this document before
+  adding. `ecc-tools` alone posted 134 comments across five pull requests. **Nine**
+  rows are `undecided`, and that is a queue the estate owes an answer to rather
+  than a verdict assigned away by judgement — the Backlog Routing Register's rule
+  for `_unrouted_`, applied to Apps. `codefactor-io` was the tenth and is now
+  `keep`: it was the only control here that could see a real B310 in
+  `scripts/check_app_inventory.py`, because it runs bandit with its own config
+  while ruff never selects the security family and this repo's bandit excludes
+  `scripts/` and skips B310. The checker validates the register offline on
+  every PR; proving it *complete* needs `--measure` and a token, and without one it
+  reports `unknown` rather than clean
+
+  **Inert suppressions** (`scripts/check_inert_suppressions.py`,
+  `config/immune/noqa_ceiling.txt`, run in `ci.yml`) came out of the App register's
+  own first day: `codefactor-io` flagged a real B310 in the register's checker, and
+  following it found that the suppression on that line silenced nothing. `S` —
+  flake8-bandit, the security family — is **not** in `[tool.ruff.lint] select`, so ruff
+  never raises it here. Probed: a file containing `os.system(user_input)`,
+  `subprocess.call(..., shell=True)`, `exec()` and `eval()` passes this repo's ruff
+  config with "All checks passed!", and reports four findings under `--select S`.
+  Measured 2026-12-06: **174 of 803** suppression codes in the tree are inert (22%),
+  **58** of them in the security family (`S` followed by digits — flake8-bandit; the
+  earlier 61 counted `SLF001`, which is flake8-self), plus **2** bare directives that
+  silence every rule on their line forever. (First measured at 177 of 804; the ratchet
+  is why that fell rather than drifted.) Both counts are ratcheted — they may fall, never rise —
+  following `check_nosec_specificity.py`'s reasoning that a guard failing on the
+  backlog gets bypassed rather than satisfied. The finding surfaced only because
+  CodeFactor runs bandit with its own config while this repo's `[tool.bandit]`
+  excludes `scripts/` and skips `B310`, so an undocumented App was the estate's only
+  working sensor there. **Not decided here:** whether to select `S`. That would raise
+  14,473 findings, 13,425 of them `assert` in tests bandit already skips — and those
+  two move with every test file added, so they are a scale, not a tracked figure. The
+  number that should drive the decision is **263** findings on `scripts/`+`workers/`
+  against **37** on `src/`+`api.py`, in classes bandit does not skip. An owner's call,
+  not a checker's decision
 - `docs/governance/EXTERNAL-ASSESSMENT-REVIEW.md` — three externally supplied AI
   assessments of Tranc3 checked claim by claim. The rule they establish: **they
   reliably read the issue tracker and reliably invent the aggregates.** Document 3
   named all eleven cited issues correctly (#284, #337, #336, #334, #1180, #995,
   #991, #990, #1146, #969, #474) — the whole open backlog — and then described that
-  backlog as 863 issues. Measured: **12 open issues, 3,118 tracked files** (not 863
-  and 2,259). So act on their findings and ignore their counts, and do not build the
+  backlog as 863 issues. Measured when that review was written: **12 open issues,
+  3,118 tracked files** (not 863 and 2,259); re-measured 2026-12-06, **16 open issues
+  and 3,368 tracked files**, which moves neither conclusion. So act on their findings and ignore their counts, and do not build the
   "triage blitz" machinery all three propose for a backlog that does not exist.
   Read it before acting on any externally generated report of this estate
 - `docs/governance/AGENT-DAEMON-FLEET-DECISION.md` — why all fourteen
@@ -272,8 +367,9 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   agent is a grant of authority, not a document** — `charliecreates` already held
   the write access it used to open those PRs, nothing in this repo reads
   `.agents/`, so merging a `DAEMON.md` arms an agent rather than documenting one.
-  Measured against each: no Linear integration exists (4 of them), 12 open issues
-  is not a backlog needing triage machinery (3), `pr-metadata` would normalise
+  Measured against each: no Linear integration exists (4 of them), an open backlog in
+  the low tens — 12 when that decision was taken, 16 on 2026-12-06 — is not a backlog
+  needing triage machinery (3), `pr-metadata` would normalise
   away the measured evidence this estate writes into PR bodies (1), two push to
   PR branches across a 78-deep queue against `CLAUDE.md`'s own rate-limit policy,
   and `pr-review` would be the ninth review bot. Read it before merging any
@@ -556,7 +652,7 @@ pipelines — but it is dormant, so today GitHub Actions is the only CI that act
 an act-runner on the Citadel host that the cloud-only phase defers standing back up. None of them
 execute. Describe them as the target state, not as a system currently gating anything.
 
-`.github/workflows/` has **28** files (this said 12 until 2026-08-28, 20 until 2026-09-03 when
+`.github/workflows/` has **29** files (this said 12 until 2026-08-28, 20 until 2026-09-03 when
 `codecov.yml` was retired, and **19 until 2026-09-28, against 28 on disk**). Several gate this
 repo's PRs directly (`ci.yml`'s Ruff/lint, Service Topology and Pytest jobs, `codeql.yml`,
 `trivy.yml`, `python.yml`, `rust.yml`, `go.yml`, `production-gate.yml`, `submodule-pins.yml`,
@@ -589,7 +685,7 @@ pytest output was `....E`. The suppression was not "run everything and ignore fa
 `tests/test_backup_service.py` executing during collection; `scripts/check_test_env_isolation.py`
 now fails CI on that pattern.
 
-Two of the 28 are deliberate, narrow exceptions for GitHub-native features with no Forgejo
+Two of the 29 are deliberate, narrow exceptions for GitHub-native features with no Forgejo
 equivalent — `publish-wiki.yml` (GitHub Wiki) and `publish-matrix-site.yml` (GitHub Pages, publishing
 `docs/architecture/ea-workbook/Trancendos_Master_Service_Matrix.xlsx`). Prefer Forgejo for new
 deployment/build automation; GitHub Actions stays in play for checks GitHub itself needs to run
