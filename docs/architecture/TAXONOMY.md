@@ -12,7 +12,7 @@ never been assembled:
 
 | Branch | Read from |
 |---|---|
-| **Locations** | `PLATFORM_ENTITIES` — 43 entities, their abilities, code paths and ports |
+| **Locations** | `PLATFORM_ENTITIES` — 44 entities, their abilities, code paths and ports |
 | **AIs** | `get_orchestration_tier()` for the tier, `src/personality/profiles/` for profile and personality, `agent_teams` / `bot_01..04` for agents and bots |
 | **Dimensionals (Shared-Core)** | the `Dimensionals/`, `src/mesh/` and `shared_core/` trees, classified into Services, Middleware, Databases, Mesh and Routers |
 
@@ -20,22 +20,24 @@ never been assembled:
 
 | Node kind | Count |
 |---|---:|
-| Location | 43 |
-| Ability | 180 |
+| Location | 44 |
+| Ability | 182 |
 | Component | 173 |
 | Module | 213 |
 | Nanoservice | 73 |
-| Job Description | 56 |
-| Power Up | 344 |
+| Job Description | 57 |
+| Power Up | 352 |
 | Ai | 47 |
 | Trait | 564 |
-| Agent | 102 |
-| Bot | 204 |
+| Agent | 104 |
+| Bot | 208 |
 | Dimensional | 43 |
 
 ## Gaps
 
-None. Every branch of the structure is populated by a source in this repository. That is a statement about coverage, not quality: it says each level has content, not that the content is complete.
+Branches the structure declares and nothing in the repository populates. This is a queue, not a defect list — each one is a place the taxonomy is ahead of the code.
+
+- `Components`
 
 ## Tree (to depth 3)
 
@@ -46,6 +48,14 @@ None. Every branch of the structure is populated by a source in this repository.
         - _2 more — see `taxonomy.json`_
       - **Components**
         - _2 more — see `taxonomy.json`_
+      - **Job Descriptions**
+        - _1 more — see `taxonomy.json`_
+      - **Power Ups**
+        - _8 more — see `taxonomy.json`_
+    - **ArcStream** — `src/entities/platform.py` · Temporal Debugging and Timeline Analysis
+      - **Abilities**
+        - _2 more — see `taxonomy.json`_
+      - **Components**
       - **Job Descriptions**
         - _1 more — see `taxonomy.json`_
       - **Power Ups**
@@ -68,7 +78,7 @@ None. Every branch of the structure is populated by a source in this repository.
         - _10 more — see `taxonomy.json`_
       - **Power Ups**
         - _8 more — see `taxonomy.json`_
-    - **ChronosSphere / ArcStream** — `src/entities/platform.py` · Task, Time and Scheduling Management
+    - **ChronosSphere** — `src/entities/platform.py` · Task, Time and Scheduling Management
       - **Abilities**
         - _2 more — see `taxonomy.json`_
       - **Components**
@@ -457,6 +467,8 @@ None. Every branch of the structure is populated by a source in this repository.
     - **Tier 3 (Lead AI)** — `src/entities/platform.py::get_orchestration_tier`
       - **Solarscene** — `src/entities/platform.py`
         - _4 more — see `taxonomy.json`_
+      - **Chronos** — `src/entities/platform.py`
+        - _5 more — see `taxonomy.json`_
       - **Lilli SC** — `src/entities/platform.py`
         - _4 more — see `taxonomy.json`_
       - **Clarence Porter** — `src/entities/platform.py`
@@ -468,8 +480,6 @@ None. Every branch of the structure is populated by a source in this repository.
       - **Edward Porter** — `src/entities/platform.py`
         - _4 more — see `taxonomy.json`_
       - **James Porter** — `src/entities/platform.py`
-        - _4 more — see `taxonomy.json`_
-      - **Chronos** — `src/entities/platform.py`
         - _4 more — see `taxonomy.json`_
       - **Renik** — `src/entities/platform.py`
         - _4 more — see `taxonomy.json`_

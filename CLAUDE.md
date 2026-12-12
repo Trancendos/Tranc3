@@ -42,7 +42,18 @@ The `tranc3-bots` sub-project has its own pyproject.toml with matching pytest co
 
 Every service, location, and subsystem has a canonical code name. Use ONLY these names in code, comments, routes, log messages, and documentation.
 
-Canonical reference for all 43 platform entities: `PLATFORM_ENTITIES.md` and `src/entities/platform.py`.
+Canonical reference for all **44** platform entities: `PLATFORM_ENTITIES.md` and
+`src/entities/platform.py`. It was 43 until 2026-12-12, when the owner split
+`ChronosSphere / ArcStream` into two Locations — "ArcStream and ChronosSphere are 2 separate
+locations so they'll need splitting they are both managed by chronos though." Chronos leads
+both, which is not new in kind: Rocking Ricki leads three, Voxx and Trancendos two each.
+ChronosSphere kept `PID-CHR`, `AID-CHR-01` and `workers/cron-service/` on 8021 because that
+worker schedules future work; ArcStream took the temporal-debugging half as `PID-ARS` with **no
+port and no code**, because nothing in this repository replays state and a port would be a claim
+the estate cannot answer. `PID-ARS` and not `PID-ARC`: Arcadia holds `PID-ARC`, and the first
+attempt gave both Locations one PID with nothing noticing — `scripts/check_id_registry_alignment.py`
+now fails on a PID held by two Locations, and `scripts/entity_registry_conformance.py`'s
+exemption list is five rather than four, with ArcStream's reason written in it.
 
 **Location Functions & Job Descriptions.** Every Location has a functional Job Description title
 (e.g. Royal Bank of Arcadia → Chief Financial Officer) distinct from its canonical `lead_ai` name
@@ -160,7 +171,8 @@ mounted in `api.py`).
 | **Section 7** | The Dutchy | Intelligence & market analysis | ✅ In repo | `src/research/` |
 | **The Citadel** | Trancendos | Strategic ops & DevOps fortress | ✅ Self-hosted | Docker Compose + Traefik + Forgejo |
 | **Think Tank** | Trancendos | R&D centre — solutions & forefront technologies | ✅ In repo | `src/quantum/` (router registered in `api.py`), `src/deepmind/` |
-| **ChronosSphere / ArcStream** | Chronos | Task, time & scheduling management | ✅ In repo | `workers/cron-service/` (standalone worker, port 8021); Cal.com planned integration |
+| **ChronosSphere** | Chronos | Task, time & scheduling management | ✅ In repo | `workers/cron-service/` (standalone worker, port 8021); Cal.com planned integration |
+| **ArcStream** | Chronos | Temporal debugging & timeline analysis — state replay, sequence reconstruction | 📋 Planned | **none** — no worker, no router, no compose service, no port. Split from ChronosSphere 2026-12-12; see `docs/services/arcstream/README.md` |
 | **DevOcity** | Kitty | Development operations hub | ✅ Self-hosted | `workers/devocity/` (Port 8110) — supersedes the old `src/devocity/` router once mounted in `api.py`, unmounted (dead duplicate removed); custom dev portal concept |
 | **Tranquility** | Savania | Wellbeing central hub | ✅ In repo | `src/tranquility/` (router registered in `api.py`) |
 | **I-Mind** | Elouise | Sensitivity to emotion engine | ✅ In repo | `src/imind/` (router registered in `api.py`) |
@@ -329,6 +341,28 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   **Standing** (`src/cmdb/relations.py`) is cohort-relative and never a single number,
   because a stability-based score would rank The Mad Hatter last for running the
   adversarial testing it exists to run. Read it before adding any score to this estate
+- `docs/governance/UNDEPLOYED-WORKER-ANALYSIS.md` — the **seven workers that build,
+  are documented in the worker map above with ports, and have no
+  `docker-compose.production.yml` service at all**, so they cannot receive traffic:
+  `infinity-portal-service` (8042), `infinity-one-service` (8043),
+  `infinity-admin-service` (8044), `infinity-shards-service` (8045),
+  `infinity-bridge-service` (8070), `gateway-service` (8040) and
+  `dimensional-nexus-service` (8050). Found by `scripts/cmdb_discovery.py`. They are not
+  abandoned stubs — three of them are the **best-structured services in the estate**
+  (the Phase 25+ modular layout, with `worker.py` kept only as a uvicorn shim), and
+  together they are 7,191 lines of implementation with 1,667 lines of tests. The
+  flags, in severity order: `infinity-one-service` has 1,008 lines of identity CRUD
+  with **no authentication on any of its thirteen routes** and no tests, where every
+  deployed worker that writes gates itself via
+  `Dimensionals.service_auth_fastapi`; `gateway-service` does have RBAC/ABAC but
+  `service.py:237` turns an unauthenticated request into an anonymous *user*
+  principal rather than a refusal, which is fail-open in a proxy. The merge analysis
+  came out against the obvious answer twice: the four identity services are four
+  distinct concerns, not duplicates, and what is actually wrong is that three of them
+  key on `user_id` with no declared authority over what one is; and
+  `infinity-bridge-service` and `dimensional-nexus-service` are two of three
+  deliberate bridges carrying different traffic. Read it before deploying or merging
+  any of the seven
 - `docs/architecture/topology-3d.json` — the estate's shape derived from compose, `api.py` and
   the entity register; regenerated by `scripts/build_topology_3d.py --check`
 - `docker-compose.production.yml` — Full production stack (29 workers + infrastructure)

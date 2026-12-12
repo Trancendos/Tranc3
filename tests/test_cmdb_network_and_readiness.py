@@ -125,7 +125,10 @@ def test_next_free_port_consults_more_than_compose():
 
 def test_every_location_has_a_doc_pack_and_a_solution_pack():
     rows = xr.build()
-    assert len(rows) == 43, "the platform has 43 Locations; adding a 44th is a platform change"
+    # Was 43 and said "adding a 44th is a platform change". One was added:
+    # the owner split "ChronosSphere / ArcStream" on 2026-12-12. The test did
+    # its job — it made the change visible rather than letting it pass.
+    assert len(rows) == 44, "the platform has 44 Locations since the ArcStream split"
     missing_docs = [r.location for r in rows if not r.doc_pack]
     missing_packs = [r.location for r in rows if not r.solution_pack]
     assert not missing_docs, f"no doc pack: {missing_docs}"

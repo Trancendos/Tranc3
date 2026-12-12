@@ -295,7 +295,7 @@ class TestLocationsThatOwnNoService:
         inventory([{"ServiceID": "SRV-ONLY-001", "ServiceName": "Only", "PID": "PID-SPK"}])
         assert services_for_location("The Digital Grid") == []
 
-    def test_every_one_of_the_43_locations_now_owns_a_service(self):
+    def test_every_one_of_the_44_locations_now_owns_a_service(self):
         """The gap the three parametrised cases used to pin, inverted.
 
         Measured rather than asserted: if a 44th Location is added without a

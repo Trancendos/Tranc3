@@ -44,7 +44,7 @@ Canonical reference for all 43 platform locations and their entity hierarchies.
 | Nexus AI | Nexus-Prime (Lead AI) | The Nexus (same name as location — tight coupling) |
 | Bot naming | All bots: Title-Case-Bot format | Inconsistent: some had -Bot suffix, some didn't |
 | Wireframe collision | Layout-Bot (Studio) / Wireframe-Bot (Turing's Hub) | Same name in two locations |
-| The Weaver collision | The Flow-Weaver (Digital Grid) / The Time-Weaver (ChronosSphere) / The Weaver (Fabulousa) | Same agent name in three locations |
+| The Weaver collision | The Flow-Weaver (Digital Grid) / The Time-Weaver (ArcStream) / The Weaver (Fabulousa) | Same agent name in three locations |
 | The Guide collision | The Guide (Tranquility) / The VR-Guide (VRAR3D) | Same agent name in two locations |
 | Stamp collision | Stamp-Bot (Town Hall) / Seal-Stamp-Bot (Lighthouse) | Same bot name in two locations |
 | Scanner collision | Scanner-Bot (DocUtari) / Scan-Bot (Warp Tunnel) | Same bot name in two locations |
@@ -74,7 +74,8 @@ Canonical reference for all 43 platform locations and their entity hierarchies.
 | 8018 | `email-service` | Arcadia | Lilli SC | PID-ARC | Supporting layer |
 | 8019 | `sms-service` | The Nexus | Nexus-Prime | PID-NXS | Supporting layer |
 | 8020 | `storage-service` | DocUtari | Fiddsy | PID-DOC | Supporting layer |
-| 8021 | `cron-service` | ChronosSphere / ArcStream | Chronos | PID-CHR | Primary worker |
+| 8021 | `cron-service` | ChronosSphere | Chronos | PID-CHR | Primary worker |
+| _none_ | _none_ | ArcStream | Chronos | PID-ARS | **Not deployed** — no worker implements temporal replay |
 | 8022 | `queue-service` | The HIVE | The Queen | PID-HVE | Primary worker |
 | 8023 | `cache-service` | The HIVE | The Queen | PID-HVE | Supporting layer |
 | 8024 | `config-service` | The Void | Prometheus | PID-VOI | Primary worker |
@@ -116,7 +117,7 @@ Canonical reference for all 43 platform locations and their entity hierarchies.
 | **PID-HVE** | **The HIVE** | Architectural | The Queen (AID-HVE-01) | Cornelius MacIntyre | Swarm-Leader (SID-HVE-01) | Hive-Mind (SID-HVE-02) | Worker-Bee-Bot (NID-HVE-01) | Drone-7-Bot (NID-HVE-02) | Nectar-Fetch-Bot (NID-HVE-03) | Comb-Builder-Bot (NID-HVE-04) |
 | **PID-LUM** | **Luminous** | Architectural | Cornelius MacIntyre (AID-LUM-01) | Cornelius MacIntyre | Synapse (SID-LUM-01) | Cortex (SID-LUM-02) | Neuron-1-Bot (NID-LUM-01) | Neuron-2-Bot (NID-LUM-02) | Dendrite-Bot (NID-LUM-03) | Axon-Bot (NID-LUM-04) |
 | **PID-TWH** | **The Town Hall** | Architectural | Tristuran (AID-TWH-01) | Cornelius MacIntyre | The Auditor (SID-TWH-01) | The Bailiff (SID-TWH-02) | Gavel-Bot (NID-TWH-01) | Scroll-Bot (NID-TWH-02) | Red-Tape-Bot (NID-TWH-03) | Stamp-Bot (NID-TWH-04) |
-| **PID-ARC** | **Arcadia** | Commercial / Financial | Lilli SC (AID-ARC-01) | Dorris Fontaine | Forum-Mod (SID-ARC-01) | Campaign-Mgr (SID-ARC-02) | Mail-Sorter-Bot (NID-ARC-01) | Thread-Pumper-Bot (NID-ARC-02) | UI-Renderer-Bot (NID-ARC-03) | Cache-Fetch-Bot (NID-ARC-04) |
+| **PID-ARC** | **Arcadia** | Commercial / Financial | Lilli SC (AID-ARC-01) | Dorris Fontaine | Forum-Mod (SID-ARS-01) | Campaign-Mgr (SID-ARS-02) | Mail-Sorter-Bot (NID-ARS-01) | Thread-Pumper-Bot (NID-ARS-02) | UI-Renderer-Bot (NID-ARS-03) | Cache-Fetch-Bot (NID-ARS-04) |
 | **PID-ART** | **The Artifactory** | Commercial / Financial | Lunascene (AID-ART-01) | Dorris Fontaine | The Librarian (SID-ART-01) | The Archivist (SID-ART-02) | Packer-Bot (NID-ART-01) | Unpacker-Bot (NID-ART-02) | Checksum-Bot (NID-ART-03) | Versioner-Bot (NID-ART-04) |
 | **PID-APM** | **API Marketplace** | Commercial / Financial | Solarscene (AID-APM-01) | Dorris Fontaine | The Broker (SID-APM-01) | The Diplomat (SID-APM-02) | GET-Bot (NID-APM-01) | POST-Bot (NID-APM-02) | PUT-Bot (NID-APM-03) | DELETE-Bot (NID-APM-04) |
 | **PID-RBA** | **Royal Bank of Arcadia** | Commercial / Financial | Dorris Fontaine (AID-RBA-01) | Cornelius MacIntyre | The Treasurer (SID-RBA-01) | The Actuary (SID-RBA-02) | Ledger-Bot (NID-RBA-01) | Coin-Bot (NID-RBA-02) | Ticker-Bot (NID-RBA-03) | Receipt-Bot (NID-RBA-04) |
@@ -148,7 +149,8 @@ Canonical reference for all 43 platform locations and their entity hierarchies.
 | **PID-CTL** | **The Citadel** | DevOps | Trancendos (AID-CTL-01) | Cornelius MacIntyre | The General (SID-CTL-01) | The Tactician (SID-CTL-02) | Map-Bot (NID-CTL-01) | Compass-Bot (NID-CTL-02) | Clock-Bot (NID-CTL-03) | Radio-Bot (NID-CTL-04) |
 | **PID-TNK** | **Think Tank** | DevOps | Trancendos (AID-TNK-01) | Cornelius MacIntyre | The Professor (SID-TNK-01) | The Visionary (SID-TNK-02) | Beaker-Bot (NID-TNK-01) | Bunsen-Bot (NID-TNK-02) | Pipette-Bot (NID-TNK-03) | Petri-Bot (NID-TNK-04) |
 | **PID-THB** | **Turing's Hub** | DevOps | Samantha Turing (AID-THB-01) | Trancendos | The Sculptor (SID-THB-01) | The Geneticist (SID-THB-02) | Wireframe-Bot (NID-THB-01) | Texture-Bot (NID-THB-02) | Vocoder-Bot (NID-THB-03) | Optic-Bot (NID-THB-04) |
-| **PID-CHR** | **ChronosSphere / ArcStream** | DevOps | Chronos (AID-CHR-01) | Trancendos | The Timekeeper (SID-CHR-01) | The Time-Weaver (SID-CHR-02) | Tick-Bot (NID-CHR-01) | Tock-Bot (NID-CHR-02) | Pendulum-Bot (NID-CHR-03) | Sandglass-Bot (NID-CHR-04) |
+| **PID-CHR** | **ChronosSphere** | DevOps | Chronos (AID-CHR-01) | Trancendos | The Timekeeper (SID-CHR-01) | The Horologist (SID-CHR-02) | Tick-Bot (NID-CHR-01) | Sandglass-Bot (NID-CHR-02) | Escapement-Bot (NID-CHR-03) | Quartz-Bot (NID-CHR-04) |
+| **PID-ARS** | **ArcStream** | DevOps | Chronos (AID-ARS-01) | Trancendos | The Time-Weaver (SID-ARS-01) | The Cartographer of Currents (SID-ARS-02) | Tock-Bot (NID-ARS-01) | Pendulum-Bot (NID-ARS-02) | Eddy-Bot (NID-ARS-03) | Delta-Bot (NID-ARS-04) |
 | **PID-DEV** | **DevOcity** | DevOps | Kitty (AID-DEV-01) | Trancendos | The Foreman (SID-DEV-01) | The Dispatcher (SID-DEV-02) | Crane-Bot (NID-DEV-01) | Wrench-Bot (NID-DEV-02) | Gear-Bot (NID-DEV-03) | Belt-Bot (NID-DEV-04) |
 | **PID-TRQ** | **Tranquility** | Wellbeing | Savania (AID-TRQ-01) | Cornelius MacIntyre | The Guide (SID-TRQ-01) | The Healer (SID-TRQ-02) | Breath-Bot (NID-TRQ-01) | Pulse-Bot (NID-TRQ-02) | Calm-Bot (NID-TRQ-03) | Aura-Bot (NID-TRQ-04) |
 | **PID-IMD** | **I-Mind** | Wellbeing | Elouise (AID-IMD-01) | Savania | The Counselor (SID-IMD-01) | The Listener (SID-IMD-02) | Journal-Bot (NID-IMD-01) | Mood-Bot (NID-IMD-02) | Reflect-Bot (NID-IMD-03) | Soothe-Bot (NID-IMD-04) |
@@ -184,7 +186,7 @@ Canonical reference for all 43 platform locations and their entity hierarchies.
 | **AID-DRN-01** | **The Doctor (Nikolai O'denhime)** | The Digital Grid, The Workshop, The Chaos Party |
 | **AID-NOR-01** | **Norman Hawkins** | The Library, The Academy, DocUtari, The Basement, The Spark |
 | **AID-GRD-01** | **The Guardian (Marcus Magnolia)** | The Void, The Lighthouse, The Warp Tunnel, Cryptex, The Ice Box |
-| **AID-TRN-01** | **Trancendos** | Section 7, Turing's Hub, ChronosSphere / ArcStream, DevOcity |
+| **AID-TRN-01** | **Trancendos** | Section 7, Turing's Hub, ChronosSphere, ArcStream, DevOcity |
 | **AID-SAV-01** | **Savania** | I-Mind, tAimra, VRAR3D, Resonate |
 
 ---
@@ -229,7 +231,8 @@ Canonical reference for all 43 platform locations and their entity hierarchies.
 | PID-CTL | The Citadel | Temporal Synchronization | Master Command Override |
 | PID-TNK | Think Tank | Concept Incubator | Cross-Disciplinary Synthesis |
 | PID-THB | Turing's Hub | Holistic Entity Genesis | Somatic Rendering |
-| PID-CHR | ChronosSphere / ArcStream | Temporal Task Prioritization | Temporal Debugging |
+| PID-CHR | ChronosSphere | Temporal Task Prioritization | Cadence Enforcement |
+| PID-ARS | ArcStream | Temporal Debugging | Timeline Rendering |
 | PID-DEV | DevOcity | Orchestrated Rollouts | System Pulses |
 | PID-TRQ | Tranquility | Wellbeing Orchestration | Baseline Anchoring |
 | PID-IMD | I-Mind | Emotional Sensitivity Analysis | Contextual Sentiment Journaling |

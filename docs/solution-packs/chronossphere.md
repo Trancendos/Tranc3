@@ -1,4 +1,4 @@
-# Solution Pack — ChronosSphere / ArcStream
+# Solution Pack — ChronosSphere
 
 > **PID-CHR · AID-CHR-01 · DevOps pillar**
 >
@@ -11,7 +11,7 @@
 
 | Field | Value | Source |
 |---|---|---|
-| Location | ChronosSphere / ArcStream | `src/entities/platform.py` |
+| Location | ChronosSphere | `src/entities/platform.py` |
 | Product ID | `PID-CHR` | `_assign_ids()` |
 | Lead AI | Chronos (`AID-CHR-01`) | `src/entities/platform.py` |
 | Base model tier | Tranc3 | `get_orchestration_tier()` |
@@ -23,6 +23,7 @@
 | Port | 8021 | compose / `worker_port` |
 | Compose service | `cron-service` | `docker-compose.production.yml` |
 | Rollout priority | P3 | CLAUDE.md worker map |
+| OSS foundation | `calcom/cal.com` (34K★, AGPL 3.0) | CLAUDE.md |
 
 **Role.** Task, time & scheduling management
 
@@ -32,11 +33,11 @@
 
 **Abilities**
 - Temporal Task Prioritization: Shifts task queues by deadlines.
-- Temporal Debugging: 'Rewinds' states to pinpoint failure.
+- Cadence Enforcement: Holds recurring work to its declared interval.
 
 **Operating modes**
 
-- *Online:* Live scheduling; temporal logic application; Time Travel debugging.
+- *Online:* Live scheduling; temporal logic application; calendar federation.
 - *Offline:* Local scheduling; offline calendar viewing; delayed execution.
 
 The offline mode is a design constraint, not a footnote: it states what this
@@ -68,15 +69,15 @@ implementation that cannot honour it is incomplete regardless of test coverage.
 ```mermaid
 flowchart LR
     C[Client] --> A[api.py]
-    A --> S[ChronosSphere / ArcStream<br/>8021]
+    A --> S[ChronosSphere<br/>8021]
     S --> DB[(SQLite<br/>own file)]
     S -.reports.-> P[Trancendos]
     S --> AA[The Timekeeper]
-    S --> AB[The Time-Weaver]
+    S --> AB[The Horologist]
     AA -.-> TickBot[Tick-Bot]
-    AA -.-> TockBot[Tock-Bot]
-    AA -.-> PendulumBot[Pendulum-Bot]
     AA -.-> SandglassBot[Sandglass-Bot]
+    AA -.-> EscapementBot[Escapement-Bot]
+    AA -.-> QuartzBot[Quartz-Bot]
     S --> OBS[The Observatory<br/>audit]
 ```
 
@@ -86,8 +87,8 @@ flowchart LR
 |---|---|---|
 | Ingress | in-process router | mounted in api.py |
 | API | FastAPI app | `/health`, `/status`, domain routes |
-| Domain | The Timekeeper + The Time-Weaver | the two Agents below |
-| Automation | Tick-Bot, Tock-Bot, Pendulum-Bot, Sandglass-Bot | the four Bots below |
+| Domain | The Timekeeper + The Horologist | the two Agents below |
+| Automation | Tick-Bot, Sandglass-Bot, Escapement-Bot, Quartz-Bot | the four Bots below |
 | Persistence | SQLite | cron-data → /data |
 | Observability | structured JSON + W3C trace | `src/observability/tracing.py` |
 
@@ -99,8 +100,8 @@ journey once a user has actually walked it.
 ```
 1. Request arrives  →  api.py routes
 2. The Timekeeper — Rearranges task backlogs and priorities to prevent bottlenecks.
-3. The Time-Weaver — Translates timeline parameters into interactive visual Gantt views.
-4. Bots fire: Tick-Bot, Tock-Bot, Pendulum-Bot, Sandglass-Bot
+3. The Horologist — Tunes schedules against real run durations so declared intervals stay honest.
+4. Bots fire: Tick-Bot, Sandglass-Bot, Escapement-Bot, Quartz-Bot
 5. Result persisted to SQLite; event emitted to The Observatory
 6. Response returned with trace_id for correlation
 ```
@@ -108,7 +109,7 @@ journey once a user has actually walked it.
 **Proposed schema** — shaped by the abilities; not yet implemented.
 
 ```sql
-CREATE TABLE IF NOT EXISTS chronossphere_arcstream_records (
+CREATE TABLE IF NOT EXISTS chronossphere_records (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     record_id    TEXT NOT NULL UNIQUE,
     actor        TEXT,
@@ -117,9 +118,9 @@ CREATE TABLE IF NOT EXISTS chronossphere_arcstream_records (
     created_at   REAL NOT NULL,
     updated_at   REAL
 );
-CREATE INDEX IF NOT EXISTS idx_chronossphere_arcstream_state ON chronossphere_arcstream_records(state);
+CREATE INDEX IF NOT EXISTS idx_chronossphere_state ON chronossphere_records(state);
 
-CREATE TABLE IF NOT EXISTS chronossphere_arcstream_audit (
+CREATE TABLE IF NOT EXISTS chronossphere_audit (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     record_id    TEXT NOT NULL,
     action       TEXT NOT NULL,
@@ -135,22 +136,22 @@ CREATE TABLE IF NOT EXISTS chronossphere_arcstream_audit (
 | SID | Agent | Responsibility |
 |---|---|---|
 | `SID-CHR-01` | The Timekeeper | Rearranges task backlogs and priorities to prevent bottlenecks. |
-| `SID-CHR-02` | The Time-Weaver | Translates timeline parameters into interactive visual Gantt views. |
+| `SID-CHR-02` | The Horologist | Tunes schedules against real run durations so declared intervals stay honest. |
 
 **Bots (Tier 5)**
 
 | NID | Bot | Responsibility |
 |---|---|---|
 | `NID-CHR-01` | Tick-Bot | Triggers routine cron jobs and automated calendar actions across platforms. |
-| `NID-CHR-02` | Tock-Bot | Evaluates run times, flagging processes that run over temporal parameters. |
-| `NID-CHR-03` | Pendulum-Bot | Manages state changes, supporting task rollbacks during troubleshooting. |
-| `NID-CHR-04` | Sandglass-Bot | Monitors deadlines, safely shutting down operations that exceed time limits. |
+| `NID-CHR-02` | Sandglass-Bot | Monitors deadlines, safely shutting down operations that exceed time limits. |
+| `NID-CHR-03` | Escapement-Bot | Spaces queued work so a burst of due tasks does not fire at one instant. |
+| `NID-CHR-04` | Quartz-Bot | Holds one clock for the estate, reporting drift between a schedule and the wall. |
 
 ## 8. Design direction — SCAFFOLD
 
-**Foundation.** No OSS foundation is recorded for this Location. Either one
-should be chosen and added to CLAUDE.md, or the build-from-scratch decision
-should be written down with its reasoning.
+**Foundation.** `calcom/cal.com` (34K★, AGPL 3.0) is the vetted
+starting point recorded in CLAUDE.md. Check the licence against the zero-cost
+posture before adopting — self-host-free is not the same as permissive.
 
 **Interface tone.** DevOps pillar. Surface the two Agents as the
 primary verbs and keep the four Bots as background automation the user never
@@ -162,7 +163,7 @@ has to name.
 
 ```json
 {
-  "location": "ChronosSphere / ArcStream",
+  "location": "ChronosSphere",
   "pillar": "DevOps",
   "lead_ai": "Chronos",
   "primes": ['Trancendos'],
@@ -187,12 +188,12 @@ actually missing rather than a generic phase 1.
 ### Epic 1 — Implement the abilities
 
 - As a user, I can exercise: Temporal Task Prioritization.
-- As a user, I can exercise: Temporal Debugging.
+- As a user, I can exercise: Cadence Enforcement.
 - As an auditor, every action emits an Observatory event carrying `PID-CHR`.
 
 ### Epic 2 — Prove it works
 
-- As a maintainer, `tests/` covers ChronosSphere / ArcStream's health, status and each ability.
+- As a maintainer, `tests/` covers ChronosSphere's health, status and each ability.
 - As a maintainer, the offline mode above is tested, not assumed.
 
 ## 11. Technical debt — DERIVED where evidenced
@@ -206,14 +207,14 @@ actually missing rather than a generic phase 1.
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│ ChronosSphere / ArcStream                    PID-CHR │
+│ ChronosSphere                                PID-CHR │
 ├──────────────────────────────────────────────────────┤
 │ Task, Time and Scheduling Management                 │
 ├──────────────────────────────────────────────────────┤
 │  ▸ The Timekeeper           Rearranges task backlogs │
-│  ▸ The Time-Weaver          Translates timeline para │
+│  ▸ The Horologist           Tunes schedules against  │
 ├──────────────────────────────────────────────────────┤
-│  bots: Tick-Bot, Tock-Bot, Pendulum-Bot, Sandglass-  │
+│  bots: Tick-Bot, Sandglass-Bot, Escapement-Bot, Qua  │
 ├──────────────────────────────────────────────────────┤
 │  [ health ]  [ status ]  routed by host              │
 └──────────────────────────────────────────────────────┘
@@ -221,9 +222,9 @@ actually missing rather than a generic phase 1.
 
 ## 13. Prioritisation — DERIVED
 
-**Criticality 4/10 · Readiness 8/10 → Defer — below median on both axes**
+**Criticality 4/10 · Readiness 8/10 → Invest — above-median dependency, below-median readiness**
 
-Classified against the estate's own medians (criticality 4, readiness
+Classified against the estate's own medians (criticality 3.5, readiness
 8 across all 43 Locations), not a fixed threshold — the two axes do not
 share a scale, so one absolute cut-off would bucket almost everything together.
 
@@ -239,7 +240,7 @@ systematically ranks safe-and-unimportant above important-and-unfinished.
 ## 14. Documentation — DERIVED
 
 - `PLATFORM_ENTITIES.md` — canonical entry for PID-CHR
-- `src/entities/platform.py` — `PLATFORM_ENTITIES["ChronosSphere / ArcStream"]`
+- `src/entities/platform.py` — `PLATFORM_ENTITIES["ChronosSphere"]`
 - `docs/governance/LOCATION-FUNCTIONS.md` — Job Description
 - `docs/governance/TRANCENDOS-MODELS-MATRIX.md` — base tier and variants
 - `docker-compose.production.yml` — service `cron-service`

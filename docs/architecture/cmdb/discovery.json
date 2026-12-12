@@ -9,7 +9,7 @@
       "identity": "dimensional-nexus-service",
       "ignore_reason": "",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "a buildable worker with no compose service \u2014 it cannot receive traffic, and nothing says whether that is deliberate"
     },
@@ -21,7 +21,7 @@
       "identity": "gateway-service",
       "ignore_reason": "",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "a buildable worker with no compose service \u2014 it cannot receive traffic, and nothing says whether that is deliberate"
     },
@@ -33,7 +33,7 @@
       "identity": "infinity-admin-service",
       "ignore_reason": "",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "a buildable worker with no compose service \u2014 it cannot receive traffic, and nothing says whether that is deliberate"
     },
@@ -45,7 +45,7 @@
       "identity": "infinity-bridge-service",
       "ignore_reason": "",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "a buildable worker with no compose service \u2014 it cannot receive traffic, and nothing says whether that is deliberate"
     },
@@ -57,7 +57,7 @@
       "identity": "infinity-one-service",
       "ignore_reason": "",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "a buildable worker with no compose service \u2014 it cannot receive traffic, and nothing says whether that is deliberate"
     },
@@ -69,7 +69,7 @@
       "identity": "infinity-portal-service",
       "ignore_reason": "",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "a buildable worker with no compose service \u2014 it cannot receive traffic, and nothing says whether that is deliberate"
     },
@@ -81,7 +81,7 @@
       "identity": "infinity-shards-service",
       "ignore_reason": "",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "a buildable worker with no compose service \u2014 it cannot receive traffic, and nothing says whether that is deliberate"
     },
@@ -93,7 +93,7 @@
       "identity": "optional-services-health",
       "ignore_reason": "",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "a buildable worker with no compose service \u2014 it cannot receive traffic, and nothing says whether that is deliberate"
     },
@@ -105,7 +105,7 @@
       "identity": "access",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -117,7 +117,7 @@
       "identity": "admin-os",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -129,7 +129,7 @@
       "identity": "aeonmind",
       "ignore_reason": "AeonMind is explicitly NOT one of the 43 platform entities \u2014 CLAUDE.md devotes a naming rule to saying so and to warning against conflating its Tier 0-5 vocabulary with the platform's. Only the thin Python bridge src/routers/aeonmind.py is live; the Rust/Go/WASM runtime is scanned in CI and is not deployed. A service row for it would put a generic agent framework into a register of this platform's named entities.",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -141,7 +141,7 @@
       "identity": "billing",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -153,7 +153,7 @@
       "identity": "creative",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -165,7 +165,7 @@
       "identity": "deployment-modes",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -177,7 +177,7 @@
       "identity": "ecosystem",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -189,7 +189,7 @@
       "identity": "enhanced",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -201,7 +201,7 @@
       "identity": "matrix-suites",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -213,7 +213,7 @@
       "identity": "notebooks",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -225,7 +225,7 @@
       "identity": "plm",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -237,7 +237,7 @@
       "identity": "relations",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -249,7 +249,7 @@
       "identity": "roles",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -261,7 +261,7 @@
       "identity": "section7",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -273,7 +273,7 @@
       "identity": "t2ance",
       "ignore_reason": "T2ance is the Tier-2 (Primes) orchestration tier, for the same reason as Trance-One above.",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -285,7 +285,7 @@
       "identity": "townhall-itsm",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -297,7 +297,7 @@
       "identity": "townhall",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -309,7 +309,7 @@
       "identity": "townhall-routing",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -321,7 +321,7 @@
       "identity": "tranc3ts",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -333,7 +333,7 @@
       "identity": "trance-one",
       "ignore_reason": "Trance-One is an orchestration TIER in the Models Matrix (Tier 1, Sovereign), not a Location. Its router exposes the tier's own surface. Registering a tier as a service would make the Models Matrix and the service inventory describe each other.",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -345,7 +345,7 @@
       "identity": "waivers",
       "ignore_reason": "",
       "kind": "mounted-router",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "mounted in the running application with no service row \u2014 an in-process Location the CMDB cannot see"
     },
@@ -357,7 +357,7 @@
       "identity": "atlas-meridian",
       "ignore_reason": "The same CLAUDE.md naming rule as vesper-nightingale above. Both are listed together there, and both stay unmapped pending future assignment.",
       "kind": "unmapped-persona",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "a persona profile no named AI resolves to \u2014 it can be loaded by nothing, and an AI could be pointed at it by mistake"
     },
@@ -369,7 +369,7 @@
       "identity": "vesper-nightingale",
       "ignore_reason": "CLAUDE.md names vesper-nightingale and atlas-meridian explicitly as \"internal legacy profiles in src/personality/profiles/; NOT platform entities; unmapped pending future assignment\". The detection is correct and the disposition is already recorded in the platform's own naming rules, so it does not need deciding again here. It stops being ignored the day either profile is assigned to a named AI.",
       "kind": "unmapped-persona",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "a persona profile no named AI resolves to \u2014 it can be loaded by nothing, and an AI could be pointed at it by mistake"
     },
@@ -381,13 +381,13 @@
       "identity": "8040",
       "ignore_reason": "",
       "kind": "unregistered-port",
-      "last_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
       "proposed_ci": "",
       "why_it_matters": "allocated in an estate config file and claimed by no compose service or entity \u2014 it is neither free to reuse nor reachable"
     }
   ],
-  "last_run": "2026-12-07",
-  "previous_run": "2026-12-07",
+  "last_run": "2026-12-12",
+  "previous_run": "2026-12-12",
   "summary": {
     "by_kind": {
       "mounted-router": 21,

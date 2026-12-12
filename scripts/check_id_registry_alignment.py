@@ -88,6 +88,31 @@ def _entity_paths() -> dict[str, str]:
     }
 
 
+def _pid_collisions() -> dict[str, list[str]]:
+    """PIDs held by more than one Location.
+
+    A dict keyed by PID — which is what `_entity_paths()` returns and what every
+    other join in the estate uses — silently keeps the last Location to claim a
+    PID and drops the rest. So a collision looks exactly like a correct
+    register, and the count stays right because one Location simply vanishes
+    from the mapping.
+
+    Found on 2026-12-12 splitting "ChronosSphere / ArcStream" in two: the new
+    ArcStream was given the three-letter code "ARC", which Arcadia already held.
+    Both resolved to PID-ARC, every check here passed, and `len()` of the
+    registry still read 43. The identity register had two Locations wearing one
+    identity and no control could see it. This is the control.
+    """
+    from src.entities.platform import PLATFORM_ENTITIES  # noqa: PLC0415
+
+    by_pid: dict[str, list[str]] = {}
+    for name, entity in PLATFORM_ENTITIES.items():
+        pid = getattr(entity, "pid", None)
+        if pid:
+            by_pid.setdefault(pid, []).append(name)
+    return {pid: sorted(names) for pid, names in sorted(by_pid.items()) if len(names) > 1}
+
+
 def drift() -> list[str]:
     """Disagreements between the CMDB and the canonical entity register.
 
@@ -98,6 +123,13 @@ def drift() -> list[str]:
     registry, duplicates = _registry_paths()
     entities = _entity_paths()
     failures: list[str] = []
+
+    for pid, names in _pid_collisions().items():
+        failures.append(
+            f"{pid}: held by {len(names)} Locations — {', '.join(names)}. One PID, one "
+            "Location. Every join in the estate keys on the PID, so a shared one does "
+            "not read as an error; it reads as one of the two Locations not existing."
+        )
 
     for pid, paths in sorted(duplicates.items()):
         failures.append(

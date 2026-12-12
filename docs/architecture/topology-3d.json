@@ -4,9 +4,9 @@
     "deployed": 36,
     "in_process": 5,
     "infrastructure": 87,
-    "locations": 43,
+    "locations": 44,
     "routed": 26,
-    "undeployed": 2
+    "undeployed": 3
   },
   "creative": [
     {
@@ -562,10 +562,24 @@
     {
       "abilities": 2,
       "agents": [],
+      "compose_service": "",
+      "in_process": false,
+      "lead_ai": "Chronos",
+      "name": "ArcStream",
+      "on_disk": false,
+      "pid": "PID-ARS",
+      "pillar": "DevOps",
+      "port": null,
+      "route_prefix": "",
+      "worker_path": null
+    },
+    {
+      "abilities": 2,
+      "agents": [],
       "compose_service": "cron-service",
       "in_process": false,
       "lead_ai": "Chronos",
-      "name": "ChronosSphere / ArcStream",
+      "name": "ChronosSphere",
       "on_disk": true,
       "pid": "PID-CHR",
       "pillar": "DevOps",

@@ -507,14 +507,14 @@
           "state": "unknown"
         },
         {
-          "detail": "The Timekeeper/The Time-Weaver",
+          "detail": "The Time-Weaver/The Cartographer of Currents",
           "name": "staffs_an_agent_pair",
           "next_action": "give the Lead AI its Agent Alpha/Beta pair",
           "source": "src/entities/platform.py agent_teams",
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 2 ready: incomplete, incomplete",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -535,7 +535,7 @@
           "state": "yes"
         },
         {
-          "detail": "ChronosSphere / ArcStream: 0",
+          "detail": "ArcStream: 0, ChronosSphere: 0",
           "name": "no_open_items_routed_here",
           "next_action": "work the Location's routed backlog items down",
           "source": "docs/governance/ACTION-BACKLOG.md",
@@ -543,7 +543,8 @@
         }
       ],
       "locations": [
-        "ChronosSphere / ArcStream"
+        "ArcStream",
+        "ChronosSphere"
       ],
       "met": 6,
       "next_actions": [
@@ -551,26 +552,45 @@
       ],
       "relationships": [
         {
-          "detail": "Head of Scheduling & Task Management",
+          "detail": "Head of Temporal Debugging & Timeline Analysis",
           "kind": "serves",
           "source": "src/entities/platform.py",
-          "target": "ChronosSphere / ArcStream"
+          "target": "ArcStream"
         },
         {
-          "detail": "ChronosSphere / ArcStream",
+          "detail": "ArcStream",
           "kind": "reports_to",
           "source": "src/entities/platform.py primes",
           "target": "Trancendos"
         },
         {
-          "detail": "ChronosSphere / ArcStream",
+          "detail": "ArcStream",
           "kind": "staffs",
           "source": "src/entities/platform.py agent_teams",
-          "target": "The Timekeeper / The Time-Weaver"
+          "target": "The Time-Weaver / The Cartographer of Currents"
+        },
+        {
+          "detail": "Head of Scheduling & Task Management",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "ChronosSphere"
+        },
+        {
+          "detail": "ChronosSphere",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Trancendos"
+        },
+        {
+          "detail": "ChronosSphere",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Timekeeper / The Horologist"
         }
       ],
       "roles": [
-        "lead_ai@ChronosSphere / ArcStream"
+        "lead_ai@ArcStream",
+        "lead_ai@ChronosSphere"
       ],
       "tier": "Tranc3"
     },
@@ -4805,7 +4825,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 6 ready: incomplete, complete-not-ready, complete-not-ready, incomplete, complete-not-ready, complete-not-ready",
+          "detail": "0 of 7 ready: incomplete, incomplete, complete-not-ready, complete-not-ready, incomplete, complete-not-ready, complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -4826,7 +4846,7 @@
           "state": "yes"
         },
         {
-          "detail": "ChronosSphere / ArcStream: 0, DevOcity: 2, Section 7: 1, The Citadel: 0, Think Tank: 0, Turing's Hub: 0",
+          "detail": "ArcStream: 0, ChronosSphere: 0, DevOcity: 2, Section 7: 1, The Citadel: 0, Think Tank: 0, Turing's Hub: 0",
           "name": "no_open_items_routed_here",
           "next_action": "work the Location's routed backlog items down",
           "source": "docs/governance/ACTION-BACKLOG.md",
@@ -4834,7 +4854,8 @@
         }
       ],
       "locations": [
-        "ChronosSphere / ArcStream",
+        "ArcStream",
+        "ChronosSphere",
         "DevOcity",
         "Section 7",
         "The Citadel",
@@ -4848,10 +4869,16 @@
       ],
       "relationships": [
         {
+          "detail": "Head of Temporal Debugging & Timeline Analysis",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "ArcStream"
+        },
+        {
           "detail": "Head of Scheduling & Task Management",
           "kind": "oversees",
           "source": "src/entities/platform.py",
-          "target": "ChronosSphere / ArcStream"
+          "target": "ChronosSphere"
         },
         {
           "detail": "Head of DevOps",
@@ -4911,7 +4938,8 @@
       "roles": [
         "lead_ai@The Citadel",
         "lead_ai@Think Tank",
-        "prime@ChronosSphere / ArcStream",
+        "prime@ArcStream",
+        "prime@ChronosSphere",
         "prime@DevOcity",
         "prime@Section 7",
         "prime@Turing's Hub"
@@ -5575,6 +5603,6 @@
       "no_open_items_routed_here": 27,
       "specialized_model_variant": 45
     },
-    "relationships": 242
+    "relationships": 246
   }
 }

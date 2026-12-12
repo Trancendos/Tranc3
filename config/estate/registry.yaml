@@ -1305,10 +1305,31 @@ components:
     entity_type: platform
 
   - ref: TRC-P3-050
-    name: "ChronosSphere / ArcStream"
+    name: "ChronosSphere"
     short_id: chronos
     lead_ai: "Chronos"
     role: "Task, time & scheduling management (Cal.com self-hosted)"
+    status: planned
+    version: "0.0.0"
+    priority: P3
+    port: null
+    worker_path: null
+    docker_service: null
+    docker_container: null
+    cf_worker: null
+    src_module: null
+    entity_type: platform
+
+  # Split from the entry above on 2026-12-12, when the owner said ArcStream and
+  # ChronosSphere are two Locations. port, worker_path, docker_service and
+  # docker_container are null and will stay null until something implements
+  # temporal replay: workers/cron-service/ (port 8021, TRC-P3-029 above) is
+  # ChronosSphere's scheduler and nothing in it rewinds state.
+  - ref: TRC-P3-057
+    name: "ArcStream"
+    short_id: arcstream
+    lead_ai: "Chronos"
+    role: "Temporal debugging & timeline analysis - state replay, sequence reconstruction"
     status: planned
     version: "0.0.0"
     priority: P3

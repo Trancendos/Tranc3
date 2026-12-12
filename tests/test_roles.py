@@ -33,7 +33,9 @@ class TestJobDescriptions:
         assert set(JOB_DESCRIPTIONS.keys()) == set(PLATFORM_ENTITIES.keys())
 
     def test_count_matches_platform_entities(self):
-        assert len(JOB_DESCRIPTIONS) == len(PLATFORM_ENTITIES) == 43
+        # 44 since the ChronosSphere / ArcStream split on 2026-12-12; both
+        # new Locations carry their own Job Description.
+        assert len(JOB_DESCRIPTIONS) == len(PLATFORM_ENTITIES) == 44
 
 
 class TestSeeding:

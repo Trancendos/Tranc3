@@ -1,13 +1,13 @@
 {
   "summary": {
-    "locations": 43,
-    "in_cmdb": 43,
-    "with_documentation": 43,
-    "with_registry_ref": 43,
+    "locations": 44,
+    "in_cmdb": 44,
+    "with_documentation": 44,
+    "with_registry_ref": 44,
     "env_ok": 21,
     "env_undeclared": 20,
-    "env_unchecked": 2,
-    "dependencies_declared": 42,
+    "env_unchecked": 3,
+    "dependencies_declared": 43,
     "dependencies_unchecked": 0,
     "complete_on_all_five": 21,
     "names_a_model_module": 3
@@ -24,6 +24,20 @@
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
+      ],
+      "names_a_model_module": false
+    },
+    {
+      "location": "ArcStream",
+      "in_cmdb": true,
+      "documentation": "docs/services/arcstream/README.md",
+      "registry_ref": "TRC-P3-057",
+      "env_status": "not checked",
+      "env_consumed": 0,
+      "env_undeclared": [],
+      "dependency_status": "ok",
+      "depends_on": [
+        "SRV-CRON-001"
       ],
       "names_a_model_module": false
     },
@@ -56,9 +70,9 @@
       "names_a_model_module": false
     },
     {
-      "location": "ChronosSphere / ArcStream",
+      "location": "ChronosSphere",
       "in_cmdb": true,
-      "documentation": "docs/services/chronossphere-arcstream/README.md",
+      "documentation": "docs/services/chronossphere/README.md",
       "registry_ref": "TRC-P3-050",
       "env_status": "undeclared",
       "env_consumed": 24,

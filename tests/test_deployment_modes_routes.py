@@ -35,7 +35,8 @@ class TestReadRoutes:
         resp = client.get("/deployment-modes/")
         assert resp.status_code == 200
         body = resp.json()
-        assert len(body) == 43
+        # 44 since the ChronosSphere / ArcStream split on 2026-12-12.
+        assert len(body) == 44
 
     def test_get_known_mode_defaults_cloud_only(self, client):
         resp = client.get("/deployment-modes/Royal Bank of Arcadia")

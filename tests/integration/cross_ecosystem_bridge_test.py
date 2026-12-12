@@ -156,7 +156,8 @@ def test_cross_ecosystem_bridge():
             )
     registry.register_entities(entities)
     all_entities = registry.list_entities()
-    assert len(all_entities) == 43
+    # 44 since the ChronosSphere / ArcStream split on 2026-12-12.
+    assert len(all_entities) == 44
     print(f"✓ Registry: {len(all_entities)} platform entities across 8 pillars")
 
     for pillar in pillars:

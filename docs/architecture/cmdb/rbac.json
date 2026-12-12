@@ -2682,7 +2682,7 @@
       "seat_id": "primary",
       "steps": [
         {
-          "detail": "holds a role at ChronosSphere / ArcStream, DevOcity, Section 7, The Citadel, Think Tank, Turing's Hub",
+          "detail": "holds a role at ArcStream, ChronosSphere, DevOcity, Section 7, The Citadel, Think Tank, Turing's Hub",
           "name": "ai_is_registered",
           "source": "src/entities/platform.py",
           "verdict": "allow"
@@ -2740,7 +2740,7 @@
       "seat_id": "primary",
       "steps": [
         {
-          "detail": "holds a role at ChronosSphere / ArcStream, DevOcity, Section 7, The Citadel, Think Tank, Turing's Hub",
+          "detail": "holds a role at ArcStream, ChronosSphere, DevOcity, Section 7, The Citadel, Think Tank, Turing's Hub",
           "name": "ai_is_registered",
           "source": "src/entities/platform.py",
           "verdict": "allow"
@@ -2850,13 +2850,13 @@
       "holder_source": "src/roles/registry.py (live)",
       "job_description": "Head of Scheduling & Task Management",
       "live_holder": "Chronos",
-      "location": "ChronosSphere / ArcStream",
+      "location": "ChronosSphere",
       "mandate": "internal",
       "reassigned": false,
       "seat_id": "primary",
       "steps": [
         {
-          "detail": "holds a role at ChronosSphere / ArcStream",
+          "detail": "holds a role at ArcStream, ChronosSphere",
           "name": "ai_is_registered",
           "source": "src/entities/platform.py",
           "verdict": "allow"
@@ -2886,13 +2886,71 @@
           "verdict": "allow"
         },
         {
-          "detail": "'Head of Scheduling & Task Management' is one of 1 roles declared for 'ChronosSphere / ArcStream'",
+          "detail": "'Head of Scheduling & Task Management' is one of 1 roles declared for 'ChronosSphere'",
           "name": "seat_is_a_declared_module_role",
           "source": "src/domain/model.py module_roles",
           "verdict": "allow"
         },
         {
-          "detail": "the domain model has no entities in module 'ChronosSphere / ArcStream' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "detail": "the domain model has no entities in module 'ChronosSphere' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
+          "name": "row_level_security_grant",
+          "source": "src/domain/model.py AccessRule",
+          "verdict": "unknown"
+        }
+      ],
+      "verdict": "indeterminate"
+    },
+    {
+      "action": "read",
+      "ai": "Chronos",
+      "broke_at": "row_level_security_grant",
+      "designed_for": "Chronos",
+      "holder_source": "src/roles/registry.py (live)",
+      "job_description": "Head of Temporal Debugging & Timeline Analysis",
+      "live_holder": "Chronos",
+      "location": "ArcStream",
+      "mandate": "internal",
+      "reassigned": false,
+      "seat_id": "primary",
+      "steps": [
+        {
+          "detail": "holds a role at ArcStream, ChronosSphere",
+          "name": "ai_is_registered",
+          "source": "src/entities/platform.py",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Head of Temporal Debugging & Timeline Analysis (designed for Chronos, internal mandate)",
+          "name": "seat_exists",
+          "source": "src/entities/platform.py get_seats()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "held by Chronos",
+          "name": "seat_is_held_by_this_ai",
+          "source": "src/roles/registry.py (live)",
+          "verdict": "allow"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "tier_resolves",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "verdict": "allow"
+        },
+        {
+          "detail": "internal",
+          "name": "mandate_scope",
+          "source": "src/entities/platform.py RoleSeat.mandate",
+          "verdict": "allow"
+        },
+        {
+          "detail": "'Head of Temporal Debugging & Timeline Analysis' is one of 1 roles declared for 'ArcStream'",
+          "name": "seat_is_a_declared_module_role",
+          "source": "src/domain/model.py module_roles",
+          "verdict": "allow"
+        },
+        {
+          "detail": "the domain model has no entities in module 'ArcStream' yet \u2014 it models 5 entities across 3 of the 43, so there is no policy to check rather than a policy that denies",
           "name": "row_level_security_grant",
           "source": "src/domain/model.py AccessRule",
           "verdict": "unknown"
@@ -3310,12 +3368,12 @@
   "summary": {
     "allow": 3,
     "breaks_at": {
-      "row_level_security_grant": 54
+      "row_level_security_grant": 55
     },
     "deny": 0,
     "external_mandate": 5,
-    "indeterminate": 54,
+    "indeterminate": 55,
     "reassigned_from_design": 0,
-    "seats": 57
+    "seats": 58
   }
 }

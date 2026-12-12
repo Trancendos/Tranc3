@@ -38,7 +38,8 @@ def test_dimensional_is_not_a_location() -> None:
     """
     assert "Dimensionals" in PLATFORM_ROLES
     assert "Dimensionals" not in PLATFORM_ENTITIES
-    assert len(PLATFORM_ENTITIES) == 43
+    # 44 since the ChronosSphere / ArcStream split on 2026-12-12.
+    assert len(PLATFORM_ENTITIES) == 44
 
 
 def test_queen_holds_the_shared_core(registry: RoleRegistry) -> None:

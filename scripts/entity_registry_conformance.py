@@ -61,6 +61,16 @@ NON_WORKER_LOCATIONS = {
     "PID-WRK": "The Workshop is Forgejo, deployed from deploy/forgejo/",
     "PID-TCP": "The Chaos Party's in-repo half is the test suite (tests/)",
     "PID-CTL": "The Citadel is the compose/Traefik deploy tree (deploy/)",
+    # ArcStream is the only entry here for a different reason from the other
+    # four. They each HAVE code, just not in a worker directory. ArcStream has
+    # none at all: it was split from "ChronosSphere / ArcStream" on 2026-12-12
+    # and the worker that existed (workers/cron-service/, port 8021) schedules
+    # future work, which is ChronosSphere's half. Nothing in this repository
+    # replays state. Giving it a worker_path to satisfy this check would point
+    # the solution-pack generator, the flow contract and the ownership check at
+    # somebody else's code -- the exact failure this script's own header
+    # describes. Remove this entry the day something implements it.
+    "PID-ARS": "ArcStream has no implementation yet (split from ChronosSphere 2026-12-12)",
 }
 COMPOSE = REPO / "docker-compose.production.yml"
 API = REPO / "api.py"
