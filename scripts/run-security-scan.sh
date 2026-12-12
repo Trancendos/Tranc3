@@ -63,19 +63,13 @@ else
     echo -e "  ${YELLOW}⚠️  pip-audit not installed. Run: pip install pip-audit${NC}"
 fi
 
-# ─── Safety (Dependency Safety) ────────────────────────────────────
-echo -e "${YELLOW}[3/6] Running Safety (dependency safety)...${NC}"
-if command -v safety &>/dev/null; then
-    SAFETY_OUTPUT=$(safety scan -r requirements.txt 2>&1 || true)
-    if echo "$SAFETY_OUTPUT" | grep -q "0 vulnerabilities"; then
-        echo -e "  ${GREEN}✅ Safety: No vulnerabilities found${NC}"
-    else
-        echo -e "  ${RED}❌ Safety: Vulnerabilities found${NC}"
-        echo "$SAFETY_OUTPUT" | head -10
-        EXIT_CODE=1
-    fi
+# Strict audit of runtime and security-toolchain requirements.
+echo -e "${YELLOW}[3/6] Running strict dependency audit...${NC}"
+if python3 scripts/audit_python_requirements.py requirements.txt requirements-security.txt; then
+    echo -e "  ${GREEN}Strict dependency audit passed${NC}"
 else
-    echo -e "  ${YELLOW}⚠️  Safety not installed. Run: pip install safety${NC}"
+    echo -e "  ${RED}Strict dependency audit failed or unavailable${NC}"
+    EXIT_CODE=1
 fi
 
 # ─── Gitleaks (Secret Detection) ───────────────────────────────────

@@ -14,6 +14,7 @@ on:
     branches: ["main", "develop"]
     paths:
       - 'api.py'
+      - 'requirements*.txt'
       - 'src/**'
       - 'scripts/loadtest/**'
       - '.github/workflows/perf-smoke.yml'
@@ -35,6 +36,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Validate smoke test contract
+        run: node --test scripts/loadtest/smoke-contract.test.cjs
+
       - name: Install backend dependencies
         run: pip install -r requirements.txt
 
@@ -48,7 +52,7 @@ jobs:
 
       - name: Start API server
         run: |
-          nohup uvicorn api:app --host 0.0.0.0 --port 8000 \
+          nohup uvicorn api:app --host 127.0.0.1 --port 8000 \
             > api-server.log 2>&1 &
           ready=0
           for i in $(seq 1 30); do
@@ -63,12 +67,13 @@ jobs:
           # of these four are unset — matches ci.yml's Pytest job convention.
           # SQLite/plain-redis-URL are enough to satisfy the presence check;
           # neither is actually connected to at import time.
-          SECRET_KEY: ci-test-secret-not-for-prod
-          JWT_SECRET: ci-test-jwt-secret-not-for-prod
+          ENVIRONMENT: test
+          SECRET_KEY: ci-test-secret-not-for-prod-32chars
+          JWT_SECRET: ci-test-jwt-secret-not-for-prod-32chars
           DATABASE_URL: sqlite:///./test.db
           REDIS_URL: redis://localhost:6379/0
 
       - name: Run k6 smoke load test
-        run: k6 run scripts/loadtest/smoke.js || true
+        run: k6 run scripts/loadtest/smoke.js
         env:
           BASE_URL: http://localhost:8000

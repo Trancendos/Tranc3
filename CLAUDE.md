@@ -679,8 +679,8 @@ back on the next push — black defaults to line-length 88, this repo formats at
 - **semgrep** — Multi-language SAST
 - **gitleaks** — Secret detection
 - **detect-secrets** — Additional secret scanning
-- **python-safety-dependencies-check** — Dependency vulnerability check (the
-  hook id; the tool is Safety, configured under `[tool.safety]`)
+- **python-strict-dependency-audit** — Strict pip-audit of changed requirements
+  manifests; install the pinned toolchain with `make security-install`.
 - **typos** — Typo detection, `pass_filenames: false` so `.typos.toml`'s
   exclusions actually apply
 - **validate-ea-workbook** — local; EA/CMDB workbook CSV integrity

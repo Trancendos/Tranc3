@@ -6,13 +6,13 @@
 
 # Hooks that cannot run inside pre-commit.ci's sandbox: it has no network
 # access and installs nothing from this repository. Each is still enforced
-# elsewhere — semgrep, safety and the security scanner in
+# elsewhere — semgrep, dependency audit and the security scanner in
 # .forgejo/workflows/security-scan.yml, the EA workbook in the Service
 # Topology job of .github/workflows/ci.yml.
 ci:
   skip:
     - semgrep
-    - python-safety-dependencies-check
+    - python-strict-dependency-audit
     - validate-ea-workbook
     - security-scanner
     - security-autofix
@@ -98,11 +98,13 @@ repos:
         args: ["--baseline", ".secrets.baseline"]
 
   # ── Dependency safety ─────────────────────────────────────────────
-  - repo: https://github.com/Lucas-C/pre-commit-hooks-safety
-    rev: v1.4.2
+  - repo: local
     hooks:
-      - id: python-safety-dependencies-check
-        files: requirements.*\.txt$
+      - id: python-strict-dependency-audit
+        name: Strict Python dependency audit
+        entry: python scripts/audit_python_requirements.py
+        language: system
+        files: (^|/)requirements[^/]*\.txt$
 
   # ── Typo detection (security-sensitive) ───────────────────────────
   - repo: https://github.com/crate-ci/typos

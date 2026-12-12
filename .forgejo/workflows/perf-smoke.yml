@@ -7,11 +7,8 @@
 # handling doesn't regress into multi-second latency or start erroring under
 # a handful of concurrent users. It is NOT a capacity/stress test.
 #
-# Non-blocking (|| true) for now: there is no historical latency baseline to
-# validate the thresholds against yet, and self-hosted runner hardware varies
-# — a hard gate today could fail on infra noise rather than a real
-# regression. Promote to blocking once this has run enough times to trust
-# the threshold, same staged-rollout posture as estate_lint.py's new checks.
+# Report the real smoke-test outcome. A failed threshold fails this job.
+# This is not a capacity claim or a change to branch protection.
 
 name: Perf Smoke Test
 
@@ -20,6 +17,7 @@ on:
     branches: [main, develop]
     paths:
       - 'api.py'
+      - 'requirements*.txt'
       - 'src/**'
       - 'scripts/loadtest/**'
       - '.forgejo/workflows/perf-smoke.yml'
@@ -38,6 +36,9 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Validate smoke test contract
+        run: node --test scripts/loadtest/smoke-contract.test.cjs
+
       - name: Install backend dependencies
         run: pip install -r requirements.txt
 
@@ -51,7 +52,7 @@ jobs:
 
       - name: Start API server
         run: |
-          nohup uvicorn api:app --host 0.0.0.0 --port 8000 \
+          nohup uvicorn api:app --host 127.0.0.1 --port 8000 \
             > api-server.log 2>&1 &
           ready=0
           for i in $(seq 1 30); do
@@ -66,12 +67,13 @@ jobs:
           # of these four are unset — matches ci.yml's Pytest job convention.
           # SQLite/plain-redis-URL are enough to satisfy the presence check;
           # neither is actually connected to at import time.
-          SECRET_KEY: ci-test-secret-not-for-prod
-          JWT_SECRET: ci-test-jwt-secret-not-for-prod
+          ENVIRONMENT: test
+          SECRET_KEY: ci-test-secret-not-for-prod-32chars
+          JWT_SECRET: ci-test-jwt-secret-not-for-prod-32chars
           DATABASE_URL: sqlite:///./test.db
           REDIS_URL: redis://localhost:6379/0
 
       - name: Run k6 smoke load test
-        run: k6 run scripts/loadtest/smoke.js || true
+        run: k6 run scripts/loadtest/smoke.js
         env:
           BASE_URL: http://localhost:8000
