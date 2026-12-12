@@ -216,6 +216,13 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   five prior phase assessments stay in `wiki-content/Historical-*` and are indexed from it
 - `docs/governance/ACTION-BACKLOG.md` — generated sweep of every outstanding item across 44
   registers, routed to Locations and linked to their solution packs
+- `docs/governance/LOCATION-MAP.md` — every tracked file assigned to the Location that owns
+  it, marked shared, or left unmapped. This is the input to splitting the estate into
+  per-Location repositories. Built by `scripts/build_location_map.py` from
+  `src/cmdb/path_owner.py`, which asks `src/dvms/surface_owner.py` first and adds three
+  derived ladders (name, test imports, and paths CLAUDE.md assigns). It never guesses and
+  moves nothing. At 8ab241e: 36% owned, 22% shared, 43% unmapped, and the unmapped part is
+  the Town Hall's routing queue
 - `docs/governance/DVMS-COMPETITIVE-ANALYSIS.md` — DVMS measured against comparable platforms
 - `docs/governance/CONTAINER-JURISDICTION.md` — why a container Configuration
   Item and its SBOM are separate records, and who owns each. Every SBOM here is
