@@ -16,12 +16,12 @@
   "dependencies": {
     "undici": "8.12.2",
     "vite": "8.3.3",
-    "ws": "8.21.3"
+    "ws": "8.23.0"
   },
   "overrides": {
     "undici": "8.12.2",
     "vite": "8.3.3",
-    "ws": "8.21.3",
+    "ws": "8.23.0",
     "esbuild": "0.28.2",
     "postcss": "8.5.28",
     "nanoid": "6.0.1"
