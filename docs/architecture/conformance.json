@@ -4,12 +4,12 @@
     "in_cmdb": 44,
     "with_documentation": 44,
     "with_registry_ref": 44,
-    "env_ok": 21,
-    "env_undeclared": 20,
+    "env_ok": 41,
+    "env_undeclared": 0,
     "env_unchecked": 3,
     "dependencies_declared": 43,
     "dependencies_unchecked": 0,
-    "complete_on_all_five": 21,
+    "complete_on_all_five": 40,
     "names_a_model_module": 3
   },
   "locations": [
@@ -74,11 +74,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/chronossphere/README.md",
       "registry_ref": "TRC-P3-050",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 24,
-      "env_undeclared": [
-        "CRON_DB_PATH"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -90,14 +88,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/cryptex/README.md",
       "registry_ref": "TRC-P3-043",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 27,
-      "env_undeclared": [
-        "CLAMAV_SOCKET",
-        "CRYPTEX_TLS_VERIFY",
-        "SURICATA_LOG_DIR",
-        "YARA_RULES_DIR"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001",
@@ -124,11 +117,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/docutari/README.md",
       "registry_ref": "TRC-P3-031",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 13,
-      "env_undeclared": [
-        "INTERNAL_SERVICE_TOKEN"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -140,12 +131,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/fabulousa/README.md",
       "registry_ref": "TRC-P3-037",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 7,
-      "env_undeclared": [
-        "FIGMA_TOKEN",
-        "PENPOT_TOKEN"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -185,13 +173,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/infinity/README.md",
       "registry_ref": "TRC-P1-001",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 11,
-      "env_undeclared": [
-        "AUTH_BASE_URL",
-        "AUTH_ISSUER",
-        "JWT_PUBLIC_KEY"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001",
@@ -204,16 +188,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/luminous/README.md",
       "registry_ref": "TRC-P3-023",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 17,
-      "env_undeclared": [
-        "DEFAULT_DAILY_TOKEN_LIMIT",
-        "HUGGINGFACE_BASE_URL",
-        "LRU_CACHE_MAX_SIZE",
-        "OPENROUTER_BASE_URL",
-        "SMART_CACHE_CAPACITY",
-        "SMART_CACHE_TTL_S"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -225,11 +202,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/resonate/README.md",
       "registry_ref": "TRC-P3-056",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 6,
-      "env_undeclared": [
-        "NOTIFICATIONS_URL"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -255,12 +230,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/sashas-photo-studio/README.md",
       "registry_ref": "TRC-P3-034",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 6,
-      "env_undeclared": [
-        "A1111_URL",
-        "COMFYUI_URL"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -286,14 +258,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/tateking/README.md",
       "registry_ref": "TRC-P3-036",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 10,
-      "env_undeclared": [
-        "TATEKING_ALLOWED_INPUT_HOSTS",
-        "TATEKING_DB_PATH",
-        "TATEKING_MEDIA_DIR",
-        "VIDEO_OUTPUT_DIR"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -319,11 +286,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/the-artifactory/README.md",
       "registry_ref": "TRC-P3-041",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 8,
-      "env_undeclared": [
-        "LOCAL_ARTIFACT_PATH"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -350,14 +315,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/the-chaos-party/README.md",
       "registry_ref": "TRC-P3-040",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 10,
-      "env_undeclared": [
-        "CHAOS_TREND_BASELINE_WINDOW",
-        "CHAOS_TREND_RECENT_WINDOW",
-        "CHAOS_TREND_REGRESSION_DROP",
-        "OBSERVATORY_FORWARD_TIMEOUT"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -369,12 +329,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/the-citadel/README.md",
       "registry_ref": "TRC-P3-048",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 2,
-      "env_undeclared": [
-        "ICEBOX_PORT",
-        "ICEBOX_SECRET"
-      ],
+      "env_undeclared": [],
       "dependency_status": "none declared",
       "depends_on": [],
       "names_a_model_module": true
@@ -384,11 +341,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/the-digital-grid/README.md",
       "registry_ref": "TRC-P0-002",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 21,
-      "env_undeclared": [
-        "GRID_DB_PATH"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001",
@@ -418,13 +373,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/the-ice-box/README.md",
       "registry_ref": "TRC-P3-044",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 4,
-      "env_undeclared": [
-        "ICE_BOX_PORT",
-        "ICE_BOX_QUARANTINE_DB",
-        "ICE_BOX_STRICT_MODE"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -436,11 +387,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/the-lab/README.md",
       "registry_ref": "TRC-P3-039",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 9,
-      "env_undeclared": [
-        "EXEC_TIMEOUT"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001",
@@ -453,16 +402,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/the-library/README.md",
       "registry_ref": "TRC-P3-029",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 26,
-      "env_undeclared": [
-        "DOKUWIKI_PASS",
-        "DOKUWIKI_USER",
-        "LIBRARY_PHEROMONE_DECAY",
-        "LIBRARY_PROBE_TIMEOUT",
-        "LIBRARY_QUOTA_MAX_CALLS",
-        "LIBRARY_QUOTA_WINDOW"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -576,11 +518,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/the-warp-tunnel/README.md",
       "registry_ref": "TRC-P3-045",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 5,
-      "env_undeclared": [
-        "MAX_FILE_SIZE"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -621,12 +561,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/tranceflow/README.md",
       "registry_ref": "TRC-P3-035",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 22,
-      "env_undeclared": [
-        "TRANCEFLOW_PROBE_TIMEOUT",
-        "TRANCEFLOW_TLS_VERIFY"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -666,12 +603,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/vrar3d/README.md",
       "registry_ref": "TRC-P3-055",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 28,
-      "env_undeclared": [
-        "VRAR3D_PROBE_TIMEOUT",
-        "VRAR3D_TLS_VERIFY"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"
@@ -683,11 +617,9 @@
       "in_cmdb": true,
       "documentation": "docs/services/warp-radio/README.md",
       "registry_ref": "TRC-P3-046",
-      "env_status": "undeclared",
+      "env_status": "ok",
       "env_consumed": 5,
-      "env_undeclared": [
-        "NAVIDROME_URL"
-      ],
+      "env_undeclared": [],
       "dependency_status": "ok",
       "depends_on": [
         "SRV-INF-001"

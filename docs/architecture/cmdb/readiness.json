@@ -537,8 +537,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-and-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -601,16 +601,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [],
       "readiness": [
         {
@@ -667,8 +665,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -731,16 +729,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "healthcheck_declared"
       ],
@@ -929,8 +925,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-and-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -993,16 +989,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [],
       "readiness": [
         {
@@ -1059,8 +1053,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -1123,16 +1117,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "monitoring_target"
       ],
@@ -1451,8 +1443,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -1515,16 +1507,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "deployed_from_this_repo"
       ],
@@ -1583,8 +1573,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-and-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -1647,16 +1637,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [],
       "readiness": [
         {
@@ -1713,8 +1701,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -1777,16 +1765,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "monitoring_target"
       ],
@@ -1973,8 +1959,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -2037,16 +2023,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "monitoring_target"
       ],
@@ -2235,8 +2219,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -2299,16 +2283,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "monitoring_target"
       ],
@@ -2497,8 +2479,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -2561,16 +2543,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "monitoring_target"
       ],
@@ -2759,8 +2739,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -2823,16 +2803,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "monitoring_target"
       ],
@@ -2891,8 +2869,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -2955,16 +2933,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "addressable",
         "deployed_from_this_repo",
@@ -3026,8 +3002,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-and-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -3090,16 +3066,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [],
       "readiness": [
         {
@@ -3284,8 +3258,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -3348,16 +3322,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "deployed_from_this_repo",
         "monitoring_target"
@@ -3417,8 +3389,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -3481,16 +3453,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "monitoring_target"
       ],
@@ -3549,8 +3519,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-and-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -3613,16 +3583,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [],
       "readiness": [
         {
@@ -4589,8 +4557,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -4653,16 +4621,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "monitoring_target"
       ],
@@ -4991,8 +4957,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-and-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -5055,16 +5021,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [],
       "readiness": [
         {
@@ -5384,8 +5348,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-and-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -5448,16 +5412,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [],
       "readiness": [
         {
@@ -5514,8 +5476,8 @@
       "unknowns": []
     },
     {
-      "colour": "incomplete",
-      "complete": false,
+      "colour": "complete-not-ready",
+      "complete": true,
       "completeness": [
         {
           "detail": "",
@@ -5578,16 +5540,14 @@
           "state": "yes"
         },
         {
-          "detail": "undeclared",
+          "detail": "ok",
           "name": "environment_declared",
           "source": "docs/architecture/conformance.json",
-          "state": "no"
+          "state": "yes"
         }
       ],
       "kind": "location",
-      "missing": [
-        "environment_declared"
-      ],
+      "missing": [],
       "not_ready_because": [
         "monitoring_target"
       ],
@@ -12872,16 +12832,16 @@
     },
     "blockers": {
       "missing:code_path": 1,
-      "missing:environment_declared": 23,
+      "missing:environment_declared": 3,
       "not_ready:addressable": 9,
       "not_ready:deployed_from_this_repo": 11,
       "not_ready:healthcheck_declared": 10,
       "not_ready:monitoring_target": 29
     },
     "locations": {
-      "complete-and-ready": 6,
-      "complete-not-ready": 15,
-      "incomplete": 23,
+      "complete-and-ready": 13,
+      "complete-not-ready": 28,
+      "incomplete": 3,
       "total": 44,
       "with_unknowns": 3
     }

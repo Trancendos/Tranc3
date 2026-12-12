@@ -41,7 +41,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -297,7 +297,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -400,7 +400,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -514,11 +514,11 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 2 ready: incomplete, incomplete",
+          "detail": "1 of 2 ready: incomplete, complete-and-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "cron-service",
@@ -546,10 +546,8 @@
         "ArcStream",
         "ChronosSphere"
       ],
-      "met": 6,
-      "next_actions": [
-        "the shortfall is the Location's, not the AI's \u2014 see its readiness row"
-      ],
+      "met": 7,
+      "next_actions": [],
       "relationships": [
         {
           "detail": "Head of Temporal Debugging & Timeline Analysis",
@@ -782,7 +780,7 @@
           "state": "yes"
         },
         {
-          "detail": "3 of 12 ready: incomplete, incomplete, complete-and-ready, incomplete, complete-and-ready, incomplete, complete-not-ready, complete-and-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready",
+          "detail": "4 of 12 ready: complete-not-ready, complete-and-ready, complete-and-ready, complete-not-ready, complete-and-ready, complete-not-ready, complete-not-ready, complete-and-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -965,7 +963,7 @@
           "state": "yes"
         },
         {
-          "detail": "2 of 6 ready: complete-not-ready, incomplete, complete-and-ready, complete-and-ready, incomplete, incomplete",
+          "detail": "2 of 6 ready: complete-not-ready, incomplete, complete-and-ready, complete-and-ready, complete-not-ready, complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -1355,11 +1353,11 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "1 of 1 ready: complete-and-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "vrar3d",
@@ -1386,9 +1384,8 @@
       "locations": [
         "VRAR3D"
       ],
-      "met": 5,
+      "met": 6,
       "next_actions": [
-        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
         "work the Location's routed backlog items down"
       ],
       "relationships": [
@@ -1457,11 +1454,11 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "1 of 1 ready: complete-and-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "files-service",
@@ -1488,10 +1485,8 @@
       "locations": [
         "DocUtari"
       ],
-      "met": 6,
-      "next_actions": [
-        "the shortfall is the Location's, not the AI's \u2014 see its readiness row"
-      ],
+      "met": 7,
+      "next_actions": [],
       "relationships": [
         {
           "detail": "Head of Document Management",
@@ -2056,11 +2051,11 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "1 of 1 ready: complete-and-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "tranceflow",
@@ -2087,9 +2082,8 @@
       "locations": [
         "TranceFlow"
       ],
-      "met": 5,
+      "met": 6,
       "next_actions": [
-        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
         "work the Location's routed backlog items down"
       ],
       "relationships": [
@@ -2467,7 +2461,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -2569,7 +2563,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -2671,7 +2665,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -2774,7 +2768,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -2979,7 +2973,7 @@
           "state": "yes"
         },
         {
-          "detail": "1 of 6 ready: incomplete, complete-not-ready, complete-not-ready, incomplete, complete-and-ready, complete-not-ready",
+          "detail": "3 of 6 ready: complete-and-ready, complete-not-ready, complete-not-ready, complete-and-ready, complete-and-ready, complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -3221,7 +3215,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -3323,7 +3317,7 @@
           "state": "yes"
         },
         {
-          "detail": "1 of 3 ready: complete-and-ready, incomplete, incomplete",
+          "detail": "1 of 3 ready: complete-and-ready, complete-not-ready, complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -3462,7 +3456,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -3678,11 +3672,11 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 5 ready: complete-not-ready, incomplete, complete-not-ready, incomplete, complete-not-ready",
+          "detail": "1 of 5 ready: complete-not-ready, complete-not-ready, complete-not-ready, complete-and-ready, complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "imind, resonate, taimra, tranquility, vrar3d",
@@ -3713,9 +3707,8 @@
         "VRAR3D",
         "tAimra"
       ],
-      "met": 5,
+      "met": 6,
       "next_actions": [
-        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
         "work the Location's routed backlog items down"
       ],
       "relationships": [
@@ -3915,7 +3908,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -4127,11 +4120,11 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 4 ready: incomplete, incomplete, incomplete, incomplete",
+          "detail": "1 of 4 ready: complete-not-ready, complete-and-ready, complete-not-ready, incomplete",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "chaos-party, the-grid, the-lab",
@@ -4161,9 +4154,8 @@
         "The Lab",
         "The Workshop"
       ],
-      "met": 6,
+      "met": 7,
       "next_actions": [
-        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
         "work the Location's routed backlog items down"
       ],
       "relationships": [
@@ -4362,7 +4354,7 @@
           "state": "yes"
         },
         {
-          "detail": "2 of 6 ready: incomplete, incomplete, incomplete, complete-and-ready, complete-and-ready, incomplete",
+          "detail": "2 of 6 ready: complete-not-ready, complete-not-ready, complete-not-ready, complete-and-ready, complete-and-ready, complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -4509,7 +4501,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -4618,7 +4610,7 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "0 of 1 ready: complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -4825,11 +4817,11 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 7 ready: incomplete, incomplete, complete-not-ready, complete-not-ready, incomplete, complete-not-ready, complete-not-ready",
+          "detail": "1 of 7 ready: incomplete, complete-and-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "cron-service, devocity, the-dutchy",
@@ -4862,9 +4854,8 @@
         "Think Tank",
         "Turing's Hub"
       ],
-      "met": 5,
+      "met": 6,
       "next_actions": [
-        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
         "work the Location's routed backlog items down"
       ],
       "relationships": [
@@ -5089,11 +5080,11 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "1 of 1 ready: complete-and-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "the-grid",
@@ -5120,9 +5111,8 @@
       "locations": [
         "The Digital Grid"
       ],
-      "met": 5,
+      "met": 6,
       "next_actions": [
-        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
         "work the Location's routed backlog items down"
       ],
       "relationships": [
@@ -5191,11 +5181,11 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 6 ready: incomplete, complete-not-ready, incomplete, incomplete, complete-not-ready, incomplete",
+          "detail": "1 of 6 ready: complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-and-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "fabulousa-service, imaginarium, sashas-photo-studio, tateking, the-studio, tranceflow",
@@ -5227,9 +5217,8 @@
         "The Studio",
         "TranceFlow"
       ],
-      "met": 5,
+      "met": 6,
       "next_actions": [
-        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
         "work the Location's routed backlog items down"
       ],
       "relationships": [
@@ -5339,11 +5328,11 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: incomplete",
+          "detail": "1 of 1 ready: complete-and-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "library-service",
@@ -5370,10 +5359,8 @@
       "locations": [
         "The Library"
       ],
-      "met": 6,
-      "next_actions": [
-        "the shortfall is the Location's, not the AI's \u2014 see its readiness row"
-      ],
+      "met": 7,
+      "next_actions": [],
       "relationships": [
         {
           "detail": "Chief Knowledge Officer",
@@ -5510,9 +5497,9 @@
     ],
     "cohorts": {
       "T2ance/adversarial": {
-        "highest": 6,
+        "highest": 7,
         "lowest": 6,
-        "median_components_met": 6,
+        "median_components_met": 7,
         "members": 2,
         "names": [
           "The Dr. (Nikolai O'denhime)",
@@ -5521,8 +5508,8 @@
       },
       "T2ance/general": {
         "highest": 6,
-        "lowest": 5,
-        "median_components_met": 5,
+        "lowest": 6,
+        "median_components_met": 6,
         "members": 5,
         "names": [
           "Dorris Fontaine",
@@ -5598,7 +5585,7 @@
       }
     },
     "commonest_shortfalls": {
-      "at_least_one_ready_location": 35,
+      "at_least_one_ready_location": 25,
       "location_is_monitored": 23,
       "no_open_items_routed_here": 27,
       "specialized_model_variant": 45
