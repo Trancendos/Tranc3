@@ -144,9 +144,7 @@ def _agent_and_bot_collisions() -> dict[str, list[str]]:
             if code:
                 holders.setdefault(code, []).append(name)
     return {
-        code: sorted(set(names))
-        for code, names in sorted(holders.items())
-        if len(set(names)) > 1
+        code: sorted(set(names)) for code, names in sorted(holders.items()) if len(set(names)) > 1
     }
 
 

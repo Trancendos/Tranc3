@@ -373,9 +373,7 @@ def build() -> List[Standing]:
                 # distinction on whether the registry read non-empty, which it
                 # never did, so every AI read `unknown` whatever was recorded.
                 state=(
-                    "yes"
-                    if name in benchmarked
-                    else ("no" if name in benchmarkable else "unknown")
+                    "yes" if name in benchmarked else ("no" if name in benchmarkable else "unknown")
                 ),
                 source="src/models/benchmark.py",
                 detail=(

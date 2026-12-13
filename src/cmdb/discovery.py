@@ -177,7 +177,7 @@ def _mentions(haystack: set[str], needle: str) -> bool:
         spelling = _normalise(name)
         if target == spelling:
             return True
-        if spelling.startswith("the-") and target == spelling[len("the-"):]:
+        if spelling.startswith("the-") and target == spelling[len("the-") :]:
             return True
         bare = _normalise(name.split("(")[0])
         if bare and (target == bare or (bare.startswith("the-") and target == bare[4:])):
