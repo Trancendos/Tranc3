@@ -138,7 +138,13 @@ def test_docpack_section_detection_handles_real_heading_variants(cmdb_session):
     match on the acronym, not the full exact phrase, or these silently
     record has_ddd/has_tasd=False despite the section being present."""
     session, _ = cmdb_session
-    for slug in ("chronosphere-arcstream", "fabulousa", "the-ice-box", "warp-radio"):
+    # `chronossphere` replaced `chronosphere-arcstream` when the owner split that
+    # Location in two on 2026-12-12. It is the direct successor pack and keeps both
+    # heading variants this test exists to catch ("Domain-Driven Design (DDD)" and
+    # "Technical Architecture & Solution Design (TASD)"). The other half, `arcstream`,
+    # is deliberately NOT in this list: it is a Planned-tier pack with neither heading,
+    # so asserting has_ddd on it would fail for a reason this test is not about.
+    for slug in ("chronossphere", "fabulousa", "the-ice-box", "warp-radio"):
         pack = session.get(ServiceDocPack, slug)
         assert pack is not None, f"{slug} should have loaded"
         assert pack.has_ddd, f"{slug} has a DDD section but was recorded as missing one"
