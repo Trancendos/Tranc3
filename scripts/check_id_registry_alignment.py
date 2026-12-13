@@ -216,6 +216,97 @@ def _markdown_identity_drift() -> list[str]:
     return failures
 
 
+#: Named AIs the estate documents but has issued no AID to.
+#:
+#: Each is the *second* (or later) Lead AI at one of the five multi-AI
+#: Locations. `PLATFORM_ENTITIES.md` gives each such pair a single shared AID —
+#: "Benji Tate & Sam King (AID-TKG-01)" — so the estate names 47 AIs and has
+#: issued 44 identifiers, and a join keyed on AID cannot tell the two apart.
+#: Their dedicated agent pairs DO have their own SIDs and are registered; only
+#: the AIs themselves are unidentified.
+#:
+#: Listed rather than minted. Allocating a canonical identifier to a named
+#: entity is the owner's decision: `docs/governance/REFERENCE-NUMBERING.md`
+#: makes allocation append-only and deliberate, and this session already
+#: produced one identity collision (PID-ARC held by both Arcadia and ArcStream)
+#: by choosing a code without checking. An entry here is a question waiting for
+#: an answer; it is not an exemption that makes the gap acceptable.
+AIS_AWAITING_AN_AID = {
+    "Sam King": "TateKing, alongside Benji Tate (AID-TKG-01)",
+    "Slime": "The Lab, alongside The Dr. (AID-LAB-01)",
+    "Alice Dream": "The Chaos Party, alongside The Mad Hatter (AID-TCP-01)",
+    "The Orb of Orisis": "Infinity, alongside The Guardian (AID-INF-01)",
+    "Ann Porter": "Arcadian Exchange, alongside Clarence Porter (AID-AEX-01)",
+    "George Porter": "Arcadian Exchange, alongside Clarence Porter (AID-AEX-01)",
+    "Edward Porter": "Arcadian Exchange, alongside Clarence Porter (AID-AEX-01)",
+    "James Porter": "Arcadian Exchange, alongside Clarence Porter (AID-AEX-01)",
+}
+
+
+def _unregistered_identities() -> list[str]:
+    """Agents and bots the entity register names that the ID registry does not.
+
+    The ID registry was built one Lead AI per Location and did not keep up with
+    the five Locations that run more than one. It held exactly two agents per
+    Location — 88 rows — while the entity register's `agent_teams` give each
+    additional Lead AI its own dedicated pair, so sixteen agents that CLAUDE.md
+    describes in detail (The Director-S, The White Rabbit, the four extra
+    Porters' Speculator/Trader pairs, and the rest) had no record at all. All
+    176 bots were present; only the agents were missing, because bots are
+    per-Location and agents are per-Lead-AI.
+
+    Found on 2026-12-13 by someone asking whether the agents and bots had all
+    been covered. Nothing had checked, which is why this exists.
+    """
+    import csv as _csv  # noqa: PLC0415
+
+    from src.entities.platform import PLATFORM_ENTITIES  # noqa: PLC0415
+
+    registry_csv = REPO / "src" / "config" / "id_registry.csv"
+    if not registry_csv.exists():
+        return [f"{registry_csv.name} is missing — it is the identity register."]
+    with registry_csv.open(newline="", encoding="utf-8") as handle:
+        known = {row[0] for row in _csv.reader(handle) if row}
+
+    failures: list[str] = []
+    for name, entity in sorted(PLATFORM_ENTITIES.items()):
+        wanted: list[tuple[str, str]] = []
+        for attr in ("agent_alpha", "agent_beta"):
+            agent = getattr(entity, attr, None)
+            if agent is not None:
+                wanted.append((agent.sid, agent.code_name))
+        for attr in ("bot_01", "bot_02", "bot_03", "bot_04"):
+            bot = getattr(entity, attr, None)
+            if bot is not None:
+                wanted.append((bot.nid, bot.code_name))
+        for ai, pair in (getattr(entity, "agent_teams", {}) or {}).items():
+            for slot in ("alpha", "beta"):
+                agent = getattr(pair, slot, None)
+                if agent is not None:
+                    wanted.append((agent.sid, f"{agent.code_name} ({ai}'s pair)"))
+        for code, label in wanted:
+            if code and code not in known:
+                failures.append(
+                    f"{code} ({label}) at {name}: named in src/entities/platform.py with no "
+                    "row in src/config/id_registry.csv. An agent or bot the estate runs and "
+                    "the identity register has never heard of."
+                )
+
+    ais: set[str] = set()
+    for entity in PLATFORM_ENTITIES.values():
+        ais.add(entity.lead_ai)
+        ais.update(getattr(entity, "lead_ais", []) or [])
+    with registry_csv.open(newline="", encoding="utf-8") as handle:
+        named = {row[3] for row in _csv.reader(handle) if len(row) > 3}
+    for ai in sorted(ais - named):
+        if ai not in AIS_AWAITING_AN_AID:
+            failures.append(
+                f"{ai}: a named AI with no row in src/config/id_registry.csv and no entry in "
+                "AIS_AWAITING_AN_AID. Either allocate an AID or record why it has none."
+            )
+    return failures
+
+
 def drift() -> list[str]:
     """Disagreements between the CMDB and the canonical entity register.
 
@@ -235,6 +326,7 @@ def drift() -> list[str]:
         )
 
     failures.extend(_markdown_identity_drift())
+    failures.extend(_unregistered_identities())
 
     for code, names in _agent_and_bot_collisions().items():
         failures.append(
