@@ -75,12 +75,29 @@ class TestTierRank:
 class TestMatrixSummary:
     def test_covers_every_named_ai_across_all_locations(self):
         summary = matrix_summary()
-        # 43 Locations, 4 of which run more than one named AI (TateKing x2,
-        # The Lab x2, Infinity x2, Arcadian Exchange x5) => 43 - 4 + 2+2+2+5
-        # 51 since The Chaos Party gained Alice Dream — the matrix derives its
-        # roster from PLATFORM_ENTITIES, so a new named AI is covered
-        # automatically and only this count needed moving.
-        assert summary["total_ais"] == 51
+        # One row per (AI, Location) seat, not per distinct AI. 44 Locations,
+        # 5 of which run more than one named AI (TateKing x2, The Lab x2,
+        # Infinity x2, The Chaos Party x2, Arcadian Exchange x5) =>
+        # 44 - 5 + 2+2+2+2+5 = 52. 52 since the ChronosSphere / ArcStream
+        # split on 2026-12-12: Chronos leads both, so the 44th Location adds a
+        # seat without adding an AI. The matrix derives its roster from
+        # PLATFORM_ENTITIES, so a new named AI is covered automatically and
+        # only this count needed moving.
+        assert summary["total_ais"] == 52
+
+    def test_seats_outnumber_distinct_ais_because_some_ais_lead_several(self):
+        """Calibrated against the field's own name: `total_ais` counts seats.
+
+        Reading it as distinct AIs is wrong by five, and the gap is not an
+        accident — Rocking Ricki leads The Lighthouse, The Warp Tunnel and
+        Warp Radio; Voxx, Trancendos and Chronos lead two each. Asserting
+        both numbers means a future change that collapses seats to AIs, or
+        splits an AI across a new Location, fails here rather than silently
+        moving one number and leaving the comment behind.
+        """
+        rows = matrix_summary()["ais"]
+        assert len(rows) == 52
+        assert len({row["ai_name"] for row in rows}) == 47
 
     def test_specialized_count_matches_seed_table(self):
         summary = matrix_summary()

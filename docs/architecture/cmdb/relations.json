@@ -27,7 +27,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -136,7 +136,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -283,7 +283,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -386,7 +386,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -500,7 +500,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -619,7 +619,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -766,7 +766,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -780,7 +780,7 @@
           "state": "yes"
         },
         {
-          "detail": "4 of 12 ready: complete-not-ready, complete-and-ready, complete-and-ready, complete-not-ready, complete-and-ready, complete-not-ready, complete-not-ready, complete-and-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready",
+          "detail": "5 of 12 ready: complete-and-ready, complete-and-ready, complete-and-ready, complete-not-ready, complete-and-ready, complete-not-ready, complete-not-ready, complete-and-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -949,7 +949,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -1090,7 +1090,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -1237,7 +1237,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -1339,7 +1339,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -1440,7 +1440,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -1539,7 +1539,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -1616,7 +1616,7 @@
     },
     {
       "ai": "George Porter",
-      "assessable": 8,
+      "assessable": 9,
       "cohort": "Tranc3/general",
       "components": [
         {
@@ -1641,11 +1641,11 @@
           "state": "yes"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "no recorded benchmark for its specialized model",
           "name": "benchmark_record",
-          "next_action": "",
+          "next_action": "run a benchmark so advancement has a prior score to measure against",
           "source": "src/models/benchmark.py",
-          "state": "unknown"
+          "state": "no"
         },
         {
           "detail": "The Speculator-G/The Trader-G",
@@ -1687,7 +1687,9 @@
         "Arcadian Exchange"
       ],
       "met": 8,
-      "next_actions": [],
+      "next_actions": [
+        "run a benchmark so advancement has a prior score to measure against"
+      ],
       "relationships": [
         {
           "detail": "Chief Procurement Officer",
@@ -1788,7 +1790,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -1890,7 +1892,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -2037,7 +2039,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -2138,7 +2140,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -2241,7 +2243,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -2344,7 +2346,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -2447,7 +2449,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -2549,7 +2551,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -2651,7 +2653,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -2754,7 +2756,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -2857,7 +2859,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -2959,7 +2961,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -3100,7 +3102,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -3201,7 +3203,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -3303,7 +3305,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -3442,7 +3444,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -3556,7 +3558,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -3658,7 +3660,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -3791,7 +3793,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -3894,7 +3896,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -4003,7 +4005,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -4081,7 +4083,7 @@
     },
     {
       "ai": "The Dr. (Nikolai O'denhime)",
-      "assessable": 8,
+      "assessable": 9,
       "cohort": "T2ance/adversarial",
       "components": [
         {
@@ -4106,11 +4108,11 @@
           "state": "yes"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "no recorded benchmark for its specialized model",
           "name": "benchmark_record",
-          "next_action": "",
+          "next_action": "run a benchmark so advancement has a prior score to measure against",
           "source": "src/models/benchmark.py",
-          "state": "unknown"
+          "state": "no"
         },
         {
           "detail": "The Hounds/Syntax-Sage",
@@ -4156,6 +4158,7 @@
       ],
       "met": 7,
       "next_actions": [
+        "run a benchmark so advancement has a prior score to measure against",
         "work the Location's routed backlog items down"
       ],
       "relationships": [
@@ -4237,7 +4240,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -4340,7 +4343,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -4354,7 +4357,7 @@
           "state": "yes"
         },
         {
-          "detail": "2 of 6 ready: complete-not-ready, complete-not-ready, complete-not-ready, complete-and-ready, complete-and-ready, complete-not-ready",
+          "detail": "3 of 6 ready: complete-not-ready, complete-and-ready, complete-not-ready, complete-and-ready, complete-and-ready, complete-not-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
@@ -4487,7 +4490,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -4596,7 +4599,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -4610,11 +4613,11 @@
           "state": "yes"
         },
         {
-          "detail": "0 of 1 ready: complete-not-ready",
+          "detail": "1 of 1 ready: complete-and-ready",
           "name": "at_least_one_ready_location",
           "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
           "source": "src/cmdb/readiness.py",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "infinity-auth",
@@ -4641,9 +4644,8 @@
       "locations": [
         "Infinity"
       ],
-      "met": 5,
+      "met": 6,
       "next_actions": [
-        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
         "work the Location's routed backlog items down"
       ],
       "relationships": [
@@ -4704,7 +4706,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -4803,7 +4805,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -4964,7 +4966,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -5066,7 +5068,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -5167,7 +5169,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -5314,7 +5316,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -5413,7 +5415,7 @@
           "state": "no"
         },
         {
-          "detail": "the benchmark registry could not be read",
+          "detail": "runs a shared base tier, so no benchmark is its own",
           "name": "benchmark_record",
           "next_action": "",
           "source": "src/models/benchmark.py",
@@ -5492,9 +5494,7 @@
   ],
   "summary": {
     "ais": 47,
-    "ais_with_every_component_met": [
-      "George Porter"
-    ],
+    "ais_with_every_component_met": [],
     "cohorts": {
       "T2ance/adversarial": {
         "highest": 7,
@@ -5585,7 +5585,8 @@
       }
     },
     "commonest_shortfalls": {
-      "at_least_one_ready_location": 25,
+      "at_least_one_ready_location": 24,
+      "benchmark_record": 2,
       "location_is_monitored": 23,
       "no_open_items_routed_here": 27,
       "specialized_model_variant": 45

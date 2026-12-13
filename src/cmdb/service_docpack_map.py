@@ -8,7 +8,7 @@ every entry below was checked individually against
 docs/architecture/ea-workbook/02_service_inventory.csv (ServiceName, Owner,
 Notes), not inferred from name similarity alone.
 
-43 doc-packs exist under docs/services/ (see docs/services/INDEX.md). Only 34
+44 doc-packs exist under docs/services/ (see docs/services/INDEX.md). Only 35
 have an unambiguous single matching CMDB Service row — either an exact
 ServiceName match or an exact Owner match to a ServiceName that clearly
 describes the same role. The other 9 are left OUT of DOCPACK_TO_SERVICE_ID
@@ -32,7 +32,8 @@ auditable "not yet mapped" list rather than a silent gap.
 from __future__ import annotations
 
 DOCPACK_TO_SERVICE_ID: dict[str, str] = {
-    "chronosphere-arcstream": "SRV-CRON-001",
+    "arcstream": "SRV-ARCSTREAM-001",
+    "chronossphere": "SRV-CRON-001",
     "cryptex": "SRV-CRYPTEX-001",
     "devocity": "SRV-DEVOCITY-001",
     "fabulousa": "SRV-FABULOUSA-001",
@@ -48,7 +49,7 @@ DOCPACK_TO_SERVICE_ID: dict[str, str] = {
     "the-basement": "SRV-BASEMENT-001",
     "the-chaos-party": "SRV-CHAOSPARTY-001",
     "the-digital-grid": "SRV-THEGRID-001",
-    "the-dutchy": "SRV-DUTCHY-001",
+    "section-7": "SRV-DUTCHY-001",
     "the-hive": "SRV-HIVE-001",
     "the-ice-box": "SRV-ICEBOX-001",
     "the-lab": "SRV-LAB-001",
@@ -63,7 +64,7 @@ DOCPACK_TO_SERVICE_ID: dict[str, str] = {
     "the-workshop": "SRV-WORKSHOP-001",
     "tranceflow": "SRV-TRANCEFLOW-001",
     "tranquility": "SRV-TRANQUILITY-001",
-    "turings-hub": "SRV-TURINGSHUB-001",
+    "turing-s-hub": "SRV-TURINGSHUB-001",
     "vrar3d": "SRV-VRAR3D-001",
     "warp-radio": "SRV-WARPRADIO-001",
 }

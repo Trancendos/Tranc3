@@ -113,6 +113,109 @@ def _pid_collisions() -> dict[str, list[str]]:
     return {pid: sorted(names) for pid, names in sorted(by_pid.items()) if len(names) > 1}
 
 
+def _agent_and_bot_collisions() -> dict[str, list[str]]:
+    """SIDs and NIDs held by more than one Location, and AIDs likewise.
+
+    The PID guard above was written on 2026-12-12 and it was not enough. The
+    same split that collided the PIDs also ran an over-broad find/replace
+    across `PLATFORM_ENTITIES.md`, which rewrote **Arcadia's** `SID-ARC-01/02`
+    and `NID-ARC-01..04` to `SID-ARS-*` / `NID-ARS-*` — the codes ArcStream
+    legitimately owns. Two Locations' agents and bots then answered to one set
+    of identities in the canonical document, the PID guard saw nothing because
+    the PIDs were by then correct, and the count still read 44.
+
+    A collision here is not cosmetic: `docs/architecture/ea-workbook/` and the
+    cross-reference register join agents and bots by SID and NID, so a shared
+    code does not read as an error either — it reads as one Location's agents
+    belonging to the other.
+    """
+    from src.entities.platform import PLATFORM_ENTITIES  # noqa: PLC0415
+
+    holders: dict[str, list[str]] = {}
+    for name, entity in PLATFORM_ENTITIES.items():
+        codes = [getattr(entity, "aid", None)]
+        for attr in ("agent_alpha", "agent_beta"):
+            agent = getattr(entity, attr, None)
+            codes.append(getattr(agent, "sid", None) if agent else None)
+        for attr in ("bot_01", "bot_02", "bot_03", "bot_04"):
+            bot = getattr(entity, attr, None)
+            codes.append(getattr(bot, "nid", None) if bot else None)
+        for code in codes:
+            if code:
+                holders.setdefault(code, []).append(name)
+    return {
+        code: sorted(set(names))
+        for code, names in sorted(holders.items())
+        if len(set(names)) > 1
+    }
+
+
+def _markdown_identity_drift() -> list[str]:
+    """Identities in `PLATFORM_ENTITIES.md` that disagree with the code.
+
+    This is the control the collision guards above could not be. On
+    2026-12-12 an over-broad find/replace gave **Arcadia's** row ArcStream's
+    `SID-ARS-*` / `NID-ARS-*` codes in the canonical *document*, while
+    `src/entities/platform.py` kept the correct `SID-ARC-*` / `NID-ARC-*`.
+    Both collision guards read the code, so both reported clean: the register
+    was right and the document that every human reads was wrong, which is the
+    harder of the two failures to notice and the one nothing was watching.
+
+    Each table row is matched to its Location by name and every `(XID-...)`
+    code in the row is compared, as a set, against the identities the code
+    gives that Location. Comparing sets rather than columns keeps this working
+    if the table's column order ever changes.
+
+    Every matching row is checked, not the first one per Location. The first
+    draft stopped at one row each and reported clean against the planted
+    Arcadia defect: the worker-map table earlier in the document also names
+    Arcadia, carries only its PID, and so passed — consuming the Location and
+    leaving the entity row with the wrong codes unexamined. A sensor that
+    cannot see its own probe is worth nothing, which is why the probe is run.
+    """
+    import re  # noqa: PLC0415
+
+    from src.entities.platform import PLATFORM_ENTITIES  # noqa: PLC0415
+
+    doc = REPO / "PLATFORM_ENTITIES.md"
+    if not doc.exists():
+        return [f"{doc.name} is missing — it is the canonical document this compares against."]
+
+    code_pattern = re.compile(r"\b((?:PID|AID|SID|NID)-[A-Z0-9]+(?:-\d+)?)\b")
+    failures: list[str] = []
+
+    for line in doc.read_text().splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip().strip("*").strip() for cell in line.strip("|").split("|")]
+        match = next((c for c in cells if c in PLATFORM_ENTITIES), None)
+        if match is None:
+            continue
+        entity = PLATFORM_ENTITIES[match]
+        expected = {entity.pid, entity.aid}
+        for attr in ("agent_alpha", "agent_beta"):
+            agent = getattr(entity, attr, None)
+            if agent is not None:
+                expected.add(agent.sid)
+        for attr in ("bot_01", "bot_02", "bot_03", "bot_04"):
+            bot = getattr(entity, attr, None)
+            if bot is not None:
+                expected.add(bot.nid)
+        expected.discard(None)
+        found = set(code_pattern.findall(line))
+        if not found:
+            continue
+        wrong = found - expected
+        if wrong:
+            failures.append(
+                f"{match}: PLATFORM_ENTITIES.md carries {', '.join(sorted(wrong))}, which "
+                f"src/entities/platform.py does not give this Location "
+                f"(it gives {', '.join(sorted(expected))}). The document every human reads "
+                "disagrees with the register every join uses."
+            )
+    return failures
+
+
 def drift() -> list[str]:
     """Disagreements between the CMDB and the canonical entity register.
 
@@ -129,6 +232,16 @@ def drift() -> list[str]:
             f"{pid}: held by {len(names)} Locations — {', '.join(names)}. One PID, one "
             "Location. Every join in the estate keys on the PID, so a shared one does "
             "not read as an error; it reads as one of the two Locations not existing."
+        )
+
+    failures.extend(_markdown_identity_drift())
+
+    for code, names in _agent_and_bot_collisions().items():
+        failures.append(
+            f"{code}: held by {len(names)} Locations — {', '.join(names)}. One code, one "
+            "holder. The workbook and the cross-reference register join agents and bots "
+            "by SID and NID, so a shared code reads as one Location's agents belonging "
+            "to the other rather than as an error."
         )
 
     for pid, paths in sorted(duplicates.items()):

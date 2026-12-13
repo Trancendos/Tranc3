@@ -1,197 +1,401 @@
 {
   "detections": {
+    "DET-COMPOSE-SERVICE-ARTIFACTORY-SERVICE": {
+      "first_seen": "2026-12-13",
+      "identity": "artifactory-service",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-DEEPAGENTS-ORCHESTRATOR-SERVICE": {
+      "first_seen": "2026-12-13",
+      "identity": "deepagents-orchestrator-service",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-FABULOUSA-SERVICE": {
+      "first_seen": "2026-12-13",
+      "identity": "fabulousa-service",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-ICE-BOX-SERVICE": {
+      "first_seen": "2026-12-13",
+      "identity": "ice-box-service",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-IMIND": {
+      "first_seen": "2026-12-13",
+      "identity": "imind",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-INFINITY-AUTH": {
+      "first_seen": "2026-12-13",
+      "identity": "infinity-auth",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-LAB-SERVICE": {
+      "first_seen": "2026-12-13",
+      "identity": "lab-service",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-LIBRARY-SERVICE": {
+      "first_seen": "2026-12-13",
+      "identity": "library-service",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-MONITORING": {
+      "first_seen": "2026-12-13",
+      "identity": "monitoring",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-NEXUS-WS-RS": {
+      "first_seen": "2026-12-13",
+      "identity": "nexus-ws-rs",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-NOTIFICATIONS": {
+      "first_seen": "2026-12-13",
+      "identity": "notifications",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-OBSERVATORY": {
+      "first_seen": "2026-12-13",
+      "identity": "observatory",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-RATE-LIMIT-SERVICE-RS": {
+      "first_seen": "2026-12-13",
+      "identity": "rate-limit-service-rs",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-THE-GRID": {
+      "first_seen": "2026-12-13",
+      "identity": "the-grid",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-TRANC3-AI": {
+      "first_seen": "2026-12-13",
+      "identity": "tranc3-ai",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-TRANC3-BACKEND": {
+      "first_seen": "2026-12-13",
+      "identity": "tranc3-backend",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-TURINGS-HUB-SERVICE": {
+      "first_seen": "2026-12-13",
+      "identity": "turings-hub-service",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-VAULT-SERVICE": {
+      "first_seen": "2026-12-13",
+      "identity": "vault-service",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-VAULT-SERVICE-RS": {
+      "first_seen": "2026-12-13",
+      "identity": "vault-service-rs",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
+    "DET-COMPOSE-SERVICE-WORKFLOW-ENGINE-SERVICE": {
+      "first_seen": "2026-12-13",
+      "identity": "workflow-engine-service",
+      "kind": "compose-service",
+      "last_seen": "2026-12-13"
+    },
     "DET-MOUNTED-ROUTER-ACCESS": {
       "first_seen": "2026-12-07",
       "identity": "access",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-ADMIN-OS": {
       "first_seen": "2026-12-07",
       "identity": "admin-os",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-AEONMIND": {
       "first_seen": "2026-12-07",
       "identity": "aeonmind",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-APIMARKET": {
+      "first_seen": "2026-12-13",
+      "identity": "apimarket",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-BILLING": {
       "first_seen": "2026-12-07",
       "identity": "billing",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-CMDB": {
+      "first_seen": "2026-12-13",
+      "identity": "cmdb",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-CREATIVE": {
       "first_seen": "2026-12-07",
       "identity": "creative",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-DEPLOYMENT-MODES": {
       "first_seen": "2026-12-07",
       "identity": "deployment-modes",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-ECOSYSTEM": {
       "first_seen": "2026-12-07",
       "identity": "ecosystem",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-ENHANCED": {
       "first_seen": "2026-12-07",
       "identity": "enhanced",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-EXCHANGE": {
+      "first_seen": "2026-12-13",
+      "identity": "exchange",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-GOVERNANCE": {
+      "first_seen": "2026-12-13",
+      "identity": "governance",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-GRID": {
+      "first_seen": "2026-12-13",
+      "identity": "grid",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-IMIND": {
+      "first_seen": "2026-12-13",
+      "identity": "imind",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-LUMINOUS": {
+      "first_seen": "2026-12-13",
+      "identity": "luminous",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-MATRIX-SUITES": {
       "first_seen": "2026-12-07",
       "identity": "matrix-suites",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-MCP": {
+      "first_seen": "2026-12-13",
+      "identity": "mcp",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-MODELS": {
+      "first_seen": "2026-12-13",
+      "identity": "models",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-NEXUS": {
+      "first_seen": "2026-12-13",
+      "identity": "nexus",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-NOTEBOOKS": {
       "first_seen": "2026-12-07",
       "identity": "notebooks",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-OBSERVATORY": {
+      "first_seen": "2026-12-13",
+      "identity": "observatory",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-PLM": {
       "first_seen": "2026-12-07",
       "identity": "plm",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-RELATIONS": {
       "first_seen": "2026-12-07",
       "identity": "relations",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-ROLES": {
       "first_seen": "2026-12-07",
       "identity": "roles",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-SEARCH": {
+      "first_seen": "2026-12-13",
+      "identity": "search",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-SECTION7": {
       "first_seen": "2026-12-07",
       "identity": "section7",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-T2ANCE": {
       "first_seen": "2026-12-07",
       "identity": "t2ance",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-THINKTANK": {
+      "first_seen": "2026-12-13",
+      "identity": "thinktank",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-TOWNHALL": {
       "first_seen": "2026-12-07",
       "identity": "townhall",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-TOWNHALL-ITSM": {
       "first_seen": "2026-12-07",
       "identity": "townhall-itsm",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-TOWNHALL-ROUTING": {
       "first_seen": "2026-12-07",
       "identity": "townhall-routing",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-TRANC3TS": {
       "first_seen": "2026-12-07",
       "identity": "tranc3ts",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-TRANCE-ONE": {
       "first_seen": "2026-12-07",
       "identity": "trance-one",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
+    },
+    "DET-MOUNTED-ROUTER-TURINGSHUB": {
+      "first_seen": "2026-12-13",
+      "identity": "turingshub",
+      "kind": "mounted-router",
+      "last_seen": "2026-12-13"
     },
     "DET-MOUNTED-ROUTER-WAIVERS": {
       "first_seen": "2026-12-07",
       "identity": "waivers",
       "kind": "mounted-router",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-UNDEPLOYED-WORKER-DIMENSIONAL-NEXUS-SERVICE": {
       "first_seen": "2026-12-07",
       "identity": "dimensional-nexus-service",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-UNDEPLOYED-WORKER-GATEWAY-SERVICE": {
       "first_seen": "2026-12-07",
       "identity": "gateway-service",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-UNDEPLOYED-WORKER-INFINITY-ADMIN-SERVICE": {
       "first_seen": "2026-12-07",
       "identity": "infinity-admin-service",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-UNDEPLOYED-WORKER-INFINITY-BRIDGE-SERVICE": {
       "first_seen": "2026-12-07",
       "identity": "infinity-bridge-service",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-UNDEPLOYED-WORKER-INFINITY-ONE-SERVICE": {
       "first_seen": "2026-12-07",
       "identity": "infinity-one-service",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-UNDEPLOYED-WORKER-INFINITY-PORTAL-SERVICE": {
       "first_seen": "2026-12-07",
       "identity": "infinity-portal-service",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-UNDEPLOYED-WORKER-INFINITY-SHARDS-SERVICE": {
       "first_seen": "2026-12-07",
       "identity": "infinity-shards-service",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-UNDEPLOYED-WORKER-OPTIONAL-SERVICES-HEALTH": {
       "first_seen": "2026-12-07",
       "identity": "optional-services-health",
       "kind": "undeployed-worker",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-UNMAPPED-PERSONA-ATLAS-MERIDIAN": {
       "first_seen": "2026-12-07",
       "identity": "atlas-meridian",
       "kind": "unmapped-persona",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-UNMAPPED-PERSONA-VESPER-NIGHTINGALE": {
       "first_seen": "2026-12-07",
       "identity": "vesper-nightingale",
       "kind": "unmapped-persona",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     },
     "DET-UNREGISTERED-PORT-8040": {
       "first_seen": "2026-12-07",
       "identity": "8040",
       "kind": "unregistered-port",
-      "last_seen": "2026-12-12"
+      "last_seen": "2026-12-13"
     }
   },
-  "last_run": "2026-12-12"
+  "last_run": "2026-12-13"
 }

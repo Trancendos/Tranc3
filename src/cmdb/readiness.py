@@ -206,7 +206,13 @@ def assess() -> List[Assessment]:
     try:
         monitored = set(net.monitoring_targets())
     except net.CannotReadMonitoring:
-        monitored = set()
+        # Deliberately leave `monitored` unbound. It was assigned `set()` here
+        # and CodeQL flagged the assignment as unused, correctly: the only
+        # reader is guarded by `monitoring_known`, so the empty set could never
+        # be read. Leaving it unbound is the stronger statement — a future
+        # reader that forgets the guard raises NameError instead of quietly
+        # treating "could not read prometheus.yml" as "nothing is monitored",
+        # which is the failure IMMUNE-SYSTEM.md exists to forbid.
         monitoring_known = False
     else:
         monitoring_known = True

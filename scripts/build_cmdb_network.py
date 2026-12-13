@@ -123,11 +123,25 @@ def _rows() -> tuple[list[list[str]], dict]:
     for interface in sorted(interfaces, key=lambda i: i.ci_id):
         port = interface.authoritative_port
         conflict, conflict_with = "", ""
-        if port is not None:
-            if port in host:
-                conflict = "TAKEN-HOST"
-                conflict_with = ";".join(p for p in host[port] if p != interface.ci_id)
-            elif port in allocation:
+        # Host conflicts are keyed by HOST-side published ports, so they are
+        # matched against this interface's own host publishes — not against
+        # `authoritative_port`, which is the container-side number (Dockerfile
+        # CMD / Traefik target / PORT env / container half of `ports:`).
+        # Comparing the two could only coincide, which meant the one real host
+        # conflict in the estate — woodpecker-server `8100:8000` against
+        # nexus-ws-rs `8100:8004`, the pair that stopped the stack coming up —
+        # read as blank in this column. CI still failed via `--check`'s own
+        # loop, but the committed register, which is the artefact a person
+        # reads, said nothing was wrong.
+        clashing_host_ports = sorted(set(interface.host_published) & set(host))
+        if clashing_host_ports:
+            conflict = "TAKEN-HOST"
+            others: list[str] = []
+            for host_port in clashing_host_ports:
+                others.extend(p for p in host[host_port] if p != interface.ci_id)
+            conflict_with = ";".join(dict.fromkeys(others))
+        elif port is not None:
+            if port in allocation:
                 conflict = "TAKEN-ACCEPTED" if port in accepted else "TAKEN-ALLOCATION"
                 conflict_with = ";".join(p for p in allocation[port] if p != interface.ci_id)
             elif port in vendor:

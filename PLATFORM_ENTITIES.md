@@ -1,6 +1,6 @@
 # Trancendos Platform Entity Hierarchy
 
-Canonical reference for all 43 platform locations and their entity hierarchies.
+Canonical reference for all 44 platform locations and their entity hierarchies.
 
 **Tier structure:**
 - **Tier 1 — The Sovereign**: Ultimate orchestrator of the Tranc3 ecosystem
@@ -13,7 +13,7 @@ Canonical reference for all 43 platform locations and their entity hierarchies.
 
 > **Not to be confused with:** `aeonmind/docs/AI_DEFINITIONS_DICTIONARY.md` defines a separate,
 > generic Tier 0–5 (HUMAN→ORCHESTRATOR→PRIME→AI→AGENT→BOT) vocabulary for the AeonMind polyglot
-> agent framework (`aeonmind/`) — a different subsystem, not one of the 43 entities below and not
+> agent framework (`aeonmind/`) — a different subsystem, not one of the 44 entities below and not
 > an alternate description of them. The tier *numbers* loosely correspond in role (see that
 > document's own scope note), but this file is authoritative only for platform entity **identity
 > and ownership** (canonical names, Lead AI, PID). **Implementation status** (✅/🔧 labels, gate
@@ -117,7 +117,7 @@ Canonical reference for all 43 platform locations and their entity hierarchies.
 | **PID-HVE** | **The HIVE** | Architectural | The Queen (AID-HVE-01) | Cornelius MacIntyre | Swarm-Leader (SID-HVE-01) | Hive-Mind (SID-HVE-02) | Worker-Bee-Bot (NID-HVE-01) | Drone-7-Bot (NID-HVE-02) | Nectar-Fetch-Bot (NID-HVE-03) | Comb-Builder-Bot (NID-HVE-04) |
 | **PID-LUM** | **Luminous** | Architectural | Cornelius MacIntyre (AID-LUM-01) | Cornelius MacIntyre | Synapse (SID-LUM-01) | Cortex (SID-LUM-02) | Neuron-1-Bot (NID-LUM-01) | Neuron-2-Bot (NID-LUM-02) | Dendrite-Bot (NID-LUM-03) | Axon-Bot (NID-LUM-04) |
 | **PID-TWH** | **The Town Hall** | Architectural | Tristuran (AID-TWH-01) | Cornelius MacIntyre | The Auditor (SID-TWH-01) | The Bailiff (SID-TWH-02) | Gavel-Bot (NID-TWH-01) | Scroll-Bot (NID-TWH-02) | Red-Tape-Bot (NID-TWH-03) | Stamp-Bot (NID-TWH-04) |
-| **PID-ARC** | **Arcadia** | Commercial / Financial | Lilli SC (AID-ARC-01) | Dorris Fontaine | Forum-Mod (SID-ARS-01) | Campaign-Mgr (SID-ARS-02) | Mail-Sorter-Bot (NID-ARS-01) | Thread-Pumper-Bot (NID-ARS-02) | UI-Renderer-Bot (NID-ARS-03) | Cache-Fetch-Bot (NID-ARS-04) |
+| **PID-ARC** | **Arcadia** | Commercial / Financial | Lilli SC (AID-ARC-01) | Dorris Fontaine | Forum-Mod (SID-ARC-01) | Campaign-Mgr (SID-ARC-02) | Mail-Sorter-Bot (NID-ARC-01) | Thread-Pumper-Bot (NID-ARC-02) | UI-Renderer-Bot (NID-ARC-03) | Cache-Fetch-Bot (NID-ARC-04) |
 | **PID-ART** | **The Artifactory** | Commercial / Financial | Lunascene (AID-ART-01) | Dorris Fontaine | The Librarian (SID-ART-01) | The Archivist (SID-ART-02) | Packer-Bot (NID-ART-01) | Unpacker-Bot (NID-ART-02) | Checksum-Bot (NID-ART-03) | Versioner-Bot (NID-ART-04) |
 | **PID-APM** | **API Marketplace** | Commercial / Financial | Solarscene (AID-APM-01) | Dorris Fontaine | The Broker (SID-APM-01) | The Diplomat (SID-APM-02) | GET-Bot (NID-APM-01) | POST-Bot (NID-APM-02) | PUT-Bot (NID-APM-03) | DELETE-Bot (NID-APM-04) |
 | **PID-RBA** | **Royal Bank of Arcadia** | Commercial / Financial | Dorris Fontaine (AID-RBA-01) | Cornelius MacIntyre | The Treasurer (SID-RBA-01) | The Actuary (SID-RBA-02) | Ledger-Bot (NID-RBA-01) | Coin-Bot (NID-RBA-02) | Ticker-Bot (NID-RBA-03) | Receipt-Bot (NID-RBA-04) |

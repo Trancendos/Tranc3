@@ -95,7 +95,22 @@ real and different kind of discovery, and it catches the drift this repository
 actually accumulates — something added and never registered. The substitution is
 stated rather than hidden.
 
-**Measured on the first scan: 32 detections.**
+**Measured 2026-12-13: 66 detections** — 35 `mounted-router`, 20 `compose-service`,
+8 `undeployed-worker`, 2 `unmapped-persona`, 1 `unregistered-port`.
+
+The first scan reported 32, with **zero** `compose-service` detections against a
+comment in the code saying "most of these are real". Both numbers came from the
+same estate: `_known_service_names()` added each inventory row's entire free-text
+`Notes` field as though it were a service name, and `_mentions()` asked whether an
+identity appeared anywhere *inside* one. A compose service merely described in some
+unrelated row's note was therefore suppressed as already-known. Narrowed on
+2026-12-13 to equality against two declared spellings of each row's ServiceName or
+ServiceID — the row as written, and the row with a leading article and a trailing
+parenthetical dropped, because the inventory names services by role ("The
+Basement", "API Gateway (self-hosted worker)") where compose names them by
+container (`basement`, `api-gateway`). Two auditable rules, not a similarity score:
+`service_docpack_map.py` records that fuzzy matching against this CMDB was tried
+and rejected after producing confirmed wrong matches.
 
 | Kind | Count | What it means |
 |---|---|---|
@@ -434,3 +449,22 @@ Each takes `--check` and runs in `ci.yml`'s Service Topology job.
    Locations.
 5. **28 Locations have no Prometheus target.** The commonest readiness blocker
    by a distance, and the cheapest to close.
+
+## Verified but not fixed
+
+Four automated reviewers read this work on 2026-12-12 and between them raised
+around twenty findings. The ones that were real were fixed in place and are
+described above where they belong. These were checked against the code, found
+to be real, and deliberately left — each needs a decision rather than a patch,
+and a finding recorded here is one a reader can act on, where a finding fixed
+badly is one nobody looks at again.
+
+| What | Where | Why it is left |
+|---|---|---|
+| `diagnose()` returns the same verdict for `read` and `delete` | `src/cmdb/rbac.py` — `_access_rules_for()` drops `AccessRule.access` | `src/domain/ddl.py::rls_ddl()` deliberately emits SELECT/UPDATE policies and no DELETE policy for some seats, so the generated policy really does distinguish the two and this really does not. Fixing it means deciding what a request for an unmodelled action should return — `deny` reads as "forbidden" when the truth is "not modelled", and 40 of 43 modules are unmodelled, so the wrong choice turns a roadmap fact into 54 fabricated denials. |
+| Is a tier *suitable* for a seat | `src/cmdb/rbac.py` — `_TIER_RANK` is a membership test | Withdrawn in code rather than guessed at. `CLAUDE.md` records Norman Hawkins correctly holding The Observatory's Lead AI seat and The Spark's Prime seat, so a Prime in a Lead-AI column is sometimes the design and sometimes the bug. The estate has not written the rule that separates them. |
+| `/cmdb/permissions/audit` can report a superseded holder | `src/cmdb/routes.py` — `_cache_key()` watches five repository files, not the SQLite role registry | Real: reassigning through `/roles` leaves the cached audit stale until a file changes, so `/cmdb/permissions` can diagnose the new holder while the audit still names the old one. The fix is either to stop caching the live audit with the static registers or to invalidate on a registry revision, and the registry has no revision counter to watch yet. |
+| "could not read" renders as "none" in two CSV columns | `src/cmdb/crossref.py` — `_seats_for` returns `[]` on any failure, and `build_cmdb_crossref.py` joins both `seats` and `power_ups_available` with no UNKNOWN sentinel | The module's own docstring promises the opposite for power-ups. Narrow in practice — `build()` has already imported `platform.py` by then, so only a bug inside `get_seats` reaches it — but it is the `unknown`-as-`no` collapse this estate forbids, in the estate's own code. |
+| Distinct AIs share one `AIRefID` | `docs/architecture/ea-workbook/22_ai_registry.csv` | Ann Porter and Clarence Porter are separate AIs with separate agent pairs, and both resolve to `the-porter-family.json` by design. Sharing a *profile* is correct; sharing a *reference identity* means a join keyed on `AIRefID` cannot tell them apart. Needs a per-AI identity scheme, which is a registry decision. |
+| `--check` ignores a stale ignore reason | `scripts/cmdb_discovery.py` — `_STABLE` omits `disposition` and `ignore_reason` | Deliberate as far as it goes: those fields are time-dependent, which is why comparing them made `--check` fail immediately after `--record`. But editing an ignore's written reason now passes silently, and the reason is the whole point of the file. |
+| One good scrape masks a bad one | `src/cmdb/network.py` — the Prometheus check accepts a service when *any* scraped port is known | A host with both a correct and an incorrect target port reports clean for both. This is the same shape as the defect that had `observatory:8040` scraped where nothing listens, so it matters; validating each target separately needs a list of each service's legitimate metrics ports, which does not exist yet. |

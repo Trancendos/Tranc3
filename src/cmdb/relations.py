@@ -167,21 +167,56 @@ def _backlog_counts() -> Dict[str, int]:
 
 
 def _benchmarked() -> set[str]:
-    """AIs with at least one benchmark record, or an empty set if unreadable."""
+    """AIs whose own specialized model has at least one benchmark record.
+
+    Benchmarks are recorded against a **model**, not an AI:
+    `BenchmarkRegistry.history(model_name, ...)` keys on `model_name` and
+    `BenchmarkResult` has no AI field at all. So this answers the only question
+    the data can answer — whether this AI's model has been benchmarked — and
+    only for an AI that has earned a named variant of its own (The Dr. →
+    `T2ance-CODE`, George Porter → `Tranc3-Crypto`). An AI still on a bare base
+    tier shares that tier with dozens of others, so a `Tranc3` benchmark says
+    nothing about any one of them and reporting it as theirs would be the kind
+    of borrowed evidence this register exists to avoid; those stay `unknown`
+    via `_benchmarkable()` below.
+
+    The first version probed four method names — `list_results`,
+    `all_results`, `list_all`, `results` — none of which `BenchmarkRegistry`
+    has, and read `r.ai_name`, which `BenchmarkResult` does not have either. It
+    therefore returned the empty set unconditionally, so recording a benchmark
+    could never move any AI's standing and every `benchmark_record` component
+    read `unknown` for ever. An empty result that cannot be distinguished from
+    "nothing recorded" is exactly the failure this module warns about.
+    """
     try:
         from src.models.benchmark import get_benchmark_registry
+        from src.models.matrix import MODEL_VARIANTS
+    except Exception as exc:  # pragma: no cover - import-time failure
+        raise CannotAssessStanding(f"cannot read the benchmark registry: {exc}") from exc
 
+    try:
         registry = get_benchmark_registry()
-    except Exception:
-        return set()
-    for method in ("list_results", "all_results", "list_all", "results"):
-        getter = getattr(registry, method, None)
-        if callable(getter):
-            try:
-                return {getattr(r, "ai_name", "") for r in getter() if getattr(r, "ai_name", "")}
-            except Exception:
-                return set()
-    return set()
+        return {
+            ai_name
+            for ai_name, variant in MODEL_VARIANTS.items()
+            if registry.history(variant.specialized_name, limit=1)
+        }
+    except Exception as exc:
+        raise CannotAssessStanding(f"cannot read the benchmark registry: {exc}") from exc
+
+
+def _benchmarkable() -> set[str]:
+    """AIs for which a benchmark record could exist at all.
+
+    An AI on a bare base tier has no model of its own to benchmark, so
+    "no record" is not a finding about that AI. Separating the two keeps
+    `unknown` apart from `no`, which every register here does.
+    """
+    try:
+        from src.models.matrix import MODEL_VARIANTS
+    except Exception as exc:  # pragma: no cover - import-time failure
+        raise CannotAssessStanding(f"cannot read the models matrix: {exc}") from exc
+    return set(MODEL_VARIANTS)
 
 
 def build() -> List[Standing]:
@@ -207,6 +242,7 @@ def build() -> List[Standing]:
 
     backlog = _backlog_counts()
     benchmarked = _benchmarked()
+    benchmarkable = _benchmarkable()
 
     # Index the join from the AI's side.
     by_ai: Dict[str, List[tuple[xr.LocationReference, xr.AIReference]]] = {}
@@ -327,20 +363,33 @@ def build() -> List[Standing]:
             ),
             Component(
                 name="benchmark_record",
-                state="yes" if name in benchmarked else ("no" if benchmarked else "unknown"),
+                # Three states, and the third is load-bearing. `unknown` is for
+                # an AI running a bare base tier: benchmarks key on a model
+                # name, dozens of AIs share `Tranc3`, and a record against the
+                # shared tier is not evidence about any one of them. `no` is
+                # reserved for an AI that has its own named variant and no
+                # record for it — the only case where "not benchmarked" is a
+                # statement about that AI. The earlier version keyed the whole
+                # distinction on whether the registry read non-empty, which it
+                # never did, so every AI read `unknown` whatever was recorded.
+                state=(
+                    "yes"
+                    if name in benchmarked
+                    else ("no" if name in benchmarkable else "unknown")
+                ),
                 source="src/models/benchmark.py",
                 detail=(
                     "has at least one recorded benchmark"
                     if name in benchmarked
                     else (
-                        "no recorded benchmark"
-                        if benchmarked
-                        else "the benchmark registry could not be read"
+                        "no recorded benchmark for its specialized model"
+                        if name in benchmarkable
+                        else "runs a shared base tier, so no benchmark is its own"
                     )
                 ),
                 next_action=(
                     "run a benchmark so advancement has a prior score to measure against"
-                    if benchmarked and name not in benchmarked
+                    if name in benchmarkable and name not in benchmarked
                     else ""
                 ),
             ),

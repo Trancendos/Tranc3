@@ -93,7 +93,8 @@ mirrors `PLATFORM_ENTITIES.md` — update together.
 | **Warp Radio** | ✅ In repo | Rocking Ricki | ✅ **Complete** | `docs/services/warp-radio/` |
 | **Section 7** | ✅ In repo | The Dutchy | ✅ **Complete** | `docs/services/section-7/` |
 | **Think Tank** | ✅ In repo | Trancendos | ✅ **Complete** | `docs/services/think-tank/` |
-| **ChronosSphere / ArcStream** | ✅ In repo | Chronos | ✅ **Complete** | `docs/services/chronossphere-arcstream/` |
+| **ChronosSphere** | ✅ In repo | Chronos | ✅ **Complete** | `docs/services/chronossphere/` |
+| **ArcStream** | 📋 Planned | Chronos | ✅ **Complete** | `docs/services/arcstream/` |
 | **DevOcity** | ✅ In repo | Kitty | ✅ **Complete** | `docs/services/devocity/` |
 | **Tranquility** | ✅ In repo | Savania | ✅ **Complete** | `docs/services/tranquility/` |
 | **I-Mind** | ✅ In repo | Elouise | ✅ **Complete** | `docs/services/i-mind/` |

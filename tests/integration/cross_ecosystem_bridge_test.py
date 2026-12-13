@@ -156,8 +156,18 @@ def test_cross_ecosystem_bridge():
             )
     registry.register_entities(entities)
     all_entities = registry.list_entities()
-    # 44 since the ChronosSphere / ArcStream split on 2026-12-12.
-    assert len(all_entities) == 44
+    # 43, and NOT the estate's Location count. The `pillars` table above is a
+    # synthetic fixture of 43 invented entities (PID-001..PID-043, "The Grand
+    # Nexus", lead AI "Atlas") that exercises the bridge's registry, not the
+    # platform register. This assertion was changed to 44 alongside the
+    # ChronosSphere / ArcStream split on 2026-12-12, which was wrong twice
+    # over: the fixture has 43 rows whatever the estate does, and the split
+    # cannot reach a list of names the estate does not contain. It stays 43
+    # unless a row is added to `pillars` itself.
+    assert len(all_entities) == len(
+        [entity for locations in pillars.values() for entity in locations]
+    )
+    assert len(all_entities) == 43
     print(f"✓ Registry: {len(all_entities)} platform entities across 8 pillars")
 
     for pillar in pillars:
@@ -240,7 +250,7 @@ def test_cross_ecosystem_bridge():
     print("Verified:")
     print("  • JSON-RPC 2.0 message format (Python ↔ TypeScript)")
     print("  • Bridge endpoint registration (HTTP transport)")
-    print("  • Entity registry with all 43 platform locations")
+    print("  • Entity registry with all 43 synthetic fixture entities")
     print("  • A2A → Three-Bridge → HIL-A protocol chain")
     print("  • Full tier hierarchy (Sovereign → Prime → AI → Agent → Bot)")
     print("  • Ollama configuration cross-compatibility")

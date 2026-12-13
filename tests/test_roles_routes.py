@@ -10,6 +10,7 @@ from src.entities.platform import PLATFORM_ENTITIES, PLATFORM_ROLES, all_seats
 from src.roles import registry as registry_module
 from src.roles.registry import RoleRegistry
 from src.roles.routes import router as roles_router
+from tests.conftest import SLASH_LOCATION_NAME
 
 
 @pytest.fixture
@@ -51,16 +52,17 @@ class TestReadRoutes:
         assert body["job_description"] == "Chief Financial Officer"
         assert body["assigned_ai"] == "Dorris Fontaine"
 
-    def test_get_role_with_slash_in_location_name(self, client):
-        """ChronosSphere / ArcStream is the one canonical location whose name
-        contains a literal '/' — the {location:path} route converter must
-        resolve it instead of 404ing or matching the wrong route."""
-        resp = client.get("/roles/ChronosSphere / ArcStream")
+    def test_get_role_with_slash_in_location_name(self, slash_location, client):
+        """A Location name containing a literal '/' — the {location:path} route
+        converter must resolve it instead of 404ing or matching the wrong
+        route. See tests/conftest.py SLASH_LOCATION_NAME for why the fixture is
+        synthetic rather than a real Location."""
+        resp = client.get(f"/roles/{slash_location}")
         assert resp.status_code == 200
-        assert resp.json()["location"] == "ChronosSphere / ArcStream"
+        assert resp.json()["location"] == slash_location
 
-    def test_history_for_slash_location_does_not_shadow_get(self, client):
-        resp = client.get("/roles/ChronosSphere / ArcStream/history")
+    def test_history_for_slash_location_does_not_shadow_get(self, slash_location, client):
+        resp = client.get(f"/roles/{slash_location}/history")
         assert resp.status_code == 200
         assert resp.json() == []
 
@@ -322,26 +324,70 @@ class TestSeatScopedMutation:
 
 
 class TestSlashContainingLocationNames:
-    """`ChronosSphere / ArcStream` is a real Location whose name contains a
-    slash, and every /roles route uses the `{location:path}` converter. The
-    literal `/seats` and `/history` suffixes are matched by ordering, so a
-    name containing a slash is where that ordering either holds or breaks.
+    """Every /roles route uses the `{location:path}` converter, and the literal
+    `/seats` and `/history` suffixes are matched by ordering, so a name
+    containing a slash is where that ordering either holds or breaks.
+
+    The estate no longer has a slash-containing Location: "ChronosSphere /
+    ArcStream" was split on 2026-12-12 and was the only one. The mechanism
+    outlived the fixture, so the fixture is seeded — see SLASH_NAME.
     """
 
-    NAME = "ChronosSphere / ArcStream"
+    NAME = SLASH_LOCATION_NAME
 
-    def test_seats_resolves_for_a_slash_containing_name(self, client):
+    def test_seats_resolves_for_a_slash_containing_name(self, slash_location, client):
         resp = client.get(f"/roles/{self.NAME}/seats")
         assert resp.status_code == 200
         assert resp.json()[0]["location"] == self.NAME
 
-    def test_the_bare_location_route_still_resolves(self, client):
+    def test_the_bare_location_route_still_resolves(self, slash_location, client):
         resp = client.get(f"/roles/{self.NAME}")
         assert resp.status_code == 200
         assert resp.json()["location"] == self.NAME
 
-    def test_history_resolves_for_a_slash_containing_name(self, client):
+    def test_history_resolves_for_a_slash_containing_name(self, slash_location, client):
         assert client.get(f"/roles/{self.NAME}/history").status_code == 200
+
+
+class TestTheCombinedChronosLocationIsMigrated:
+    """A database written before the 2026-12-12 split holds assignments under
+    "ChronosSphere / ArcStream". ChronosSphere is the continuing Location, so
+    the operator's own holder must survive the split rather than being replaced
+    by `_seed_defaults`' default.
+    """
+
+    RETIRED = "ChronosSphere / ArcStream"
+
+    def test_an_operator_assignment_survives_the_split(self, tmp_path):
+        db = tmp_path / "pre_split.db"
+        old = RoleRegistry(db_path=db)
+        # A database written before the split holds the combined name and
+        # neither of the two Locations it became. Deleting the seeded rows is
+        # what makes this a pre-split database rather than a post-split one
+        # with an extra row, which is a different case.
+        old._conn.execute(
+            "DELETE FROM role_assignments WHERE location IN ('ChronosSphere', 'ArcStream')"
+        )
+        old._conn.execute(
+            "INSERT INTO role_assignments "
+            "(location, seat_id, job_description, assigned_ai, assigned_at, assigned_by) "
+            "VALUES (?, 'primary', 'Chief Temporal Officer', 'Imfy', 0, 'operator')",
+            (self.RETIRED,),
+        )
+        old._conn.commit()
+        old.close()
+
+        reopened = RoleRegistry(db_path=db)
+        try:
+            assert reopened.get_role(self.RETIRED) is None
+            migrated = reopened.get_role("ChronosSphere")
+            assert migrated is not None
+            assert migrated.assigned_ai == "Imfy", (
+                "the operator's holder was replaced by the seeded default — "
+                "this is the defect RENAMED_ROLE_IDS exists to prevent"
+            )
+        finally:
+            reopened.close()
 
 
 class TestHistoryIsSeatAware:

@@ -132,12 +132,15 @@ class TestReadOwnStatus:
         finally:
             client.app.dependency_overrides.pop(get_current_user, None)
 
-    def test_slash_location_status(self, client):
+    def test_slash_location_status(self, slash_location, client):
+        """See tests/conftest.py SLASH_LOCATION_NAME: the estate's only
+        slash-containing Location was split on 2026-12-12, so the fixture is
+        synthetic while the converter it exercises is still real."""
         client.app.dependency_overrides[get_current_user] = _override("u1")
         try:
-            resp = client.get("/access/ChronosSphere / ArcStream")
+            resp = client.get(f"/access/{slash_location}")
             assert resp.status_code == 200
-            assert resp.json()["location"] == "ChronosSphere / ArcStream"
+            assert resp.json()["location"] == slash_location
         finally:
             client.app.dependency_overrides.pop(get_current_user, None)
 

@@ -302,7 +302,7 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   `docs/architecture/ea-workbook/20_network.csv`: the workbook's **first network
   dimension**, recording all five claimants on every port (entity register, compose
   publish, Traefik target, `PORT` env, Dockerfile `CMD`) separately, because they
-  disagree for 32 of 182 interfaces. "Already taken" is split three ways after a naive
+  disagree for 32 of 183 interfaces. "Already taken" is split three ways after a naive
   equality test reported 13 conflicts of which 11 were Grafana, Forgejo and Kestra
   sharing vendor defaults in separate namespaces: **host conflicts** (ceiling zero —
   found one real, `woodpecker-server` and `nexus-ws-rs` both on host 8100, which stops
@@ -317,7 +317,7 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   **Discovery** (`src/cmdb/discovery.py`, `scripts/cmdb_discovery.py`) reads the
   estate's declarations rather than probing a network, and says so: in the cloud-only
   phase there is nothing to probe, and a probe that finds nothing reports an empty
-  estate — which looks like a clean result. 32 detections, the sharpest being **seven
+  estate — which looks like a clean result. 66 detections, the sharpest being **seven
   buildable workers with no compose service at all**, five of them the Infinity
   segments (Portal, One, Admin, Shards, Bridge) documented in the worker map above
   with ports 8042-8045 and 8070. They cannot receive traffic. `--check` deliberately
@@ -329,8 +329,8 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   border with green inside for complete **and** ready to go live, amber for the third
   state the two-colour brief has nowhere to put. Nothing scores — `build_solution_packs.py`'s
   presence score is the shape of defect `vulnerability_census.py` documents, where
-  `security_score.py` read 100% against 31 open vulnerabilities. Measured 2026-12-07:
-  **6 ready, 15 complete but not ready, 22 incomplete** of 43.
+  `security_score.py` read 100% against 31 open vulnerabilities. Measured 2026-12-13:
+  **14 ready, 27 complete but not ready, 3 incomplete** of 44.
 
   **Role validation** (`src/cmdb/rbac.py`) returns the whole chain and names *which
   link broke*, because "denied" is not an actionable sentence. 57 seats: 3 complete

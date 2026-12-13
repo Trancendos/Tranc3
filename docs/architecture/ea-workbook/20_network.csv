@@ -2,14 +2,14 @@ NetworkID,PID,LocationName,ServiceName,Deployed,Owned,ServicePort,PortSource,Hos
 NET-AIRFLOW,,,airflow,TRUE,FALSE,8089,compose_target,8089,8089,8089,AIRFLOW__WEBSERVER__WEB_SERVER_PORT=8089,,,HTTPS,trancendos.com,/airflow,http://airflow:8089,https://trancendos.com/airflow,,,
 NET-ALERTMANAGER,,,alertmanager,TRUE,FALSE,9093,compose_published,9093,9093,,,,,HTTP,,,http://alertmanager:9093,,,,
 NET-ANALYTICS-SERVICE,,,analytics-service,TRUE,TRUE,8016,dockerfile_cmd,8016,8016,,,8016,,HTTP,,,http://analytics-service:8016,,,,
-NET-API-GATEWAY,,,api-gateway,TRUE,FALSE,8003,compose_published,8003,8003,,,,,HTTPS,api.trancendos.com,/api/,http://api-gateway:8003,https://api.trancendos.com/api/,,,
+NET-API-GATEWAY,,,api-gateway,TRUE,TRUE,8003,compose_published,8003,8003,,,,,HTTPS,api.trancendos.com,/api/,http://api-gateway:8003,https://api.trancendos.com/api/,,,
 NET-ARTIFACTORY-SERVICE,PID-ART,The Artifactory,artifactory-service,TRUE,TRUE,8047,dockerfile_cmd,8047,8047,8047,PORT=8047,8047,8047,HTTPS,artifactory-service.trancendos.com,/artifactory,http://artifactory-service:8047,https://artifactory-service.trancendos.com/artifactory,,,
 NET-AUDIT-SERVICE,,,audit-service,TRUE,TRUE,8025,dockerfile_cmd,8025,8025,,,8025,,HTTP,,,http://audit-service:8025,,,,
 NET-AUTHENTIK-DB,,,authentik-db,TRUE,FALSE,,none,,,,,,,HTTP,,,,,,,
 NET-AUTHENTIK-REDIS,,,authentik-redis,TRUE,FALSE,,none,,,,,,,HTTP,,,,,,,
 NET-AUTHENTIK-SERVER,,,authentik-server,TRUE,FALSE,9000,compose_published,9300;9443,9000;9443,,,,,HTTPS,sso.trancendos.com,,http://authentik-server:9000,https://sso.trancendos.com,SHARED-VENDOR-DEFAULT,NET-MINIO,compose_published=9443
 NET-AUTHENTIK-WORKER,,,authentik-worker,TRUE,FALSE,,none,,,,,,,HTTP,,,,,,,
-NET-BACKUP-SERVICE,,,backup-service,TRUE,FALSE,8078,compose_target,8078,8078,8078,PORT=8078,,,HTTPS,backup-service.trancendos.com,/backup,http://backup-service:8078,https://backup-service.trancendos.com/backup,,,
+NET-BACKUP-SERVICE,,,backup-service,TRUE,TRUE,8078,compose_target,8078,8078,8078,PORT=8078,,,HTTPS,backup-service.trancendos.com,/backup,http://backup-service:8078,https://backup-service.trancendos.com/backup,,,
 NET-BASEMENT,PID-BSM,The Basement,basement,TRUE,TRUE,8068,compose_target,8068,8068,8068,PORT=8068,,8041,HTTPS,basement.trancendos.com,/basement,http://basement:8068,https://basement.trancendos.com/basement,,,code_default=8041
 NET-BLACKBOX-EXPORTER,,,blackbox-exporter,TRUE,FALSE,9115,compose_published,9115,9115,,,,,HTTP,,,http://blackbox-exporter:9115,,,,
 NET-BLENDER-WORKER,,,blender-worker,TRUE,TRUE,8050,dockerfile_cmd,8050,8050,,,8050,,HTTP,,,http://blender-worker:8050,,,,
@@ -49,19 +49,19 @@ NET-GRAFANA,,,grafana,TRUE,FALSE,3000,compose_published,3001,3000,,,,,HTTP,,,htt
 NET-HAYSTACK-SERVICE,,,haystack-service,TRUE,TRUE,8097,dockerfile_cmd,8097,8097,8097,PORT=8097,8097,8097,HTTPS,haystack.trancendos.com,/haystack,http://haystack-service:8097,https://haystack.trancendos.com/haystack,,,
 NET-HEALTH-AGGREGATOR,,,health-aggregator,TRUE,TRUE,8029,dockerfile_cmd,8029,8029,,,8029,,HTTP,,,http://health-aggregator:8029,,,,
 NET-HIVE-SERVICE,,,hive-service,TRUE,TRUE,8051,dockerfile_cmd,8051,8051,8051,HIVE_PORT=8051,8051,,HTTPS,hive-service.trancendos.com,/hive,http://hive-service:8051,https://hive-service.trancendos.com/hive,,,
-NET-ICE-BOX-SERVICE,PID-ICB,The Ice Box,ice-box-service,TRUE,FALSE,8046,dockerfile_cmd,8046,8046,8046,PORT=8046,8046,,HTTPS,ice-box-service.trancendos.com,/ice-box,http://ice-box-service:8046,https://ice-box-service.trancendos.com/ice-box,,,
+NET-ICE-BOX-SERVICE,PID-ICB,The Ice Box,ice-box-service,TRUE,TRUE,8046,dockerfile_cmd,8046,8046,8046,PORT=8046,8046,,HTTPS,ice-box-service.trancendos.com,/ice-box,http://ice-box-service:8046,https://ice-box-service.trancendos.com/ice-box,,,
 NET-IDENTITY-SERVICE,PID-LTH,The Lighthouse,identity-service,TRUE,TRUE,8015,dockerfile_cmd,8015,8015,,,8015,,HTTP,,,http://identity-service:8015,,,,
 NET-IMAGINARIUM,PID-IMG,Imaginarium,imaginarium,TRUE,TRUE,8064,compose_target,8064,8064,8064,PORT=8064,,8064,HTTPS,imaginarium.trancendos.com,/imaginarium,http://imaginarium:8064,https://imaginarium.trancendos.com/imaginarium,,,
 NET-IMIND,PID-IMD,I-Mind,imind,TRUE,TRUE,8075,compose_target,8075,8075,8075,PORT=8075,,8061,HTTPS,imind.trancendos.com,/imind,http://imind:8075,https://imind.trancendos.com/imind,,,code_default=8061
-NET-INFINITY-ADMIN,,,infinity-admin,TRUE,FALSE,8044,dockerfile_cmd,8044,8044,,,8044,,HTTP,,,http://infinity-admin:8044,,,,
+NET-INFINITY-ADMIN,,,infinity-admin,TRUE,TRUE,8044,dockerfile_cmd,8044,8044,,,8044,,HTTP,,,http://infinity-admin:8044,,,,
 NET-INFINITY-AI,PID-LUM,Luminous,infinity-ai,TRUE,TRUE,8009,dockerfile_cmd,8009,8009,,,8009,,HTTP,,,http://infinity-ai:8009,,,,
-NET-INFINITY-AUTH,PID-INF,Infinity,infinity-auth,TRUE,FALSE,8005,dockerfile_cmd,8005,8005,,,8005,,HTTPS,api.trancendos.com,/auth/,http://infinity-auth:8005,https://api.trancendos.com/auth/,,,
-NET-INFINITY-BRIDGE,,,infinity-bridge,TRUE,FALSE,8070,compose_env,8070,8070,,INFINITY_BRIDGE_PORT=8070,,,HTTP,,,http://infinity-bridge:8070,,,,
-NET-INFINITY-ONE,,,infinity-one,TRUE,FALSE,8043,dockerfile_cmd,8043,8043,8043,INFINITY_ONE_PORT=8043,8043,,HTTPS,infinity-one.trancendos.com,/identity,http://infinity-one:8043,https://infinity-one.trancendos.com/identity,,,
-NET-INFINITY-PORTAL,,,infinity-portal,TRUE,FALSE,8042,dockerfile_cmd,8042,8042,8042,INFINITY_PORTAL_PORT=8042,8042,,HTTPS,infinity-portal.trancendos.com,/portal,http://infinity-portal:8042,https://infinity-portal.trancendos.com/portal,,,
-NET-INFINITY-SHARDS,,,infinity-shards,TRUE,FALSE,8045,dockerfile_cmd,8045,8045,,,8045,,HTTP,,,http://infinity-shards:8045,,,,
+NET-INFINITY-AUTH,PID-INF,Infinity,infinity-auth,TRUE,TRUE,8005,dockerfile_cmd,8005,8005,,,8005,,HTTPS,api.trancendos.com,/auth/,http://infinity-auth:8005,https://api.trancendos.com/auth/,,,
+NET-INFINITY-BRIDGE,,,infinity-bridge,TRUE,TRUE,8070,compose_env,8070,8070,,INFINITY_BRIDGE_PORT=8070,,,HTTP,,,http://infinity-bridge:8070,,,,
+NET-INFINITY-ONE,,,infinity-one,TRUE,TRUE,8043,dockerfile_cmd,8043,8043,8043,INFINITY_ONE_PORT=8043,8043,,HTTPS,infinity-one.trancendos.com,/identity,http://infinity-one:8043,https://infinity-one.trancendos.com/identity,,,
+NET-INFINITY-PORTAL,,,infinity-portal,TRUE,TRUE,8042,dockerfile_cmd,8042,8042,8042,INFINITY_PORTAL_PORT=8042,8042,,HTTPS,infinity-portal.trancendos.com,/portal,http://infinity-portal:8042,https://infinity-portal.trancendos.com/portal,,,
+NET-INFINITY-SHARDS,,,infinity-shards,TRUE,TRUE,8045,dockerfile_cmd,8045,8045,,,8045,,HTTP,,,http://infinity-shards:8045,,,,
 NET-INFINITY-VOID,PID-VOI,The Void,infinity-void,TRUE,TRUE,8002,compose_env,8002,8002,,PORT=8002,,8082,HTTPS,api.trancendos.com,/api/void,http://infinity-void:8002,https://api.trancendos.com/api/void,,,code_default=8082
-NET-INFINITY-WS,PID-NXS,The Nexus,infinity-ws,TRUE,FALSE,8004,dockerfile_cmd,8004,8004,8004,,8004,,HTTPS,api.trancendos.com,/ws,http://infinity-ws:8004,https://api.trancendos.com/ws,TAKEN-ACCEPTED,NET-NEXUS-WS-RS,
+NET-INFINITY-WS,PID-NXS,The Nexus,infinity-ws,TRUE,TRUE,8004,dockerfile_cmd,8004,8004,8004,,8004,,HTTPS,api.trancendos.com,/ws,http://infinity-ws:8004,https://api.trancendos.com/ws,TAKEN-ACCEPTED,NET-NEXUS-WS-RS,
 NET-IPFS,,,ipfs,TRUE,FALSE,4001,compose_published,4001;5001;8081,4001;5001;8080,,,,,HTTP,,,http://ipfs:4001,,,,compose_published=5001;compose_published=8080
 NET-IPMI-EXPORTER,,,ipmi-exporter,TRUE,FALSE,9290,compose_published,9290,9290,,,,,HTTP,,,http://ipmi-exporter:9290,,,,
 NET-JAEGER,,,jaeger,TRUE,FALSE,16686,compose_published,16686;34317;34318;14268,16686;4317;4318;14268,,,,,HTTPS,trancendos.com,/jaeger,http://jaeger:16686,https://trancendos.com/jaeger,,,compose_published=4317;compose_published=4318;compose_published=14268
@@ -105,7 +105,7 @@ NET-OTEL-COLLECTOR,,,otel-collector,TRUE,FALSE,4317,compose_published,4317;4318;
 NET-OUTLINE,,,outline,TRUE,FALSE,3000,compose_env,3011,3000,,PORT=3000,,,HTTPS,wiki.trancendos.com,,http://outline:3000,https://wiki.trancendos.com,SHARED-VENDOR-DEFAULT,NET-CALCOM;NET-FORGEJO;NET-GOTENBERG;NET-GRAFANA;NET-LANGFUSE,
 NET-OUTLINE-DB,,,outline-db,TRUE,FALSE,,none,,,,,,,HTTP,,,,,,,
 NET-OUTLINE-REDIS,,,outline-redis,TRUE,FALSE,,none,,,,,,,HTTP,,,,,,,
-NET-PAPERLESS,,,paperless,TRUE,FALSE,8000,compose_target,8104,8000,8000,,,,HTTPS,trancendos.com,/docutari,http://paperless:8000,https://trancendos.com/docutari,SHARED-VENDOR-DEFAULT,NET-TRANC3-BACKEND;NET-WOODPECKER-SERVER,
+NET-PAPERLESS,,,paperless,TRUE,FALSE,8000,compose_target,8104,8000,8000,,,,HTTPS,trancendos.com,/docutari,http://paperless:8000,https://trancendos.com/docutari,TAKEN-ACCEPTED,NET-TRANC3-BACKEND;NET-WOODPECKER-SERVER,
 NET-PAPERLESS-DB,,,paperless-db,TRUE,FALSE,,none,,,,,,,HTTP,,,,,,,
 NET-PAPERLESS-REDIS,,,paperless-redis,TRUE,FALSE,,none,,,,,,,HTTP,,,,,,,
 NET-PAYMENTS-SERVICE,PID-RBA,Royal Bank of Arcadia,payments-service,TRUE,TRUE,8013,dockerfile_cmd,8013,8013,,,8013,,HTTP,,,http://payments-service:8013,,,,
@@ -135,7 +135,7 @@ NET-RENOVATE-BOT,,,renovate-bot,TRUE,FALSE,,none,,,,,,,HTTP,,,,,,,
 NET-RESONATE,PID-RES,Resonate,resonate,TRUE,TRUE,8076,compose_target,8076,8076,8076,PORT=8076,,8076,HTTPS,resonate.trancendos.com,/resonate,http://resonate:8076,https://resonate.trancendos.com/resonate,,,
 NET-SASHAS-PHOTO-STUDIO,PID-SPS,Sashas Photo Studio,sashas-photo-studio,TRUE,TRUE,8062,compose_target,8062,8062,8062,PORT=8062,,8051,HTTPS,sashas-photo-studio.trancendos.com,/sashas-photo-studio,http://sashas-photo-studio:8062,https://sashas-photo-studio.trancendos.com/sashas-photo-studio,,,code_default=8051
 NET-SEARCH-SERVICE,,,search-service,TRUE,TRUE,8017,dockerfile_cmd,8017,8017,,,8017,8083,HTTP,,,http://search-service:8017,,,,code_default=8083
-NET-SENTINEL-STATION-SERVICE,,,sentinel-station-service,TRUE,FALSE,8041,dockerfile_cmd,8041,8041,8041,PORT=8041,8041,,HTTPS,sentinel-station-service.trancendos.com,/sentinel-station,http://sentinel-station-service:8041,https://sentinel-station-service.trancendos.com/sentinel-station,,,
+NET-SENTINEL-STATION-SERVICE,,,sentinel-station-service,TRUE,TRUE,8041,dockerfile_cmd,8041,8041,8041,PORT=8041,8041,,HTTPS,sentinel-station-service.trancendos.com,/sentinel-station,http://sentinel-station-service:8041,https://sentinel-station-service.trancendos.com/sentinel-station,,,
 NET-SIGNOZ-CLICKHOUSE,,,signoz-clickhouse,TRUE,FALSE,,none,,,,,,,HTTP,,,,,,,
 NET-SIGNOZ-FRONTEND,,,signoz-frontend,TRUE,FALSE,3301,compose_published,3301,3301,,,,,HTTPS,apm.trancendos.com,,http://signoz-frontend:3301,https://apm.trancendos.com,,,
 NET-SIGNOZ-OTEL-COLLECTOR,,,signoz-otel-collector,TRUE,FALSE,4317,compose_published,24317;24318,4317;4318,,,,,HTTP,,,http://signoz-otel-collector:4317,,SHARED-VENDOR-DEFAULT,NET-OTEL-COLLECTOR,compose_published=4318
@@ -144,7 +144,7 @@ NET-SKILLS-BENCHMARK-SERVICE,,,skills-benchmark-service,TRUE,TRUE,8035,dockerfil
 NET-SMS-SERVICE,,,sms-service,TRUE,TRUE,8019,dockerfile_cmd,8019,8019,,,8019,,HTTP,,,http://sms-service:8019,,,,
 NET-STIRLING-PDF,,,stirling-pdf,TRUE,FALSE,8080,compose_target,8086,8080,8080,,,,HTTPS,trancendos.com,/docutari/pdf,http://stirling-pdf:8080,https://trancendos.com/docutari/pdf,SHARED-VENDOR-DEFAULT,NET-CADVISOR;NET-DEPENDENCY-TRACK-APISERVER;NET-DEPENDENCY-TRACK-FRONTEND;NET-DOZZLE;NET-KESTRA;NET-KRAKEND;NET-WEAVIATE,
 NET-STORAGE-SERVICE,,,storage-service,TRUE,TRUE,8020,dockerfile_cmd,8020,8020,,,8020,,HTTP,,,http://storage-service:8020,,,,
-NET-SWARM-COORDINATOR-SERVICE,,,swarm-coordinator-service,TRUE,FALSE,8109,compose_target,8109,8109,8109,PORT=8109,,,HTTPS,swarm-coordinator-service.trancendos.com,/swarm-coordinator,http://swarm-coordinator-service:8109,https://swarm-coordinator-service.trancendos.com/swarm-coordinator,,,
+NET-SWARM-COORDINATOR-SERVICE,,,swarm-coordinator-service,TRUE,TRUE,8109,compose_target,8109,8109,8109,PORT=8109,,,HTTPS,swarm-coordinator-service.trancendos.com,/swarm-coordinator,http://swarm-coordinator-service:8109,https://swarm-coordinator-service.trancendos.com/swarm-coordinator,,,
 NET-TAIMRA,PID-TMR,tAimra,taimra,TRUE,TRUE,8074,compose_target,8074,8074,8074,PORT=8074,,8062,HTTPS,taimra.trancendos.com,/taimra,http://taimra:8074,https://taimra.trancendos.com/taimra,,,code_default=8062
 NET-TATEKING,PID-TKG,TateKing,tateking,TRUE,TRUE,8061,compose_target,8061,8061,8061,PORT=8061,,8061,HTTPS,tateking.trancendos.com,/tateking,http://tateking:8061,https://tateking.trancendos.com/tateking,,,
 NET-TEMPO,,,tempo,TRUE,FALSE,3200,compose_published,3200;14317;14318,3200;4317;4318,,,,,HTTP,,,http://tempo:3200,,,,compose_published=4317;compose_published=4318
@@ -158,12 +158,12 @@ NET-TIKA,,,tika,TRUE,FALSE,9998,compose_published,9998,9998,,,,,HTTP,,,http://ti
 NET-TOPOLOGY-SERVICE,,,topology-service,TRUE,TRUE,8031,dockerfile_cmd,8031,8031,,,8031,,HTTP,,,http://topology-service:8031,,,,
 NET-TRAEFIK,,,traefik,TRUE,FALSE,80,compose_published,80;443;8888;9090,80;443;8080;9090,,,,,HTTPS,traefik.trancendos.local,,http://traefik:80,https://traefik.trancendos.local,SHARED-VENDOR-DEFAULT,NET-EXCALIDRAW;NET-MISP;NET-PENPOT-FRONTEND,compose_published=443;compose_published=8080;compose_published=9090
 NET-TRANC3-AI,,,tranc3-ai,TRUE,TRUE,8001,compose_target,8001,8001,8001,,,8001,HTTPS,api.trancendos.com,/api/ai,http://tranc3-ai:8001,https://api.trancendos.com/api/ai,,,
-NET-TRANC3-BACKEND,,,tranc3-backend,TRUE,FALSE,8000,compose_target,8000,8000,8000,,,,HTTPS,api.trancendos.com,/api/backend,http://tranc3-backend:8000,https://api.trancendos.com/api/backend,SHARED-VENDOR-DEFAULT,NET-PAPERLESS;NET-WOODPECKER-SERVER,
+NET-TRANC3-BACKEND,,,tranc3-backend,TRUE,TRUE,8000,compose_target,8000,8000,8000,,,,HTTPS,api.trancendos.com,/api/backend,http://tranc3-backend:8000,https://api.trancendos.com/api/backend,TAKEN-ACCEPTED,NET-PAPERLESS;NET-WOODPECKER-SERVER,
 NET-TRANCEFLOW,PID-TFL,TranceFlow,tranceflow,TRUE,TRUE,8059,dockerfile_cmd,8059,8059,8059,PORT=8059,8059,,HTTPS,tranceflow.trancendos.com,/tranceflow,http://tranceflow:8059,https://tranceflow.trancendos.com/tranceflow,,,
 NET-TRANQUILITY,PID-TRQ,Tranquility,tranquility,TRUE,TRUE,8077,compose_target,8077,8077,8077,PORT=8077,,8060,HTTPS,tranquility.trancendos.com,/tranquility,http://tranquility:8077,https://tranquility.trancendos.com/tranquility,,,code_default=8060
 NET-TRIPOSR-WORKER,,,triposr-worker,TRUE,TRUE,8111,dockerfile_cmd,8111,8111,,,8111,,HTTP,,,http://triposr-worker:8111,,,,
 NET-TURINGS-HUB-SERVICE,,,turings-hub-service,TRUE,TRUE,8058,dockerfile_cmd,8058,8058,8058,PORT=8058,8058,,HTTPS,turings-hub-service.trancendos.com,/turings-hub,http://turings-hub-service:8058,https://turings-hub-service.trancendos.com/turings-hub,,,
-NET-USERS-SERVICE,,,users-service,TRUE,FALSE,8006,dockerfile_cmd,8006,8006,,,8006,,HTTP,,,http://users-service:8006,,,,
+NET-USERS-SERVICE,,,users-service,TRUE,TRUE,8006,dockerfile_cmd,8006,8006,,,8006,,HTTP,,,http://users-service:8006,,,,
 NET-VALKEY,,,valkey,TRUE,FALSE,6379,compose_published,6379,6379,,,,,HTTP,,,http://valkey:6379,,,,
 NET-VAULT,,,vault,TRUE,FALSE,8200,compose_published,8200,8200,,,,,HTTP,,,http://vault:8200,,,,
 NET-VAULT-SERVICE,,,vault-service,TRUE,TRUE,8038,dockerfile_cmd,8038,8038,,,8038,,HTTP,,,http://vault-service:8038,,,,
@@ -179,6 +179,6 @@ NET-WAZUH-INDEXER,,,wazuh-indexer,TRUE,FALSE,,none,,,,,,,HTTP,,,,,,,
 NET-WAZUH-MANAGER,,,wazuh-manager,TRUE,FALSE,1514,compose_published,1514;1515;55000,1514;1515;55000,,,,,HTTP,,,http://wazuh-manager:1514,,,,compose_published=1515;compose_published=55000
 NET-WEAVIATE,,,weaviate,TRUE,FALSE,8080,compose_published,8181;50052,8080;50051,,,,,HTTPS,weaviate.trancendos.com,,http://weaviate:8080,https://weaviate.trancendos.com,SHARED-VENDOR-DEFAULT,NET-CADVISOR;NET-DEPENDENCY-TRACK-APISERVER;NET-DEPENDENCY-TRACK-FRONTEND;NET-DOZZLE;NET-KESTRA;NET-KRAKEND;NET-STIRLING-PDF,compose_published=50051
 NET-WOODPECKER-AGENT,,,woodpecker-agent,TRUE,FALSE,,none,,,,,,,HTTP,,,,,,,
-NET-WOODPECKER-SERVER,,,woodpecker-server,TRUE,FALSE,8000,compose_published,8100,8000,,,,,HTTPS,ci.trancendos.com,,http://woodpecker-server:8000,https://ci.trancendos.com,SHARED-VENDOR-DEFAULT,NET-PAPERLESS;NET-TRANC3-BACKEND,
+NET-WOODPECKER-SERVER,,,woodpecker-server,TRUE,FALSE,8000,compose_published,8100,8000,,,,,HTTPS,ci.trancendos.com,,http://woodpecker-server:8000,https://ci.trancendos.com,TAKEN-ACCEPTED,NET-PAPERLESS;NET-TRANC3-BACKEND,
 NET-WORKFLOW-ENGINE-SERVICE,,,workflow-engine-service,TRUE,TRUE,8034,dockerfile_cmd,8034,8034,,,8034,,HTTP,,,http://workflow-engine-service:8034,,,,
 NET-ZOT,,,zot,TRUE,FALSE,5000,compose_published,5000,5000,,,,,HTTP,,,http://zot:5000,,,,

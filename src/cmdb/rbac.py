@@ -48,9 +48,22 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
-#: Tier ranks, for the question "is this AI senior enough for this seat?".
-#: Trance-One (Sovereign) over T2ance (Primes) over Tranc3 (Lead AI / base),
-#: per get_orchestration_tier() and docs/governance/TRANCENDOS-MODELS-MATRIX.md.
+#: The three orchestration tiers, in order of capability: Trance-One
+#: (Sovereign) over T2ance (Primes) over Tranc3 (Lead AI / base), per
+#: get_orchestration_tier() and docs/governance/TRANCENDOS-MODELS-MATRIX.md.
+#:
+#: Used by step 4 as a *membership* test — does this AI's tier resolve to one
+#: of the three — and not yet as a comparison. The docstring said it answered
+#: "is this AI senior enough for this seat?", and step 4's comment cited the
+#: Prime-in-a-Lead-AI-column defect as the thing it catches; neither was true,
+#: because nothing compares the holder's rank against the seat's. Deciding what
+#: the right answer even is needs the owner: CLAUDE.md records Norman Hawkins
+#: holding The Observatory's Lead AI seat *and* The Spark's Prime seat as
+#: correct, so "a Prime in a Lead AI seat" is sometimes the design and
+#: sometimes the bug, and a guard cannot tell them apart without a rule the
+#: estate has not written down. The claim is withdrawn rather than the check
+#: being guessed at; see the open items in
+#: docs/governance/CMDB-NETWORK-DISCOVERY-AND-READINESS.md.
 _TIER_RANK = {"Trance-One": 1, "T2ance": 2, "Tranc3": 3}
 
 
@@ -291,9 +304,11 @@ def diagnose(
     if holder != ai:
         return result
 
-    # 4. Is the AI's tier appropriate for the seat? A Prime overseeing a
-    #    Location is a different grant from a Lead AI staffing it, and
-    #    CLAUDE.md records a Prime having sat in a Lead AI column for months.
+    # 4. Does the AI's tier resolve at all? This is a membership test, not a
+    #    seniority comparison — see _TIER_RANK. An AI whose tier is not one of
+    #    the three cannot be placed in the hierarchy, which is a real and
+    #    actionable finding; whether a given tier *suits* a given seat is a
+    #    question this step does not answer and no longer claims to.
     tier = str(getattr(get_orchestration_tier(ai), "value", get_orchestration_tier(ai)))
     rank = _TIER_RANK.get(tier)
     result.steps.append(

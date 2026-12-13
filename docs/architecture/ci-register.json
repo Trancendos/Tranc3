@@ -562,7 +562,7 @@
       "engine": "sqlite",
       "locator": "/data/cron.db",
       "file_backed": true,
-      "jurisdiction": "ChronosSphere / ArcStream",
+      "jurisdiction": "ChronosSphere",
       "test_only": false,
       "evidence": [
         "tests/test_flow_wiring.py",
@@ -2528,7 +2528,7 @@
       ],
       "build_context": "./workers/cron-service",
       "dockerfile": "workers/cron-service/Dockerfile",
-      "jurisdiction": "ChronosSphere / ArcStream",
+      "jurisdiction": "ChronosSphere",
       "custodian": "The Ice Box",
       "runs_as": "worker",
       "runs_as_root": false,
@@ -4460,7 +4460,7 @@
       "runs_as": "worker",
       "runs_as_root": false,
       "ports": [
-        "8100:8004"
+        "8101:8004"
       ],
       "volumes": [],
       "networks": [

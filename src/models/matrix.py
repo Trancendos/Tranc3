@@ -139,8 +139,15 @@ def tier_rank(tier: OrchestrationTier) -> int:
 
 
 def matrix_summary() -> Dict[str, object]:
-    """A single snapshot of the whole Models Matrix: every AI across all 43
-    Locations, its base tier, and any earned specialized variant."""
+    """A single snapshot of the whole Models Matrix: every AI seat across all
+    44 Locations, its base tier, and any earned specialized variant.
+
+    One row per (AI, Location), so an AI leading several Locations appears
+    once per Location — Rocking Ricki three times, Voxx, Trancendos and
+    Chronos twice each. `total_ais` is therefore a count of seats, not of
+    distinct AIs: 52 seats held by 47 AIs. The field name predates the
+    distinction and is part of the public /models contract, so it is left
+    alone here rather than renamed under a bug fix."""
     rows = []
     for entity in PLATFORM_ENTITIES.values():
         for ai_name in _all_lead_ai_names(entity):

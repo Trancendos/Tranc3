@@ -266,7 +266,7 @@ class TestTheDocumentedCountsAreMeasured:
     #: English for the two counts the document states in words.
     WORDS = {
         19: "nineteen",
-        43: "forty-three",
+        44: "forty-four",
     }
 
     def test_the_stated_counts_match_the_register(self):

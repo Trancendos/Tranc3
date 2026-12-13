@@ -7,7 +7,7 @@ AID-DRN-01,2,Prime,The Doctor (Nikolai O'denhim),,,"Governs: The Digital Grid, T
 AID-VOX-01,2,Prime,Voxx,,,"Governs: Sashas Photo Studio, TranceFlow, TateKing, Fabulousa, Imaginarium"
 AID-NOR-01,2,Prime,Norman Hawkins,,,"Governs: The Library, The Academy, DocUtari, The Basement, The Spark"
 AID-SAV-01,2,Prime,Savania,,,"Governs: I-Mind, tAimra, VRAR3D, Resonate"
-AID-TRN-01,2,Prime,Trancendos,,,"Governs: Section 7, Turing's Hub, ChronosSphere / ArcStream, DevOcity"
+AID-TRN-01,2,Prime,Trancendos,,,"Governs: Section 7, Turing's Hub, ChronosSphere, ArcStream, DevOcity"
 AID-NXS-01,3,Lead AI,Nexus-Prime,The Nexus,Architectural,"AI Communication Gateway & AI, Agent, and Bot / Worker Transfer Hub"
 SID-NXS-01,4,Agent Alpha,Pathfinder,The Nexus,Architectural,Maps fast system data communication routes.
 SID-NXS-02,4,Agent Beta,Omni-Router,The Nexus,Architectural,Routes user prompts to the correct AI/Bot.
@@ -260,13 +260,20 @@ NID-THB-01,5,Bot 01,Wireframe-Bot,Turing's Hub,DevOps,Builds raw skeleton rigs t
 NID-THB-02,5,Bot 02,Texture-Bot,Turing's Hub,DevOps,Maps high-fidelity styles and graphic materials onto 3D assets.
 NID-THB-03,5,Bot 03,Vocoder-Bot,Turing's Hub,DevOps,"Synthesizes natural, human-sounding speech patterns for virtual avatars."
 NID-THB-04,5,Bot 04,Optic-Bot,Turing's Hub,DevOps,Handles spatial recognition cameras to let avatars look and navigate correctly.
-AID-CHR-01,3,Lead AI,Chronos,ChronosSphere / ArcStream,DevOps,"Task, Time and Scheduling Management"
-SID-CHR-01,4,Agent Alpha,The Timekeeper,ChronosSphere / ArcStream,DevOps,Rearranges task backlogs and priorities to prevent bottlenecks.
-SID-CHR-02,4,Agent Beta,The Time-Weaver,ChronosSphere / ArcStream,DevOps,Translates timeline parameters into interactive visual Gantt views.
-NID-CHR-01,5,Bot 01,Tick-Bot,ChronosSphere / ArcStream,DevOps,Triggers routine cron jobs and automated calendar actions across platforms.
-NID-CHR-02,5,Bot 02,Tock-Bot,ChronosSphere / ArcStream,DevOps,"Evaluates run times, flagging processes that run over temporal parameters."
-NID-CHR-03,5,Bot 03,Pendulum-Bot,ChronosSphere / ArcStream,DevOps,"Manages state changes, supporting task rollbacks during troubleshooting."
-NID-CHR-04,5,Bot 04,Sandglass-Bot,ChronosSphere / ArcStream,DevOps,"Monitors deadlines, safely shutting down operations that exceed time limits."
+AID-CHR-01,3,Lead AI,Chronos,ChronosSphere,DevOps,"Task, Time and Scheduling Management"
+SID-CHR-01,4,Agent Alpha,The Timekeeper,ChronosSphere,DevOps,Rearranges task backlogs and priorities to prevent bottlenecks.
+SID-CHR-02,4,Agent Beta,The Horologist,ChronosSphere,DevOps,Tunes schedules against real run durations so declared intervals stay honest.
+NID-CHR-01,5,Bot 01,Tick-Bot,ChronosSphere,DevOps,Triggers routine cron jobs and automated calendar actions across platforms.
+NID-CHR-02,5,Bot 02,Sandglass-Bot,ChronosSphere,DevOps,"Monitors deadlines, safely shutting down operations that exceed time limits."
+NID-CHR-03,5,Bot 03,Escapement-Bot,ChronosSphere,DevOps,Spaces queued work so a burst of due tasks does not fire at one instant.
+NID-CHR-04,5,Bot 04,Quartz-Bot,ChronosSphere,DevOps,"Holds one clock for the estate, reporting drift between a schedule and the wall."
+AID-ARS-01,3,Lead AI,Chronos,ArcStream,DevOps,Temporal Debugging and Timeline Analysis
+SID-ARS-01,4,Agent Alpha,The Time-Weaver,ArcStream,DevOps,Translates timeline parameters into interactive visual Gantt views.
+SID-ARS-02,4,Agent Beta,The Cartographer of Currents,ArcStream,DevOps,Traces one failure back through the states that produced it.
+NID-ARS-01,5,Bot 01,Tock-Bot,ArcStream,DevOps,"Evaluates run times, flagging processes that run over temporal parameters."
+NID-ARS-02,5,Bot 02,Pendulum-Bot,ArcStream,DevOps,"Manages state changes, supporting task rollbacks during troubleshooting."
+NID-ARS-03,5,Bot 03,Eddy-Bot,ArcStream,DevOps,"Spots where a sequence doubles back on itself, which is what a retry loop looks like."
+NID-ARS-04,5,Bot 04,Delta-Bot,ArcStream,DevOps,"Reports what changed between two points on a timeline, and nothing that did not."
 AID-DEV-01,3,Lead AI,Kitty,DevOcity,DevOps,Development Operations
 SID-DEV-01,4,Agent Alpha,The Foreman,DevOcity,DevOps,"Coordinates deployment pipelines, checking safety metrics before pushes."
 SID-DEV-02,4,Agent Beta,The Dispatcher,DevOcity,DevOps,"Launches automated server scaling, optimizing system allocations."

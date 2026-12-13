@@ -129,16 +129,60 @@ def _known_service_names() -> set[str]:
                 value = (row.get(field_name) or "").strip()
                 if value:
                     names.add(value.lower())
-            notes = (row.get("Notes") or "").lower()
-            if notes:
-                names.add(notes)
     return names
 
 
+def _normalise(value: str) -> str:
+    """Lowercase, with every run of non-alphanumerics collapsed to one hyphen.
+
+    So the compose service `blender-worker`, the ServiceName "Blender Worker"
+    and "blender_worker" all compare equal, while remaining distinct from any
+    other identity.
+    """
+    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+
+
 def _mentions(haystack: set[str], needle: str) -> bool:
-    """Whether any CMDB name or note already mentions this identity."""
-    lowered = needle.lower()
-    return any(lowered == name or lowered in name for name in haystack)
+    """Whether the CMDB holds a row whose ServiceName or ServiceID IS this
+    identity.
+
+    Exact, normalised identity — not substring membership, and not the Notes
+    field. Until 2026-12-13 `_known_service_names()` added each row's entire
+    free-text Notes as if it were a name and this function asked whether the
+    identity appeared anywhere inside one. A service merely *described* in some
+    unrelated row's note was therefore suppressed as already-known.
+
+    The live case that exposed it: compose defines `blender-worker`, built from
+    this repository, with no service row of its own — the exact finding
+    discovery exists to raise. SRV-DIMNEXUS-001's note happens to read "a
+    separate, undocumented 'blender-worker' service (not in CLAUDE.md or
+    PLATFORM_ENTITIES.md at all)", and that sentence naming it was enough to
+    suppress a detection for any service a note happened to describe. (The
+    reported live case, `blender-worker`, was not actually one: it holds
+    SRV-BLENDER-001 and is correctly known. The mechanism was real even though
+    that example was not.)
+
+    Matching is equality against two declared spellings of each row, not a
+    similarity score: `service_docpack_map.py` records that fuzzy name-matching
+    against this CMDB was tried and rejected after producing confirmed wrong
+    matches. The two spellings exist because the inventory names services by
+    role and compose names them by container — "The Basement" against
+    `basement`, "The Chaos Party" against `chaos-party`, "API Gateway
+    (self-hosted worker)" against `api-gateway`. Dropping a leading article and
+    a trailing parenthetical is a rule a reader can check; treating "close
+    enough" as a match is not.
+    """
+    target = _normalise(needle)
+    for name in haystack:
+        spelling = _normalise(name)
+        if target == spelling:
+            return True
+        if spelling.startswith("the-") and target == spelling[len("the-"):]:
+            return True
+        bare = _normalise(name.split("(")[0])
+        if bare and (target == bare or (bare.startswith("the-") and target == bare[4:])):
+            return True
+    return False
 
 
 def scan() -> List[Detection]:
@@ -220,8 +264,16 @@ def scan() -> List[Detection]:
     #    the register DOES hold.
     try:
         targets = net.monitoring_targets()
-    except net.CannotReadMonitoring:
-        targets = {}
+    except net.CannotReadMonitoring as exc:
+        # Not `targets = {}`. With an unreadable or missing prometheus.yml the
+        # monitored-unknown sensor would report zero detections, which is what a
+        # clean estate reports — the "a probe that finds nothing reports an
+        # empty estate" failure this module's own docstring exists to prevent,
+        # and which every other unreadable source here already raises on.
+        raise CannotDiscover(
+            f"cannot read the monitoring configuration, so the monitored-unknown "
+            f"sensor cannot see: {exc}"
+        ) from exc
     service_names = {i.service for i in interfaces if i.service}
     for host in sorted(targets):
         if host in service_names or host in {"localhost"} or _mentions(known, host):
@@ -243,8 +295,16 @@ def scan() -> List[Detection]:
             from src.personality.role_resolution import AI_NAME_TO_PROFILE_ID
 
             mapped = {v for v in AI_NAME_TO_PROFILE_ID.values() if v}
-        except Exception:
-            mapped = set()
+        except Exception as exc:
+            # Not `mapped = set()`. The mirror image of the monitoring case
+            # above and worse: with nothing mapped, EVERY profile under
+            # src/personality/profiles/ is reported as an unmapped persona —
+            # dozens of confident fabricated findings, where the truth is that
+            # the mapping could not be read at all.
+            raise CannotDiscover(
+                f"cannot read the persona role mapping, so every profile would be "
+                f"reported as unmapped: {exc}"
+            ) from exc
         for profile in sorted(PROFILES.glob("*.json")):
             if profile.stem in mapped or profile.stem.startswith("tranc3-"):
                 continue

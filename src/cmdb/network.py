@@ -447,6 +447,17 @@ def discover() -> List[NetworkInterface]:
         published, host_published = _published_ports(spec)
         env = _env_ports(spec)
         context = _build_dir(spec).strip("./").rstrip("/")
+        # Ownership is "this compose service is built from this repository",
+        # which is the presence of a `build:` declaration — not the shape of
+        # its context path. Deriving it from `context` read the root build
+        # context `.` as not owned, because `.strip("./")` leaves "": the
+        # estate's own backend, api-gateway, infinity-auth, infinity-ws and
+        # users-service all recorded Owned=FALSE, and port 8000 was filed as a
+        # SHARED-VENDOR-DEFAULT ("recorded, never flagged") alongside paperless
+        # and woodpecker-server when by this module's own definition it is an
+        # allocation conflict that owes a written reason. `context` stays the
+        # path, because "" correctly matches no `workers/...` prefix below.
+        owned = bool(spec.get("build"))
 
         location, entity = "", None
         for worker_path, candidate, candidate_entity in by_path:
@@ -476,7 +487,7 @@ def discover() -> List[NetworkInterface]:
                 traefik_prefix=prefix,
                 protocol="HTTPS" if (host or prefix) else "HTTP",
                 deployed=True,
-                owned=bool(context),
+                owned=owned,
             )
         )
         if location:

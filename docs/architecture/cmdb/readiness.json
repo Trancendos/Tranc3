@@ -1443,7 +1443,7 @@
       "unknowns": []
     },
     {
-      "colour": "complete-not-ready",
+      "colour": "complete-and-ready",
       "complete": true,
       "completeness": [
         {
@@ -1515,9 +1515,7 @@
       ],
       "kind": "location",
       "missing": [],
-      "not_ready_because": [
-        "deployed_from_this_repo"
-      ],
+      "not_ready_because": [],
       "readiness": [
         {
           "detail": "https://api.trancendos.com/auth/",
@@ -1529,7 +1527,7 @@
           "detail": "",
           "name": "deployed_from_this_repo",
           "source": "docker-compose.production.yml",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "",
@@ -1568,7 +1566,7 @@
           "state": "yes"
         }
       ],
-      "ready": false,
+      "ready": true,
       "subject": "Infinity",
       "unknowns": []
     },
@@ -3331,7 +3329,6 @@
       "kind": "location",
       "missing": [],
       "not_ready_because": [
-        "deployed_from_this_repo",
         "monitoring_target"
       ],
       "readiness": [
@@ -3345,7 +3342,7 @@
           "detail": "",
           "name": "deployed_from_this_repo",
           "source": "docker-compose.production.yml",
-          "state": "no"
+          "state": "yes"
         },
         {
           "detail": "",
@@ -7616,7 +7613,7 @@
       "unknowns": []
     },
     {
-      "colour": "complete-not-ready",
+      "colour": "complete-and-ready",
       "complete": true,
       "completeness": [
         {
@@ -7664,9 +7661,7 @@
       ],
       "kind": "ai",
       "missing": [],
-      "not_ready_because": [
-        "location_ready"
-      ],
+      "not_ready_because": [],
       "readiness": [
         {
           "detail": "",
@@ -7684,15 +7679,15 @@
           "detail": "Infinity",
           "name": "location_ready",
           "source": "this module",
-          "state": "no"
+          "state": "yes"
         }
       ],
-      "ready": false,
+      "ready": true,
       "subject": "The Guardian (Marcus Magnolia) @ Infinity (lead_ai)",
       "unknowns": []
     },
     {
-      "colour": "complete-not-ready",
+      "colour": "complete-and-ready",
       "complete": true,
       "completeness": [
         {
@@ -7740,9 +7735,7 @@
       ],
       "kind": "ai",
       "missing": [],
-      "not_ready_because": [
-        "location_ready"
-      ],
+      "not_ready_because": [],
       "readiness": [
         {
           "detail": "",
@@ -7760,15 +7753,15 @@
           "detail": "Infinity",
           "name": "location_ready",
           "source": "this module",
-          "state": "no"
+          "state": "yes"
         }
       ],
-      "ready": false,
+      "ready": true,
       "subject": "The Orb of Orisis @ Infinity (lead_ai)",
       "unknowns": []
     },
     {
-      "colour": "complete-not-ready",
+      "colour": "complete-and-ready",
       "complete": true,
       "completeness": [
         {
@@ -7816,9 +7809,7 @@
       ],
       "kind": "ai",
       "missing": [],
-      "not_ready_because": [
-        "location_ready"
-      ],
+      "not_ready_because": [],
       "readiness": [
         {
           "detail": "",
@@ -7836,10 +7827,10 @@
           "detail": "Infinity",
           "name": "location_ready",
           "source": "this module",
-          "state": "no"
+          "state": "yes"
         }
       ],
-      "ready": false,
+      "ready": true,
       "subject": "Cornelius MacIntyre @ Infinity (prime)",
       "unknowns": []
     },
@@ -12824,8 +12815,8 @@
   ],
   "summary": {
     "ais": {
-      "complete-and-ready": 29,
-      "complete-not-ready": 65,
+      "complete-and-ready": 32,
+      "complete-not-ready": 62,
       "incomplete": 0,
       "total": 94,
       "with_unknowns": 0
@@ -12834,13 +12825,13 @@
       "missing:code_path": 1,
       "missing:environment_declared": 3,
       "not_ready:addressable": 9,
-      "not_ready:deployed_from_this_repo": 11,
+      "not_ready:deployed_from_this_repo": 9,
       "not_ready:healthcheck_declared": 10,
       "not_ready:monitoring_target": 29
     },
     "locations": {
-      "complete-and-ready": 13,
-      "complete-not-ready": 28,
+      "complete-and-ready": 14,
+      "complete-not-ready": 27,
       "incomplete": 3,
       "total": 44,
       "with_unknowns": 3
