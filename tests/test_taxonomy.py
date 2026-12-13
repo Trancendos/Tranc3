@@ -358,8 +358,9 @@ def test_the_unrouted_holder_is_not_counted_as_a_location() -> None:
     """
     tree = build_tree()
     locations = [n for n in tree.root.walk() if n.kind == "location"]
-    assert len(locations) == 43, (
-        f"expected the 43 canonical platform entities, counted {len(locations)}"
+    # 44 since the ChronosSphere / ArcStream split on 2026-12-12.
+    assert len(locations) == 44, (
+        f"expected the 44 canonical platform entities, counted {len(locations)}"
     )
     assert not any(n.name == "_unrouted_" for n in locations), (
         "the synthetic unrouted holder must not carry the 'location' kind"

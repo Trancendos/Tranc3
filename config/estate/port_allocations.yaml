@@ -1,0 +1,63 @@
+# Accepted port allocation conflicts — two Configuration Items claiming one
+# number as their service port, with a written reason each.
+#
+# Read by scripts/build_cmdb_network.py --check. An allocation conflict that is
+# NOT listed here fails CI; one that is listed is recorded in the register as
+# accepted, with this reason carried through to docs/architecture/cmdb/ so a
+# reader sees why rather than seeing nothing.
+#
+# This file exists for the same reason check_workflow_drift.py's
+# ACCEPTED_DIVERGENCES does: the honest answer to "is this a defect?" is
+# sometimes no, and a guard with no way to say no gets bypassed rather than
+# satisfied. It is deliberately NOT a ratcheted count — a count tells you how
+# many you have decided to live with, and this tells you why for each one.
+#
+# Host-side conflicts have no equivalent file. Two services publishing one host
+# port cannot both bind it, so there is no reason that could make it acceptable
+# and the ceiling is zero.
+
+accepted:
+  - port: 8004
+    claimants: [NET-INFINITY-WS, NET-NEXUS-WS-RS]
+    reason: >-
+      nexus-ws-rs is the Rust rewrite of the Python infinity-ws, and both are
+      The Nexus's WebSocket hub. They deliberately serve the same container
+      port so that a cutover is a change of which container is routed to, not a
+      change of port in every caller. Each has its own network namespace, so
+      nothing collides; their host publishes differ (8004 and 8101).
+    decided: 2026-12-07
+    review: when one of the two implementations is retired
+
+  - port: 8065
+    claimants: [NET-MATTERMOST, NET-OBSERVATORY]
+    reason: >-
+      8065 is Mattermost's own default listen address and The Observatory's
+      allocated worker port. Both are container-internal and separately routed
+      by Traefik host rule, so neither can reach the other. Observatory is the
+      one that publishes 8065 on the host; Mattermost publishes nothing.
+      Recorded rather than renumbered because moving either would break a
+      documented port with no runtime benefit — but it is exactly the ambiguity
+      that made Prometheus scrape `observatory:8040`, so the register names
+      both claimants rather than resolving to whichever it found first.
+    decided: 2026-12-07
+    review: if Mattermost is ever published on the host
+
+  - port: 8000
+    claimants: [NET-PAPERLESS, NET-TRANC3-BACKEND, NET-WOODPECKER-SERVER]
+    reason: >-
+      8000 is the container port of the estate's own FastAPI backend and, quite
+      separately, the stock listen port of two vendor images: Paperless-ngx
+      (DocUtari's planned frontend) and Woodpecker's server. It was filed as a
+      shared vendor default until 2026-12-13, which was wrong on this module's
+      own definition — tranc3-backend is built from this repository, so the
+      estate chose 8000 for it and owes a reason. The reason is that nothing
+      collides: each has its own network namespace, and their host publishes are
+      distinct (tranc3-backend 8000, woodpecker-server 8100, paperless 8104).
+      Recorded rather than renumbered because 8000 is the documented backend
+      port in .env.example, the worker map and every deployment runbook, and
+      moving it would break all three to resolve an ambiguity that only exists
+      on paper. The misclassification itself came from deriving ownership from
+      the build context path, where the root context `.` stripped to the empty
+      string and read as "not built here".
+    decided: 2026-12-13
+    review: if any of the three is ever published on another's host port

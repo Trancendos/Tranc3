@@ -1,0 +1,5596 @@
+{
+  "standings": [
+    {
+      "ai": "Alice Dream",
+      "assessable": 8,
+      "cohort": "Tranc3/adversarial",
+      "components": [
+        {
+          "detail": "src/personality/profiles/alice-dream.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The White Rabbit/The Looking-Glass",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "chaos-party",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Chaos Party: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "The Chaos Party"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Quality Assurance & Testing",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Chaos Party"
+        },
+        {
+          "detail": "The Chaos Party",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "The Mad Hatter"
+        },
+        {
+          "detail": "The Chaos Party",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "The Dr. (Nikolai O'denhime)"
+        },
+        {
+          "detail": "The Chaos Party",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The White Rabbit / The Looking-Glass"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Chaos Party"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Ann Porter",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/the-porter-family.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Speculator-A/The Trader-A",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "orders-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Arcadian Exchange: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "Arcadian Exchange"
+      ],
+      "met": 7,
+      "next_actions": [],
+      "relationships": [
+        {
+          "detail": "Chief Procurement Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Arcadian Exchange"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Clarence Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "George Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Edward Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "James Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Dorris Fontaine"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Speculator-A / The Trader-A"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Clarence Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Edward Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "George Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "James Porter"
+        }
+      ],
+      "roles": [
+        "lead_ai@Arcadian Exchange"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Baron Von Hilton",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/baron-von-hilton.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Tailor/The Weaver",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "fabulousa-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Fabulousa: 2",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "Fabulousa"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Design Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Fabulousa"
+        },
+        {
+          "detail": "Fabulousa",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Voxx"
+        },
+        {
+          "detail": "Fabulousa",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Tailor / The Weaver"
+        }
+      ],
+      "roles": [
+        "lead_ai@Fabulousa"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Benji Tate",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/benji-tate-sam-king.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Director-B/The Editor-B",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "tateking",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "TateKing: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "TateKing"
+      ],
+      "met": 5,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Video Production",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "TateKing"
+        },
+        {
+          "detail": "TateKing",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Sam King"
+        },
+        {
+          "detail": "TateKing",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Voxx"
+        },
+        {
+          "detail": "TateKing",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Director-B / The Editor-B"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/benji-tate-sam-king.json",
+          "target": "Sam King"
+        }
+      ],
+      "roles": [
+        "lead_ai@TateKing"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Chronos",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/chronos.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Time-Weaver/The Cartographer of Currents",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 2 ready: incomplete, complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "cron-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "ArcStream: 0, ChronosSphere: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "ArcStream",
+        "ChronosSphere"
+      ],
+      "met": 7,
+      "next_actions": [],
+      "relationships": [
+        {
+          "detail": "Head of Temporal Debugging & Timeline Analysis",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "ArcStream"
+        },
+        {
+          "detail": "ArcStream",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Trancendos"
+        },
+        {
+          "detail": "ArcStream",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Time-Weaver / The Cartographer of Currents"
+        },
+        {
+          "detail": "Head of Scheduling & Task Management",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "ChronosSphere"
+        },
+        {
+          "detail": "ChronosSphere",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Trancendos"
+        },
+        {
+          "detail": "ChronosSphere",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Timekeeper / The Horologist"
+        }
+      ],
+      "roles": [
+        "lead_ai@ArcStream",
+        "lead_ai@ChronosSphere"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Clarence Porter",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/the-porter-family.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Speculator-C/The Trader-C",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "orders-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Arcadian Exchange: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "Arcadian Exchange"
+      ],
+      "met": 7,
+      "next_actions": [],
+      "relationships": [
+        {
+          "detail": "Chief Procurement Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Arcadian Exchange"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Ann Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "George Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Edward Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "James Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Dorris Fontaine"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Speculator-C / The Trader-C"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Ann Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Edward Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "George Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "James Porter"
+        }
+      ],
+      "roles": [
+        "lead_ai@Arcadian Exchange"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Cornelius MacIntyre",
+      "assessable": 8,
+      "cohort": "Trance-One/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/cornelius-macintyre.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Trance-One",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "Synapse/Cortex",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "5 of 12 ready: complete-and-ready, complete-and-ready, complete-and-ready, complete-not-ready, complete-and-ready, complete-not-ready, complete-not-ready, complete-and-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "infinity-ai, infinity-auth, monitoring, nexus-ws-rs, payments-service, queue-service, the-lab, the-studio, tranquility",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Infinity: 2, Luminous: 0, Royal Bank of Arcadia: 0, The Citadel: 0, The HIVE: 0, The Lab: 1, The Nexus: 0, The Observatory: 0, The Studio: 0, The Town Hall: 0, Think Tank: 0, Tranquility: 2",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "Infinity",
+        "Luminous",
+        "Royal Bank of Arcadia",
+        "The Citadel",
+        "The HIVE",
+        "The Lab",
+        "The Nexus",
+        "The Observatory",
+        "The Studio",
+        "The Town Hall",
+        "Think Tank",
+        "Tranquility"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Identity & Access Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Infinity"
+        },
+        {
+          "detail": "Chief Technology Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Luminous"
+        },
+        {
+          "detail": "Luminous",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "Synapse / Cortex"
+        },
+        {
+          "detail": "Chief Financial Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Royal Bank of Arcadia"
+        },
+        {
+          "detail": "Chief Operations Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Citadel"
+        },
+        {
+          "detail": "Head of Data Transport & Swarm Operations",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The HIVE"
+        },
+        {
+          "detail": "Chief Engineering Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Lab"
+        },
+        {
+          "detail": "Chief Communications Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Nexus"
+        },
+        {
+          "detail": "Chief Audit & Monitoring Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Observatory"
+        },
+        {
+          "detail": "Chief Creative Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Studio"
+        },
+        {
+          "detail": "Chief Governance Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Town Hall"
+        },
+        {
+          "detail": "Head of Research & Development",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Think Tank"
+        },
+        {
+          "detail": "Chief Wellbeing Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Tranquility"
+        }
+      ],
+      "roles": [
+        "lead_ai@Luminous",
+        "prime@Infinity",
+        "prime@Royal Bank of Arcadia",
+        "prime@The Citadel",
+        "prime@The HIVE",
+        "prime@The Lab",
+        "prime@The Nexus",
+        "prime@The Observatory",
+        "prime@The Studio",
+        "prime@The Town Hall",
+        "prime@Think Tank",
+        "prime@Tranquility"
+      ],
+      "tier": "Trance-One"
+    },
+    {
+      "ai": "Dorris Fontaine",
+      "assessable": 8,
+      "cohort": "T2ance/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/dorris-fontaine.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "T2ance",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Treasurer/The Actuary",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "2 of 6 ready: complete-not-ready, incomplete, complete-and-ready, complete-and-ready, complete-not-ready, complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "artifactory-service, orders-service, payments-service, warp-radio",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "API Marketplace: 1, Arcadia: 1, Arcadian Exchange: 0, Royal Bank of Arcadia: 0, The Artifactory: 0, Warp Radio: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "API Marketplace",
+        "Arcadia",
+        "Arcadian Exchange",
+        "Royal Bank of Arcadia",
+        "The Artifactory",
+        "Warp Radio"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of API Integrations",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "API Marketplace"
+        },
+        {
+          "detail": "Chief Community & Front-End Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Arcadia"
+        },
+        {
+          "detail": "Chief Procurement Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Arcadian Exchange"
+        },
+        {
+          "detail": "Chief Financial Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Royal Bank of Arcadia"
+        },
+        {
+          "detail": "Royal Bank of Arcadia",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "Royal Bank of Arcadia",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Treasurer / The Actuary"
+        },
+        {
+          "detail": "Head of Artifact Management",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Artifactory"
+        },
+        {
+          "detail": "Head of Audio & Streaming",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Warp Radio"
+        }
+      ],
+      "roles": [
+        "lead_ai@Royal Bank of Arcadia",
+        "prime@API Marketplace",
+        "prime@Arcadia",
+        "prime@Arcadian Exchange",
+        "prime@The Artifactory",
+        "prime@Warp Radio"
+      ],
+      "tier": "T2ance"
+    },
+    {
+      "ai": "Edward Porter",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/the-porter-family.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Speculator-E/The Trader-E",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "orders-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Arcadian Exchange: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "Arcadian Exchange"
+      ],
+      "met": 7,
+      "next_actions": [],
+      "relationships": [
+        {
+          "detail": "Chief Procurement Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Arcadian Exchange"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Clarence Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Ann Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "George Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "James Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Dorris Fontaine"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Speculator-E / The Trader-E"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Ann Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Clarence Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "George Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "James Porter"
+        }
+      ],
+      "roles": [
+        "lead_ai@Arcadian Exchange"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Elouise",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/elouise.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Counselor/The Listener",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "imind",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "I-Mind: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "I-Mind"
+      ],
+      "met": 5,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Emotional Intelligence",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "I-Mind"
+        },
+        {
+          "detail": "I-Mind",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Savania"
+        },
+        {
+          "detail": "I-Mind",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Counselor / The Listener"
+        }
+      ],
+      "roles": [
+        "lead_ai@I-Mind"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Entari",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/entari.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "World-Builder/The VR-Guide",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "vrar3d",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "VRAR3D: 2",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "VRAR3D"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Immersive Technology",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "VRAR3D"
+        },
+        {
+          "detail": "VRAR3D",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Savania"
+        },
+        {
+          "detail": "VRAR3D",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "World-Builder / The VR-Guide"
+        }
+      ],
+      "roles": [
+        "lead_ai@VRAR3D"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Fiddsy",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/fiddsy.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Filer/The Tagger",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "files-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "DocUtari: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "DocUtari"
+      ],
+      "met": 7,
+      "next_actions": [],
+      "relationships": [
+        {
+          "detail": "Head of Document Management",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "DocUtari"
+        },
+        {
+          "detail": "DocUtari",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Norman Hawkins"
+        },
+        {
+          "detail": "DocUtari",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Filer / The Tagger"
+        }
+      ],
+      "roles": [
+        "lead_ai@DocUtari"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Gary Glowman (Glow-Worm)",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/gary-glowman.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Undertaker/The Miner",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "basement",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Basement: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "The Basement"
+      ],
+      "met": 5,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Archives",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Basement"
+        },
+        {
+          "detail": "The Basement",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Norman Hawkins"
+        },
+        {
+          "detail": "The Basement",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Undertaker / The Miner"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Basement"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "George Porter",
+      "assessable": 9,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/the-porter-family.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3-Crypto",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "yes"
+        },
+        {
+          "detail": "no recorded benchmark for its specialized model",
+          "name": "benchmark_record",
+          "next_action": "run a benchmark so advancement has a prior score to measure against",
+          "source": "src/models/benchmark.py",
+          "state": "no"
+        },
+        {
+          "detail": "The Speculator-G/The Trader-G",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "orders-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Arcadian Exchange: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "Arcadian Exchange"
+      ],
+      "met": 8,
+      "next_actions": [
+        "run a benchmark so advancement has a prior score to measure against"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Procurement Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Arcadian Exchange"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Clarence Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Ann Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Edward Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "James Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Dorris Fontaine"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Speculator-G / The Trader-G"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Ann Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Clarence Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Edward Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "James Porter"
+        }
+      ],
+      "roles": [
+        "lead_ai@Arcadian Exchange"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Imfy",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/imfy.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Matchmaker/The Router",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Spark: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "The Spark"
+      ],
+      "met": 5,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of AI Tooling",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Spark"
+        },
+        {
+          "detail": "The Spark",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Norman Hawkins"
+        },
+        {
+          "detail": "The Spark",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Matchmaker / The Router"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Spark"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "James Porter",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/the-porter-family.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Speculator-J/The Trader-J",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "orders-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Arcadian Exchange: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "Arcadian Exchange"
+      ],
+      "met": 7,
+      "next_actions": [],
+      "relationships": [
+        {
+          "detail": "Chief Procurement Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Arcadian Exchange"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Clarence Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Ann Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "George Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Edward Porter"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Dorris Fontaine"
+        },
+        {
+          "detail": "Arcadian Exchange",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Speculator-J / The Trader-J"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Ann Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Clarence Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "Edward Porter"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/the-porter-family.json",
+          "target": "George Porter"
+        }
+      ],
+      "roles": [
+        "lead_ai@Arcadian Exchange"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Junior Cesar",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/junior-cesar.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "Mesh-Weaver/The Physicist",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "tranceflow",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "TranceFlow: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "TranceFlow"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of 3D & Game Development",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "TranceFlow"
+        },
+        {
+          "detail": "TranceFlow",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Voxx"
+        },
+        {
+          "detail": "TranceFlow",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "Mesh-Weaver / The Physicist"
+        }
+      ],
+      "roles": [
+        "lead_ai@TranceFlow"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Kitty",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/kitty.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Foreman/The Dispatcher",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "devocity",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "DevOcity: 2",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "DevOcity"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of DevOps",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "DevOcity"
+        },
+        {
+          "detail": "DevOcity",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Trancendos"
+        },
+        {
+          "detail": "DevOcity",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Foreman / The Dispatcher"
+        }
+      ],
+      "roles": [
+        "lead_ai@DevOcity"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Larry Lowhammer",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/larry-lowhammer.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "Branch-Manager/Merge-Master",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: incomplete",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Workshop: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "The Workshop"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Source Control & CI/CD",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Workshop"
+        },
+        {
+          "detail": "The Workshop",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "The Dr. (Nikolai O'denhime)"
+        },
+        {
+          "detail": "The Workshop",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "Branch-Manager / Merge-Master"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Workshop"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Lilli SC",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/lilli-sc.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "Forum-Mod/Campaign-Mgr",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: incomplete",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Arcadia: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "Arcadia"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Community & Front-End Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Arcadia"
+        },
+        {
+          "detail": "Arcadia",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Dorris Fontaine"
+        },
+        {
+          "detail": "Arcadia",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "Forum-Mod / Campaign-Mgr"
+        }
+      ],
+      "roles": [
+        "lead_ai@Arcadia"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Lunascene",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/lunascene.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Librarian/The Archivist",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "artifactory-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Artifactory: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "The Artifactory"
+      ],
+      "met": 5,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Artifact Management",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Artifactory"
+        },
+        {
+          "detail": "The Artifactory",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Dorris Fontaine"
+        },
+        {
+          "detail": "The Artifactory",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Librarian / The Archivist"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Artifactory"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Madam Krystal",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/madam-krystal.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Retoucher/Prompt-Smith",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "sashas-photo-studio",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Sashas Photo Studio: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "Sashas Photo Studio"
+      ],
+      "met": 5,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Photo & Image Generation",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Sashas Photo Studio"
+        },
+        {
+          "detail": "Sashas Photo Studio",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Voxx"
+        },
+        {
+          "detail": "Sashas Photo Studio",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Retoucher / Prompt-Smith"
+        }
+      ],
+      "roles": [
+        "lead_ai@Sashas Photo Studio"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Magdalena",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/magdalena.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Tuner/The Balancer",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "resonate",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Resonate: 2",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "Resonate"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Empathy Engineering",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Resonate"
+        },
+        {
+          "detail": "Resonate",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Savania"
+        },
+        {
+          "detail": "Resonate",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Tuner / The Balancer"
+        }
+      ],
+      "roles": [
+        "lead_ai@Resonate"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Neonach",
+      "assessable": 8,
+      "cohort": "Tranc3/adversarial",
+      "components": [
+        {
+          "detail": "src/personality/profiles/neonach.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Jailer/The Interrogator",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "ice-box-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Ice Box: 2",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "The Ice Box"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Sandbox Threat Isolation",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Ice Box"
+        },
+        {
+          "detail": "The Ice Box",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "The Guardian (Marcus Magnolia)"
+        },
+        {
+          "detail": "The Ice Box",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Jailer / The Interrogator"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Ice Box"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Nexus-Prime",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/the-nexus-ai.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "Pathfinder/Omni-Router",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "nexus-ws-rs",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Nexus: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "The Nexus"
+      ],
+      "met": 5,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Communications Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Nexus"
+        },
+        {
+          "detail": "The Nexus",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "The Nexus",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "Pathfinder / Omni-Router"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Nexus"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Norman Hawkins",
+      "assessable": 8,
+      "cohort": "T2ance/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/norman-hawkins.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "T2ance",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Watcher/The Scribe",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "3 of 6 ready: complete-and-ready, complete-not-ready, complete-not-ready, complete-and-ready, complete-and-ready, complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "basement, files-service, library-service, monitoring, the-academy",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "DocUtari: 0, The Academy: 1, The Basement: 0, The Library: 0, The Observatory: 0, The Spark: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "DocUtari",
+        "The Academy",
+        "The Basement",
+        "The Library",
+        "The Observatory",
+        "The Spark"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Document Management",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "DocUtari"
+        },
+        {
+          "detail": "Head of Learning & Development",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Academy"
+        },
+        {
+          "detail": "Head of Archives",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Basement"
+        },
+        {
+          "detail": "Chief Knowledge Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Library"
+        },
+        {
+          "detail": "Chief Audit & Monitoring Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Observatory"
+        },
+        {
+          "detail": "The Observatory",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "The Observatory",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Watcher / The Scribe"
+        },
+        {
+          "detail": "Head of AI Tooling",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Spark"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Observatory",
+        "prime@DocUtari",
+        "prime@The Academy",
+        "prime@The Basement",
+        "prime@The Library",
+        "prime@The Spark"
+      ],
+      "tier": "T2ance"
+    },
+    {
+      "ai": "Prometheus",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/prometheus.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "Crypt-Keeper/The Silencer",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "infinity-void",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Void: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "The Void"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Secrets & Vault Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Void"
+        },
+        {
+          "detail": "The Void",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "The Guardian (Marcus Magnolia)"
+        },
+        {
+          "detail": "The Void",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "Crypt-Keeper / The Silencer"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Void"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Renik",
+      "assessable": 8,
+      "cohort": "Tranc3/adversarial",
+      "components": [
+        {
+          "detail": "src/personality/profiles/renik.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Shield/The Spear",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "cryptex",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Cryptex: 4",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "Cryptex"
+      ],
+      "met": 5,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Information Security Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Cryptex"
+        },
+        {
+          "detail": "Cryptex",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "The Guardian (Marcus Magnolia)"
+        },
+        {
+          "detail": "Cryptex",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Shield / The Spear"
+        }
+      ],
+      "roles": [
+        "lead_ai@Cryptex"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Rocking Ricki",
+      "assessable": 8,
+      "cohort": "Tranc3/adversarial",
+      "components": [
+        {
+          "detail": "src/personality/profiles/rocking-ricki.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Minter/The Stamper",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 3 ready: complete-and-ready, complete-not-ready, complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "identity-service, warp-radio, warp-tunnel",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Lighthouse: 0, The Warp Tunnel: 0, Warp Radio: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "The Lighthouse",
+        "The Warp Tunnel",
+        "Warp Radio"
+      ],
+      "met": 7,
+      "next_actions": [],
+      "relationships": [
+        {
+          "detail": "Head of Cryptographic Token Services",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Lighthouse"
+        },
+        {
+          "detail": "The Lighthouse",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "The Guardian (Marcus Magnolia)"
+        },
+        {
+          "detail": "The Lighthouse",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Minter / The Stamper"
+        },
+        {
+          "detail": "Head of Threat Scanning & Quarantine",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Warp Tunnel"
+        },
+        {
+          "detail": "The Warp Tunnel",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "The Guardian (Marcus Magnolia)"
+        },
+        {
+          "detail": "The Warp Tunnel",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Warden / The Inspector"
+        },
+        {
+          "detail": "Head of Audio & Streaming",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Warp Radio"
+        },
+        {
+          "detail": "Warp Radio",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Dorris Fontaine"
+        },
+        {
+          "detail": "Warp Radio",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The DJ / The Maestro"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Lighthouse",
+        "lead_ai@The Warp Tunnel",
+        "lead_ai@Warp Radio"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Sam King",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/benji-tate-sam-king.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Director-S/The Editor-S",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "tateking",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "TateKing: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "TateKing"
+      ],
+      "met": 5,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Video Production",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "TateKing"
+        },
+        {
+          "detail": "TateKing",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Benji Tate"
+        },
+        {
+          "detail": "TateKing",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Voxx"
+        },
+        {
+          "detail": "TateKing",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Director-S / The Editor-S"
+        },
+        {
+          "detail": "a shared profile means both answer in one voice \u2014 deliberate for the Porter family, a defect anywhere it was not chosen",
+          "kind": "shares_persona_file_with",
+          "source": "src/personality/profiles/benji-tate-sam-king.json",
+          "target": "Benji Tate"
+        }
+      ],
+      "roles": [
+        "lead_ai@TateKing"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Samantha Turing",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/samantha-turing.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Sculptor/The Geneticist",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Turing's Hub: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "Turing's Hub"
+      ],
+      "met": 5,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of AI Entity Creation",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Turing's Hub"
+        },
+        {
+          "detail": "Turing's Hub",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Trancendos"
+        },
+        {
+          "detail": "Turing's Hub",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Sculptor / The Geneticist"
+        }
+      ],
+      "roles": [
+        "lead_ai@Turing's Hub"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Savania",
+      "assessable": 8,
+      "cohort": "T2ance/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/savania.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "T2ance",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Guide/The Healer",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 5 ready: complete-not-ready, complete-not-ready, complete-not-ready, complete-and-ready, complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "imind, resonate, taimra, tranquility, vrar3d",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "I-Mind: 0, Resonate: 2, Tranquility: 2, VRAR3D: 2, tAimra: 2",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "I-Mind",
+        "Resonate",
+        "Tranquility",
+        "VRAR3D",
+        "tAimra"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Emotional Intelligence",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "I-Mind"
+        },
+        {
+          "detail": "Head of Empathy Engineering",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Resonate"
+        },
+        {
+          "detail": "Chief Wellbeing Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Tranquility"
+        },
+        {
+          "detail": "Tranquility",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "Tranquility",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Guide / The Healer"
+        },
+        {
+          "detail": "Head of Immersive Technology",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "VRAR3D"
+        },
+        {
+          "detail": "Head of Digital Twin Services",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "tAimra"
+        }
+      ],
+      "roles": [
+        "lead_ai@Tranquility",
+        "prime@I-Mind",
+        "prime@Resonate",
+        "prime@VRAR3D",
+        "prime@tAimra"
+      ],
+      "tier": "T2ance"
+    },
+    {
+      "ai": "Shimshi",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/shimshi.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Tutor/The Proctor",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "the-academy",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Academy: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "The Academy"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Learning & Development",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Academy"
+        },
+        {
+          "detail": "The Academy",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Norman Hawkins"
+        },
+        {
+          "detail": "The Academy",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Tutor / The Proctor"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Academy"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Slime",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/slime.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Root-Causer/The Patch-Weaver",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "the-lab",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Lab: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "The Lab"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Engineering Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Lab"
+        },
+        {
+          "detail": "The Lab",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "The Dr. (Nikolai O'denhime)"
+        },
+        {
+          "detail": "The Lab",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "The Lab",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Root-Causer / The Patch-Weaver"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Lab"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Solarscene",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/solarscene.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Broker/The Diplomat",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "API Marketplace: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "API Marketplace"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of API Integrations",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "API Marketplace"
+        },
+        {
+          "detail": "API Marketplace",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Dorris Fontaine"
+        },
+        {
+          "detail": "API Marketplace",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Broker / The Diplomat"
+        }
+      ],
+      "roles": [
+        "lead_ai@API Marketplace"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "The Dr. (Nikolai O'denhime)",
+      "assessable": 9,
+      "cohort": "T2ance/adversarial",
+      "components": [
+        {
+          "detail": "src/personality/profiles/the-dr.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "T2ance",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "T2ance-CODE",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "yes"
+        },
+        {
+          "detail": "no recorded benchmark for its specialized model",
+          "name": "benchmark_record",
+          "next_action": "run a benchmark so advancement has a prior score to measure against",
+          "source": "src/models/benchmark.py",
+          "state": "no"
+        },
+        {
+          "detail": "The Hounds/Syntax-Sage",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 4 ready: complete-not-ready, complete-and-ready, complete-not-ready, incomplete",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "chaos-party, the-grid, the-lab",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Chaos Party: 1, The Digital Grid: 1, The Lab: 1, The Workshop: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "The Chaos Party",
+        "The Digital Grid",
+        "The Lab",
+        "The Workshop"
+      ],
+      "met": 7,
+      "next_actions": [
+        "run a benchmark so advancement has a prior score to measure against",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Quality Assurance & Testing",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Chaos Party"
+        },
+        {
+          "detail": "Head of Workflow Engineering",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Digital Grid"
+        },
+        {
+          "detail": "Chief Engineering Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Lab"
+        },
+        {
+          "detail": "The Lab",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Slime"
+        },
+        {
+          "detail": "The Lab",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "The Lab",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Hounds / Syntax-Sage"
+        },
+        {
+          "detail": "Head of Source Control & CI/CD",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Workshop"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Lab",
+        "prime@The Chaos Party",
+        "prime@The Digital Grid",
+        "prime@The Workshop"
+      ],
+      "tier": "T2ance"
+    },
+    {
+      "ai": "The Dutchy",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/predictive-lore.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Spy/The Oracle",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "the-dutchy",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Section 7: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "Section 7"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Intelligence Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Section 7"
+        },
+        {
+          "detail": "Section 7",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Trancendos"
+        },
+        {
+          "detail": "Section 7",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Spy / The Oracle"
+        }
+      ],
+      "roles": [
+        "lead_ai@Section 7"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "The Guardian (Marcus Magnolia)",
+      "assessable": 8,
+      "cohort": "T2ance/adversarial",
+      "components": [
+        {
+          "detail": "src/personality/profiles/the-guardian.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "T2ance",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Gatekeeper/The Bouncer",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "3 of 6 ready: complete-not-ready, complete-and-ready, complete-not-ready, complete-and-ready, complete-and-ready, complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "cryptex, ice-box-service, identity-service, infinity-auth, infinity-void, warp-tunnel",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Cryptex: 4, Infinity: 2, The Ice Box: 2, The Lighthouse: 0, The Void: 1, The Warp Tunnel: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "Cryptex",
+        "Infinity",
+        "The Ice Box",
+        "The Lighthouse",
+        "The Void",
+        "The Warp Tunnel"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Information Security Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Cryptex"
+        },
+        {
+          "detail": "Chief Identity & Access Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Infinity"
+        },
+        {
+          "detail": "Infinity",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "The Orb of Orisis"
+        },
+        {
+          "detail": "Infinity",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "Infinity",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Gatekeeper / The Bouncer"
+        },
+        {
+          "detail": "Head of Sandbox Threat Isolation",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Ice Box"
+        },
+        {
+          "detail": "Head of Cryptographic Token Services",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Lighthouse"
+        },
+        {
+          "detail": "Chief Secrets & Vault Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Void"
+        },
+        {
+          "detail": "Head of Threat Scanning & Quarantine",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "The Warp Tunnel"
+        }
+      ],
+      "roles": [
+        "lead_ai@Infinity",
+        "prime@Cryptex",
+        "prime@The Ice Box",
+        "prime@The Lighthouse",
+        "prime@The Void",
+        "prime@The Warp Tunnel"
+      ],
+      "tier": "T2ance"
+    },
+    {
+      "ai": "The Mad Hatter",
+      "assessable": 8,
+      "cohort": "Tranc3/adversarial",
+      "components": [
+        {
+          "detail": "src/personality/profiles/the-mad-hatter.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The March Hare/The Dormouse",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "chaos-party",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Chaos Party: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "The Chaos Party"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Quality Assurance & Testing",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Chaos Party"
+        },
+        {
+          "detail": "The Chaos Party",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "Alice Dream"
+        },
+        {
+          "detail": "The Chaos Party",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "The Dr. (Nikolai O'denhime)"
+        },
+        {
+          "detail": "The Chaos Party",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The March Hare / The Dormouse"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Chaos Party"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "The Orb of Orisis",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/the-orb-of-orisis.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Seer/The Cartographer",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "infinity-auth",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Infinity: 2",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "Infinity"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Identity & Access Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Infinity"
+        },
+        {
+          "detail": "Infinity",
+          "kind": "co_leads_with",
+          "source": "src/entities/platform.py lead_ais",
+          "target": "The Guardian (Marcus Magnolia)"
+        },
+        {
+          "detail": "Infinity",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "Infinity",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Seer / The Cartographer"
+        }
+      ],
+      "roles": [
+        "lead_ai@Infinity"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "The Queen",
+      "assessable": 8,
+      "cohort": "Trance-One/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/the-queen.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Trance-One",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "Swarm-Leader/Hive-Mind",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "queue-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The HIVE: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "The HIVE"
+      ],
+      "met": 7,
+      "next_actions": [],
+      "relationships": [
+        {
+          "detail": "Head of Data Transport & Swarm Operations",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The HIVE"
+        },
+        {
+          "detail": "The HIVE",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "The HIVE",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "Swarm-Leader / Hive-Mind"
+        }
+      ],
+      "roles": [
+        "lead_ai@The HIVE"
+      ],
+      "tier": "Trance-One"
+    },
+    {
+      "ai": "Trancendos",
+      "assessable": 8,
+      "cohort": "T2ance/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/trancendos.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "T2ance",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The General/The Tactician",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 7 ready: incomplete, complete-and-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "cron-service, devocity, the-dutchy",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "ArcStream: 0, ChronosSphere: 0, DevOcity: 2, Section 7: 1, The Citadel: 0, Think Tank: 0, Turing's Hub: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "ArcStream",
+        "ChronosSphere",
+        "DevOcity",
+        "Section 7",
+        "The Citadel",
+        "Think Tank",
+        "Turing's Hub"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Temporal Debugging & Timeline Analysis",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "ArcStream"
+        },
+        {
+          "detail": "Head of Scheduling & Task Management",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "ChronosSphere"
+        },
+        {
+          "detail": "Head of DevOps",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "DevOcity"
+        },
+        {
+          "detail": "Chief Intelligence Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Section 7"
+        },
+        {
+          "detail": "Chief Operations Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Citadel"
+        },
+        {
+          "detail": "The Citadel",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "The Citadel",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The General / The Tactician"
+        },
+        {
+          "detail": "Head of Research & Development",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Think Tank"
+        },
+        {
+          "detail": "Think Tank",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "Think Tank",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Professor / The Visionary"
+        },
+        {
+          "detail": "Head of AI Entity Creation",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Turing's Hub"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Citadel",
+        "lead_ai@Think Tank",
+        "prime@ArcStream",
+        "prime@ChronosSphere",
+        "prime@DevOcity",
+        "prime@Section 7",
+        "prime@Turing's Hub"
+      ],
+      "tier": "T2ance"
+    },
+    {
+      "ai": "Tristuran",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/tristuran.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Auditor/The Bailiff",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Town Hall: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "The Town Hall"
+      ],
+      "met": 5,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Governance Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Town Hall"
+        },
+        {
+          "detail": "The Town Hall",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "The Town Hall",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Auditor / The Bailiff"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Town Hall"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Tyler Towncroft",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/tyler-towncroft.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Flow-Weaver/Event-Broker",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "the-grid",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Digital Grid: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "The Digital Grid"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Workflow Engineering",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Digital Grid"
+        },
+        {
+          "detail": "The Digital Grid",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "The Dr. (Nikolai O'denhime)"
+        },
+        {
+          "detail": "The Digital Grid",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Flow-Weaver / Event-Broker"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Digital Grid"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "Voxx",
+      "assessable": 8,
+      "cohort": "T2ance/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/voxx.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "T2ance",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Alchemist/The Architect",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 6 ready: complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-not-ready, complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "fabulousa-service, imaginarium, sashas-photo-studio, tateking, the-studio, tranceflow",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "Fabulousa: 2, Imaginarium: 1, Sashas Photo Studio: 0, TateKing: 0, The Studio: 0, TranceFlow: 1",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "Fabulousa",
+        "Imaginarium",
+        "Sashas Photo Studio",
+        "TateKing",
+        "The Studio",
+        "TranceFlow"
+      ],
+      "met": 6,
+      "next_actions": [
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Chief Design Officer",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Fabulousa"
+        },
+        {
+          "detail": "Chief Creative Orchestration Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "Imaginarium"
+        },
+        {
+          "detail": "Imaginarium",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Alchemist / The Architect"
+        },
+        {
+          "detail": "Head of Photo & Image Generation",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "Sashas Photo Studio"
+        },
+        {
+          "detail": "Head of Video Production",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "TateKing"
+        },
+        {
+          "detail": "Chief Creative Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Studio"
+        },
+        {
+          "detail": "The Studio",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Cornelius MacIntyre"
+        },
+        {
+          "detail": "The Studio",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Conductor / The Muse"
+        },
+        {
+          "detail": "Head of 3D & Game Development",
+          "kind": "oversees",
+          "source": "src/entities/platform.py",
+          "target": "TranceFlow"
+        }
+      ],
+      "roles": [
+        "lead_ai@Imaginarium",
+        "lead_ai@The Studio",
+        "prime@Fabulousa",
+        "prime@Sashas Photo Studio",
+        "prime@TateKing",
+        "prime@TranceFlow"
+      ],
+      "tier": "T2ance"
+    },
+    {
+      "ai": "Zimik",
+      "assessable": 8,
+      "cohort": "Tranc3/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/zimik.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Tranc3",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Curator/The Indexer",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "1 of 1 ready: complete-and-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "yes"
+        },
+        {
+          "detail": "library-service",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "The Library: 0",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "yes"
+        }
+      ],
+      "locations": [
+        "The Library"
+      ],
+      "met": 7,
+      "next_actions": [],
+      "relationships": [
+        {
+          "detail": "Chief Knowledge Officer",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "The Library"
+        },
+        {
+          "detail": "The Library",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Norman Hawkins"
+        },
+        {
+          "detail": "The Library",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Curator / The Indexer"
+        }
+      ],
+      "roles": [
+        "lead_ai@The Library"
+      ],
+      "tier": "Tranc3"
+    },
+    {
+      "ai": "tAImra",
+      "assessable": 8,
+      "cohort": "Trance-One/general",
+      "components": [
+        {
+          "detail": "src/personality/profiles/taimra.json",
+          "name": "persona_file_exists",
+          "next_action": "create the profile JSON \u2014 without it this AI answers in another's voice or in none",
+          "source": "src/personality/profiles/",
+          "state": "yes"
+        },
+        {
+          "detail": "Trance-One",
+          "name": "orchestration_tier_resolved",
+          "next_action": "add the AI to the Models Matrix tier table",
+          "source": "src/entities/platform.py get_orchestration_tier()",
+          "state": "yes"
+        },
+        {
+          "detail": "",
+          "name": "specialized_model_variant",
+          "next_action": "",
+          "source": "src/models/matrix.py",
+          "state": "no"
+        },
+        {
+          "detail": "runs a shared base tier, so no benchmark is its own",
+          "name": "benchmark_record",
+          "next_action": "",
+          "source": "src/models/benchmark.py",
+          "state": "unknown"
+        },
+        {
+          "detail": "The Shadow/The Scheduler",
+          "name": "staffs_an_agent_pair",
+          "next_action": "give the Lead AI its Agent Alpha/Beta pair",
+          "source": "src/entities/platform.py agent_teams",
+          "state": "yes"
+        },
+        {
+          "detail": "0 of 1 ready: complete-not-ready",
+          "name": "at_least_one_ready_location",
+          "next_action": "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+          "source": "src/cmdb/readiness.py",
+          "state": "no"
+        },
+        {
+          "detail": "taimra",
+          "name": "location_is_monitored",
+          "next_action": "add a Prometheus target so the AI's service can be seen at all",
+          "source": "monitoring/prometheus.yml",
+          "state": "no"
+        },
+        {
+          "detail": "",
+          "name": "location_documented",
+          "next_action": "write the Location's doc pack and solution pack",
+          "source": "docs/services/, docs/solution-packs/",
+          "state": "yes"
+        },
+        {
+          "detail": "tAimra: 2",
+          "name": "no_open_items_routed_here",
+          "next_action": "work the Location's routed backlog items down",
+          "source": "docs/governance/ACTION-BACKLOG.md",
+          "state": "no"
+        }
+      ],
+      "locations": [
+        "tAimra"
+      ],
+      "met": 4,
+      "next_actions": [
+        "the shortfall is the Location's, not the AI's \u2014 see its readiness row",
+        "add a Prometheus target so the AI's service can be seen at all",
+        "work the Location's routed backlog items down"
+      ],
+      "relationships": [
+        {
+          "detail": "Head of Digital Twin Services",
+          "kind": "serves",
+          "source": "src/entities/platform.py",
+          "target": "tAimra"
+        },
+        {
+          "detail": "tAimra",
+          "kind": "reports_to",
+          "source": "src/entities/platform.py primes",
+          "target": "Savania"
+        },
+        {
+          "detail": "tAimra",
+          "kind": "staffs",
+          "source": "src/entities/platform.py agent_teams",
+          "target": "The Shadow / The Scheduler"
+        }
+      ],
+      "roles": [
+        "lead_ai@tAimra"
+      ],
+      "tier": "Trance-One"
+    }
+  ],
+  "summary": {
+    "ais": 47,
+    "ais_with_every_component_met": [],
+    "cohorts": {
+      "T2ance/adversarial": {
+        "highest": 7,
+        "lowest": 6,
+        "median_components_met": 7,
+        "members": 2,
+        "names": [
+          "The Dr. (Nikolai O'denhime)",
+          "The Guardian (Marcus Magnolia)"
+        ]
+      },
+      "T2ance/general": {
+        "highest": 6,
+        "lowest": 6,
+        "median_components_met": 6,
+        "members": 5,
+        "names": [
+          "Dorris Fontaine",
+          "Norman Hawkins",
+          "Savania",
+          "Trancendos",
+          "Voxx"
+        ]
+      },
+      "Tranc3/adversarial": {
+        "highest": 7,
+        "lowest": 4,
+        "median_components_met": 4,
+        "members": 5,
+        "names": [
+          "Alice Dream",
+          "Neonach",
+          "Renik",
+          "Rocking Ricki",
+          "The Mad Hatter"
+        ]
+      },
+      "Tranc3/general": {
+        "highest": 8,
+        "lowest": 4,
+        "median_components_met": 5,
+        "members": 32,
+        "names": [
+          "Ann Porter",
+          "Baron Von Hilton",
+          "Benji Tate",
+          "Chronos",
+          "Clarence Porter",
+          "Edward Porter",
+          "Elouise",
+          "Entari",
+          "Fiddsy",
+          "Gary Glowman (Glow-Worm)",
+          "George Porter",
+          "Imfy",
+          "James Porter",
+          "Junior Cesar",
+          "Kitty",
+          "Larry Lowhammer",
+          "Lilli SC",
+          "Lunascene",
+          "Madam Krystal",
+          "Magdalena",
+          "Nexus-Prime",
+          "Prometheus",
+          "Sam King",
+          "Samantha Turing",
+          "Shimshi",
+          "Slime",
+          "Solarscene",
+          "The Dutchy",
+          "The Orb of Orisis",
+          "Tristuran",
+          "Tyler Towncroft",
+          "Zimik"
+        ]
+      },
+      "Trance-One/general": {
+        "highest": 7,
+        "lowest": 4,
+        "median_components_met": 6,
+        "members": 3,
+        "names": [
+          "Cornelius MacIntyre",
+          "The Queen",
+          "tAImra"
+        ]
+      }
+    },
+    "commonest_shortfalls": {
+      "at_least_one_ready_location": 24,
+      "benchmark_record": 2,
+      "location_is_monitored": 23,
+      "no_open_items_routed_here": 27,
+      "specialized_model_variant": 45
+    },
+    "relationships": 246
+  }
+}

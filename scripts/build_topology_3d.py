@@ -180,7 +180,13 @@ def build() -> dict:
             (s for s in (directory, name.lower().replace(" ", "-")) if s in services), ""
         )
         module = ""
-        if entity.worker_path.startswith("src/"):
+        # `worker_path` is Optional on LocationEntity and the line above already
+        # guards for None; this one did not, so the first Location with no code
+        # path crashed the whole map. ArcStream is that Location — split from
+        # ChronosSphere on 2026-12-12 with no worker and no module, deliberately,
+        # because nothing implements it yet. A map that cannot render a Location
+        # with no code is a map that can only draw the parts that already work.
+        if entity.worker_path and entity.worker_path.startswith("src/"):
             module = entity.worker_path.rstrip("/").replace("/", ".")
         nodes.append(
             {

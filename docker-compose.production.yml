@@ -3394,7 +3394,14 @@ services:
     expose:
       - "8004"
     ports:
-      - "8100:8004"
+      # Host 8101, not 8100: woodpecker-server already publishes "8100:8000"
+      # (see its block above), and the host network namespace is shared, so the
+      # second of the two to bind fails and the stack does not come up. Found by
+      # src/cmdb/network.py's host_conflicts() on the port register's first run
+      # — the container side stays 8004, which nexus-ws-rs shares with the
+      # Python infinity-ws it is the Rust rewrite of, deliberately and harmlessly
+      # since each has its own namespace.
+      - "8101:8004"
     healthcheck:
       <<: *healthcheck-default
       test: ["CMD", "wget", "-qO-", "http://localhost:8004/health"]

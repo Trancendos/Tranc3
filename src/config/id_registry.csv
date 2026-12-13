@@ -7,7 +7,7 @@ AID-DRN-01,2,Prime,The Doctor (Nikolai O'denhim),,,"Governs: The Digital Grid, T
 AID-VOX-01,2,Prime,Voxx,,,"Governs: Sashas Photo Studio, TranceFlow, TateKing, Fabulousa, Imaginarium"
 AID-NOR-01,2,Prime,Norman Hawkins,,,"Governs: The Library, The Academy, DocUtari, The Basement, The Spark"
 AID-SAV-01,2,Prime,Savania,,,"Governs: I-Mind, tAimra, VRAR3D, Resonate"
-AID-TRN-01,2,Prime,Trancendos,,,"Governs: Section 7, Turing's Hub, ChronosSphere / ArcStream, DevOcity"
+AID-TRN-01,2,Prime,Trancendos,,,"Governs: Section 7, Turing's Hub, ChronosSphere, ArcStream, DevOcity"
 AID-NXS-01,3,Lead AI,Nexus-Prime,The Nexus,Architectural,"AI Communication Gateway & AI, Agent, and Bot / Worker Transfer Hub"
 SID-NXS-01,4,Agent Alpha,Pathfinder,The Nexus,Architectural,Maps fast system data communication routes.
 SID-NXS-02,4,Agent Beta,Omni-Router,The Nexus,Architectural,Routes user prompts to the correct AI/Bot.
@@ -67,6 +67,8 @@ NID-TFL-04,5,Bot 04,Sprite-Bot,TranceFlow,Creativity,Renders fast 2D graphics an
 AID-TKG-01,3,Lead AI,Benji Tate,TateKing,Creativity,Video Creation & Editing Platform
 SID-TKG-01,4,Agent Alpha,The Director-B,TateKing,Creativity,Coordinates timeline-as-code scripting from video data.
 SID-TKG-02,4,Agent Beta,The Editor-B,TateKing,Creativity,"Suggests cuts, music shifts, and scene transitions."
+SID-TKG-03,4,Agent Alpha,The Director-S,TateKing,Creativity,"Oversees production logistics, scheduling, and resource coordination across video projects. (serves Sam King)"
+SID-TKG-04,4,Agent Beta,The Editor-S,TateKing,Creativity,"Manages asset delivery pipelines, versioning, and platform-specific format finishing. (serves Sam King)"
 NID-TKG-01,5,Bot 01,Cutter-Bot,TateKing,Creativity,Slices video and audio tracks at precise timestamps.
 NID-TKG-02,5,Bot 02,Splicer-Bot,TateKing,Creativity,Joins video clips and audio tracks into unified tracks.
 NID-TKG-03,5,Bot 03,Renderer-Bot,TateKing,Creativity,Compresses/outputs video files into target formats.
@@ -95,6 +97,8 @@ NID-DGR-04,5,Bot 04,Loop-Bot,The Digital Grid,Development (Code),Runs batch proc
 AID-LAB-01,3,Lead AI,The Dr. (Nikolai O'denhime),The Lab,Development (Code),Code Creation Platform
 SID-LAB-01,4,Agent Alpha,The Hounds,The Lab,Development (Code),Searches sandbox code for syntax errors and memory leaks.
 SID-LAB-02,4,Agent Beta,Syntax-Sage,The Lab,Development (Code),"Reads active scripts, suggesting code optimization patterns."
+SID-LAB-03,4,Agent Alpha,The Root-Causer,The Lab,Development (Code),Traces failing tests and stack traces back to their originating commit or logic error. (serves Slime)
+SID-LAB-04,4,Agent Beta,The Patch-Weaver,The Lab,Development (Code),Drafts targeted fixes and re-runs the failing case to confirm the regression is resolved. (serves Slime)
 NID-LAB-01,5,Bot 01,Lint-Bot,The Lab,Development (Code),Formats and styles code to match company guidelines.
 NID-LAB-02,5,Bot 02,Compile-Bot,The Lab,Development (Code),"Runs rapid, isolated builds to verify code compilation."
 NID-LAB-03,5,Bot 03,Debug-Bot,The Lab,Development (Code),"Inspects runtime stacks, pinpointing errors to the exact line."
@@ -109,6 +113,8 @@ NID-WRK-04,5,Bot 04,Clone-Bot,The Workshop,Development (Code),"Replicates reposi
 AID-TCP-01,3,Lead AI,The Mad Hatter,The Chaos Party,Development (Code),Central Testing Platform (Wonderland Theme)
 SID-TCP-01,4,Agent Alpha,The March Hare,The Chaos Party,Development (Code),Sends rapid mock inputs and payloads to stress-test systems.
 SID-TCP-02,4,Agent Beta,The Dormouse,The Chaos Party,Development (Code),"Sits silently in tests, measuring memory leaks/performance dips."
+SID-TCP-03,4,Agent Alpha,The White Rabbit,The Chaos Party,Development (Code),"Runs deterministic, schedule-bound suites — acceptance, regression and smoke — where a repeatable result is the whole point. (serves Alice Dream)"
+SID-TCP-04,4,Agent Beta,The Looking-Glass,The Chaos Party,Development (Code),"Reflects actual behaviour against expected, producing the pass/fail assertions and diffs the Observatory trends on. (serves Alice Dream)"
 NID-TCP-01,5,Bot 01,Teapot-Bot,The Chaos Party,Development (Code),Spams server endpoints with massive requests to test load limits.
 NID-TCP-02,5,Bot 02,Pocket-Watch-Bot,The Chaos Party,Development (Code),Tracks API response times during load spikes for latency alerts.
 NID-TCP-03,5,Bot 03,Sugar-Cube-Bot,The Chaos Party,Development (Code),Generates messy mockup databases to test bad dataset handling.
@@ -137,6 +143,14 @@ NID-RBA-04,5,Bot 04,Receipt-Bot,Royal Bank of Arcadia,Commercial / Financial,"Ge
 AID-AEX-01,3,Lead AI,Clarence Porter,Arcadian Exchange,Commercial / Financial,Procurement & Resource Trading
 SID-AEX-01,4,Agent Alpha,The Speculator-C,Arcadian Exchange,Commercial / Financial,Assesses server cost trends to buy bulk compute resources.
 SID-AEX-02,4,Agent Beta,The Trader-C,Arcadian Exchange,Commercial / Financial,Automates bidding on open compute marketplaces for affordability.
+SID-AEX-03,4,Agent Alpha,The Speculator-A,Arcadian Exchange,Commercial / Financial,Assesses storage cost trends across providers to secure bulk capacity. (serves Ann Porter)
+SID-AEX-04,4,Agent Beta,The Trader-A,Arcadian Exchange,Commercial / Financial,Automates bidding on storage marketplaces for the best rates. (serves Ann Porter)
+SID-AEX-05,4,Agent Alpha,The Speculator-G,Arcadian Exchange,Commercial / Financial,Assesses AI model licensing and inference cost trends. (serves George Porter)
+SID-AEX-06,4,Agent Beta,The Trader-G,Arcadian Exchange,Commercial / Financial,Automates bidding on model marketplaces for compute-efficient access. (serves George Porter)
+SID-AEX-07,4,Agent Alpha,The Speculator-E,Arcadian Exchange,Commercial / Financial,Assesses workflow and orchestration tooling costs. (serves Edward Porter)
+SID-AEX-08,4,Agent Beta,The Trader-E,Arcadian Exchange,Commercial / Financial,Automates bidding on workflow-automation marketplaces. (serves Edward Porter)
+SID-AEX-09,4,Agent Alpha,The Speculator-J,Arcadian Exchange,Commercial / Financial,Assesses API credit pricing trends across providers. (serves James Porter)
+SID-AEX-10,4,Agent Beta,The Trader-J,Arcadian Exchange,Commercial / Financial,Automates bidding on API-credit marketplaces for cost efficiency. (serves James Porter)
 NID-AEX-01,5,Bot 01,Bidder-Bot,Arcadian Exchange,Commercial / Financial,Submits buy requests on real-time server auctions for processes.
 NID-AEX-02,5,Bot 02,Asker-Bot,Arcadian Exchange,Commercial / Financial,Sets pricing rules for when external platforms buy Arcadian power.
 NID-AEX-03,5,Bot 03,Miner-Bot,Arcadian Exchange,Commercial / Financial,Utilizes idle GPU capacity to run calculations or generate assets.
@@ -186,6 +200,8 @@ NID-SPK-04,5,Bot 04,Pinger-Bot,The Spark,Knowledge,"Evaluates responsiveness of 
 AID-INF-01,3,Lead AI,The Guardian (Marcus Magnolia),Infinity,Security,"Centralized Auth, Edge Auth (OAuth 2.0) & User Transfer"
 SID-INF-01,4,Agent Alpha,The Gatekeeper,Infinity,Security,"Checks incoming user logins, issuing secure, temporary keys."
 SID-INF-02,4,Agent Beta,The Bouncer,Infinity,Security,"Monitors login origins and activities, blocking suspicious IPs."
+SID-INF-03,4,Agent Alpha,The Seer,Infinity,Security,Projects how current architectural decisions will scale or strain months ahead. (serves The Orb of Orisis)
+SID-INF-04,4,Agent Beta,The Cartographer,Infinity,Security,Maps dependency and growth trends into a forward-looking architecture roadmap. (serves The Orb of Orisis)
 NID-INF-01,5,Bot 01,Token-Minter-Bot,Infinity,Security,"Generates secure, time-limited tokens for node-crossing users."
 NID-INF-02,5,Bot 02,Auth-Check-Bot,Infinity,Security,Verifies active user permissions before unlocking private features.
 NID-INF-03,5,Bot 03,Key-Gen-Bot,Infinity,Security,Handles local encryption keys to authorize offline applications.
@@ -260,13 +276,20 @@ NID-THB-01,5,Bot 01,Wireframe-Bot,Turing's Hub,DevOps,Builds raw skeleton rigs t
 NID-THB-02,5,Bot 02,Texture-Bot,Turing's Hub,DevOps,Maps high-fidelity styles and graphic materials onto 3D assets.
 NID-THB-03,5,Bot 03,Vocoder-Bot,Turing's Hub,DevOps,"Synthesizes natural, human-sounding speech patterns for virtual avatars."
 NID-THB-04,5,Bot 04,Optic-Bot,Turing's Hub,DevOps,Handles spatial recognition cameras to let avatars look and navigate correctly.
-AID-CHR-01,3,Lead AI,Chronos,ChronosSphere / ArcStream,DevOps,"Task, Time and Scheduling Management"
-SID-CHR-01,4,Agent Alpha,The Timekeeper,ChronosSphere / ArcStream,DevOps,Rearranges task backlogs and priorities to prevent bottlenecks.
-SID-CHR-02,4,Agent Beta,The Time-Weaver,ChronosSphere / ArcStream,DevOps,Translates timeline parameters into interactive visual Gantt views.
-NID-CHR-01,5,Bot 01,Tick-Bot,ChronosSphere / ArcStream,DevOps,Triggers routine cron jobs and automated calendar actions across platforms.
-NID-CHR-02,5,Bot 02,Tock-Bot,ChronosSphere / ArcStream,DevOps,"Evaluates run times, flagging processes that run over temporal parameters."
-NID-CHR-03,5,Bot 03,Pendulum-Bot,ChronosSphere / ArcStream,DevOps,"Manages state changes, supporting task rollbacks during troubleshooting."
-NID-CHR-04,5,Bot 04,Sandglass-Bot,ChronosSphere / ArcStream,DevOps,"Monitors deadlines, safely shutting down operations that exceed time limits."
+AID-CHR-01,3,Lead AI,Chronos,ChronosSphere,DevOps,"Task, Time and Scheduling Management"
+SID-CHR-01,4,Agent Alpha,The Timekeeper,ChronosSphere,DevOps,Rearranges task backlogs and priorities to prevent bottlenecks.
+SID-CHR-02,4,Agent Beta,The Horologist,ChronosSphere,DevOps,Tunes schedules against real run durations so declared intervals stay honest.
+NID-CHR-01,5,Bot 01,Tick-Bot,ChronosSphere,DevOps,Triggers routine cron jobs and automated calendar actions across platforms.
+NID-CHR-02,5,Bot 02,Sandglass-Bot,ChronosSphere,DevOps,"Monitors deadlines, safely shutting down operations that exceed time limits."
+NID-CHR-03,5,Bot 03,Escapement-Bot,ChronosSphere,DevOps,Spaces queued work so a burst of due tasks does not fire at one instant.
+NID-CHR-04,5,Bot 04,Quartz-Bot,ChronosSphere,DevOps,"Holds one clock for the estate, reporting drift between a schedule and the wall."
+AID-ARS-01,3,Lead AI,Chronos,ArcStream,DevOps,Temporal Debugging and Timeline Analysis
+SID-ARS-01,4,Agent Alpha,The Time-Weaver,ArcStream,DevOps,Translates timeline parameters into interactive visual Gantt views.
+SID-ARS-02,4,Agent Beta,The Cartographer of Currents,ArcStream,DevOps,Traces one failure back through the states that produced it.
+NID-ARS-01,5,Bot 01,Tock-Bot,ArcStream,DevOps,"Evaluates run times, flagging processes that run over temporal parameters."
+NID-ARS-02,5,Bot 02,Pendulum-Bot,ArcStream,DevOps,"Manages state changes, supporting task rollbacks during troubleshooting."
+NID-ARS-03,5,Bot 03,Eddy-Bot,ArcStream,DevOps,"Spots where a sequence doubles back on itself, which is what a retry loop looks like."
+NID-ARS-04,5,Bot 04,Delta-Bot,ArcStream,DevOps,"Reports what changed between two points on a timeline, and nothing that did not."
 AID-DEV-01,3,Lead AI,Kitty,DevOcity,DevOps,Development Operations
 SID-DEV-01,4,Agent Alpha,The Foreman,DevOcity,DevOps,"Coordinates deployment pipelines, checking safety metrics before pushes."
 SID-DEV-02,4,Agent Beta,The Dispatcher,DevOcity,DevOps,"Launches automated server scaling, optimizing system allocations."

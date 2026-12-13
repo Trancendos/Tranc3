@@ -1,10 +1,10 @@
-# Service Doc-Pack — The Dutchy
+# Service Doc-Pack — Section 7
 
 | Field | Value |
 |---|---|
 | **ServiceID (CMDB)** | `SRV-DUTCHY-001` |
-| **Entity** | The Dutchy |
-| **Lead AI** | The Dutchy |
+| **Entity** | Section 7 (`PID-DUT`) |
+| **Lead AI** | The Dutchy (`AID-DUT-01`) |
 | **Status** | ✅ In repo (per `CLAUDE.md` service table) — Live tier |
 | **Code** | `src/research/section7.py`, `src/research/routes.py`; router registered in `api.py` (`app.include_router(_section7_router)`, line 804) — **plus a separate standalone worker**, `workers/the-dutchy/worker.py` (port unverified in this pass) |
 
@@ -14,8 +14,12 @@
 > **Naming collision (real, not a typo):** there are **two entirely unrelated things named
 > "Section 7" in this codebase.** (1) `src/research/section7.py`'s `Section7` class — mounted at
 > `/section7/*` via `src/research/routes.py`, `app.include_router(_section7_router)` — is **The
-> Dutchy's** actual HTTP surface, per `CLAUDE.md`'s own naming note ("Section 7 — internal
-> placeholder name, NOT in the canonical entity hierarchy; closest entity is The Dutchy"). (2) A
+> Dutchy's** actual HTTP surface. **That note is superseded:** this pack was written while
+> `CLAUDE.md` said "Section 7 — internal placeholder name, NOT in the canonical entity hierarchy;
+> closest entity is The Dutchy", which had the Location and the Lead AI the wrong way round. The
+> owner corrected it on 2026-07-31 — **Section 7 is the Location (`PID-DUT`) and The Dutchy is its
+> Lead AI (`AID-DUT-01`)** — and this pack's directory was `docs/services/the-dutchy/`, named after
+> the AI rather than the Location, until 2026-12-07. (2) A
 > completely separate `src/section7/` **package** (6 files: `threat_intel_loop.py`,
 > `cve_ingester.py`, `information_router.py`, `intelligence_agent.py`, `scheduler.py`,
 > `web_scraper.py`) implements a real, live-wired CVE/OSV/CISA threat-intelligence polling loop —
@@ -180,8 +184,12 @@ This is one of the more substantively wired entities audited in this series:
 
 ## 13. Standards (STD)
 
-- Naming: canonical entity name "The Dutchy" per `CLAUDE.md`/`PLATFORM_ENTITIES.md`; "Section 7"
-  is documented in `CLAUDE.md` as an internal placeholder mapping to this entity — but a
+- Naming: the canonical **Location** name is "Section 7" (`PID-DUT`) and its **Lead AI** is "The
+  Dutchy" (`AID-DUT-01`), per `CLAUDE.md`/`PLATFORM_ENTITIES.md` as corrected by the owner on
+  2026-07-31. The earlier reading — "The Dutchy" as the Location, "Section 7" as an internal
+  placeholder — is superseded, and this section said so until 2026-12-07. The persona profile file
+  `src/personality/profiles/predictive-lore.json` and the code paths `src/section7/`,
+  `src/research/section7.py` and `workers/the-dutchy/` keep their existing names. Separately, a
   **second, unrelated** `src/section7/` package also exists in this repo (see truthfulness
   header). Future work referencing "Section 7" in code, docs, or commit messages MUST disambiguate
   which of the two is meant.

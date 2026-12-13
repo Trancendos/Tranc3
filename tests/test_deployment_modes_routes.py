@@ -35,23 +35,25 @@ class TestReadRoutes:
         resp = client.get("/deployment-modes/")
         assert resp.status_code == 200
         body = resp.json()
-        assert len(body) == 43
+        # 44 since the ChronosSphere / ArcStream split on 2026-12-12.
+        assert len(body) == 44
 
     def test_get_known_mode_defaults_cloud_only(self, client):
         resp = client.get("/deployment-modes/Royal Bank of Arcadia")
         assert resp.status_code == 200
         assert resp.json()["mode"] == "cloud_only"
 
-    def test_get_mode_with_slash_in_location_name(self, client):
-        """ChronosSphere / ArcStream is the one canonical location whose name
-        contains a literal '/' — the {location:path} route converter must
-        resolve it instead of 404ing or matching the wrong route."""
-        resp = client.get("/deployment-modes/ChronosSphere / ArcStream")
+    def test_get_mode_with_slash_in_location_name(self, slash_location, client):
+        """A Location name containing a literal '/' — the {location:path} route
+        converter must resolve it instead of 404ing or matching the wrong
+        route. The estate's only such Location was split on 2026-12-12, so the
+        fixture is synthetic — see tests/conftest.py SLASH_LOCATION_NAME."""
+        resp = client.get(f"/deployment-modes/{slash_location}")
         assert resp.status_code == 200
-        assert resp.json()["location"] == "ChronosSphere / ArcStream"
+        assert resp.json()["location"] == slash_location
 
-    def test_history_for_slash_location_does_not_shadow_get(self, client):
-        resp = client.get("/deployment-modes/ChronosSphere / ArcStream/history")
+    def test_history_for_slash_location_does_not_shadow_get(self, slash_location, client):
+        resp = client.get(f"/deployment-modes/{slash_location}/history")
         assert resp.status_code == 200
         assert resp.json() == []
 

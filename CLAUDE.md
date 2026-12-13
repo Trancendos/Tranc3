@@ -42,7 +42,18 @@ The `tranc3-bots` sub-project has its own pyproject.toml with matching pytest co
 
 Every service, location, and subsystem has a canonical code name. Use ONLY these names in code, comments, routes, log messages, and documentation.
 
-Canonical reference for all 43 platform entities: `PLATFORM_ENTITIES.md` and `src/entities/platform.py`.
+Canonical reference for all **44** platform entities: `PLATFORM_ENTITIES.md` and
+`src/entities/platform.py`. It was 43 until 2026-12-12, when the owner split
+`ChronosSphere / ArcStream` into two Locations — "ArcStream and ChronosSphere are 2 separate
+locations so they'll need splitting they are both managed by chronos though." Chronos leads
+both, which is not new in kind: Rocking Ricki leads three, Voxx and Trancendos two each.
+ChronosSphere kept `PID-CHR`, `AID-CHR-01` and `workers/cron-service/` on 8021 because that
+worker schedules future work; ArcStream took the temporal-debugging half as `PID-ARS` with **no
+port and no code**, because nothing in this repository replays state and a port would be a claim
+the estate cannot answer. `PID-ARS` and not `PID-ARC`: Arcadia holds `PID-ARC`, and the first
+attempt gave both Locations one PID with nothing noticing — `scripts/check_id_registry_alignment.py`
+now fails on a PID held by two Locations, and `scripts/entity_registry_conformance.py`'s
+exemption list is five rather than four, with ArcStream's reason written in it.
 
 **Location Functions & Job Descriptions.** Every Location has a functional Job Description title
 (e.g. Royal Bank of Arcadia → Chief Financial Officer) distinct from its canonical `lead_ai` name
@@ -160,7 +171,8 @@ mounted in `api.py`).
 | **Section 7** | The Dutchy | Intelligence & market analysis | ✅ In repo | `src/research/` |
 | **The Citadel** | Trancendos | Strategic ops & DevOps fortress | ✅ Self-hosted | Docker Compose + Traefik + Forgejo |
 | **Think Tank** | Trancendos | R&D centre — solutions & forefront technologies | ✅ In repo | `src/quantum/` (router registered in `api.py`), `src/deepmind/` |
-| **ChronosSphere / ArcStream** | Chronos | Task, time & scheduling management | ✅ In repo | `workers/cron-service/` (standalone worker, port 8021); Cal.com planned integration |
+| **ChronosSphere** | Chronos | Task, time & scheduling management | ✅ In repo | `workers/cron-service/` (standalone worker, port 8021); Cal.com planned integration |
+| **ArcStream** | Chronos | Temporal debugging & timeline analysis — state replay, sequence reconstruction | 📋 Planned | **none** — no worker, no router, no compose service, no port. Split from ChronosSphere 2026-12-12; see `docs/services/arcstream/README.md` |
 | **DevOcity** | Kitty | Development operations hub | ✅ Self-hosted | `workers/devocity/` (Port 8110) — supersedes the old `src/devocity/` router once mounted in `api.py`, unmounted (dead duplicate removed); custom dev portal concept |
 | **Tranquility** | Savania | Wellbeing central hub | ✅ In repo | `src/tranquility/` (router registered in `api.py`) |
 | **I-Mind** | Elouise | Sensitivity to emotion engine | ✅ In repo | `src/imind/` (router registered in `api.py`) |
@@ -284,6 +296,92 @@ The Tranc3 platform is moving from a Cloudflare Workers + paid-services architec
   unless shared). Set by the owner 2026-09-05; implemented in `src/library/references.py`,
   which derives Location codes rather than tabulating them and extends the three colliding
   pairs (Arcadia/Arcadian Exchange, TranceFlow/Tranquility, Warp Tunnel/Warp Radio)
+- `docs/governance/CMDB-NETWORK-DISCOVERY-AND-READINESS.md` — the CMDB's network,
+  discovery, readiness, role-validation and AI-standing layers, and the eight estate
+  defects building them exposed. The register that matters most is
+  `docs/architecture/ea-workbook/20_network.csv`: the workbook's **first network
+  dimension**, recording all five claimants on every port (entity register, compose
+  publish, Traefik target, `PORT` env, Dockerfile `CMD`) separately, because they
+  disagree for 32 of 183 interfaces. "Already taken" is split three ways after a naive
+  equality test reported 13 conflicts of which 11 were Grafana, Forgejo and Kestra
+  sharing vendor defaults in separate namespaces: **host conflicts** (ceiling zero —
+  found one real, `woodpecker-server` and `nexus-ws-rs` both on host 8100, which stops
+  the stack coming up), **allocation conflicts** (need a written reason in
+  `config/estate/port_allocations.yaml`), and **shared vendor defaults** (recorded,
+  never flagged). It also cross-checks Prometheus, where six services across seven
+  target lines named a port belonging to a different service — including
+  `observatory:8040`, which had the platform's audit log scraped on a port nothing
+  listens on. A wrong port there does not fail loudly; the target is simply down,
+  which looks like the service being down.
+
+  **Discovery** (`src/cmdb/discovery.py`, `scripts/cmdb_discovery.py`) reads the
+  estate's declarations rather than probing a network, and says so: in the cloud-only
+  phase there is nothing to probe, and a probe that finds nothing reports an empty
+  estate — which looks like a clean result. 66 detections, the sharpest being **seven
+  buildable workers with no compose service at all**, five of them the Infinity
+  segments (Portal, One, Admin, Shards, Bridge) documented in the worker map above
+  with ports 8042-8045 and 8070. They cannot receive traffic. `--check` deliberately
+  does not fail on a new detection — discovery finding something is discovery working
+  — only on a stale report or an ignore entry matching nothing.
+
+  **Readiness** (`src/cmdb/readiness.py`) answers the colour flags on
+  `docs/architecture/cmdb/index.html`: red for a record not fully filled in, a gold
+  border with green inside for complete **and** ready to go live, amber for the third
+  state the two-colour brief has nowhere to put. Nothing scores — `build_solution_packs.py`'s
+  presence score is the shape of defect `vulnerability_census.py` documents, where
+  `security_score.py` read 100% against 31 open vulnerabilities. Measured 2026-12-13:
+  **14 ready, 27 complete but not ready, 3 incomplete** of 44.
+
+  **Role validation** (`src/cmdb/rbac.py`) returns the whole chain and names *which
+  link broke*, because "denied" is not an actionable sentence. 57 seats: 3 complete
+  chains, 0 denials, 54 indeterminate at `row_level_security_grant` — the domain model
+  reaches 3 of 43 modules, which is a roadmap fact and not 54 permission defects, and
+  the code distinguishes the two.
+
+  **Standing** (`src/cmdb/relations.py`) is cohort-relative and never a single number,
+  because a stability-based score would rank The Mad Hatter last for running the
+  adversarial testing it exists to run. Read it before adding any score to this estate
+- `docs/governance/CMDB-COMPETITIVE-POSITION.md` — the CMDB, discovery and AI
+  registers measured against the companies selling the same thing, in the three
+  markets they land in: CMDB/discovery (ServiceNow, Device42 — **bought by
+  Freshworks for $230M in 2024**, which is the pattern: the service desk buying
+  the discovery engine), internal developer portals (Backstage's real cost is
+  ~2 dedicated engineers; this estate's portal is generated in CI and staffed by
+  nobody), and the **AI agent registry market that appeared in 2026** — Microsoft
+  Agent 365, AWS Bedrock AgentCore, Google Gemini Enterprise, MuleSoft on A2A,
+  SAP AI Agent Hub, Credo AI, SailPoint Agentic Fabric. The finding worth keeping:
+  every one of those ships an agent **card** — a declared description — and a card
+  is a claim. Nothing checks it against the system, nothing gives it a cohort, and
+  nothing distinguishes "unevaluated" from "fine". All three are already answered
+  here by `crossref.validate()`, `relations.py`'s cohorts and the `unknown`/`no`
+  split every register keeps. That is the narrow, defensible difference, and the
+  document names what would throw it away: adding an agent, a CI health score, or
+  enforcement from the register. Highest-leverage action it identifies is an
+  A2A-compatible export of the AI registry. Source discipline follows
+  `EXTERNAL-ASSESSMENT-REVIEW.md` — corporate facts from filings, capability
+  claims from vendor comparison pages marked directional
+- `docs/governance/UNDEPLOYED-WORKER-ANALYSIS.md` — the **seven workers that build,
+  are documented in the worker map above with ports, and have no
+  `docker-compose.production.yml` service at all**, so they cannot receive traffic:
+  `infinity-portal-service` (8042), `infinity-one-service` (8043),
+  `infinity-admin-service` (8044), `infinity-shards-service` (8045),
+  `infinity-bridge-service` (8070), `gateway-service` (8040) and
+  `dimensional-nexus-service` (8050). Found by `scripts/cmdb_discovery.py`. They are not
+  abandoned stubs — three of them are the **best-structured services in the estate**
+  (the Phase 25+ modular layout, with `worker.py` kept only as a uvicorn shim), and
+  together they are 7,191 lines of implementation with 1,667 lines of tests. The
+  flags, in severity order: `infinity-one-service` has 1,008 lines of identity CRUD
+  with **no authentication on any of its thirteen routes** and no tests, where every
+  deployed worker that writes gates itself via
+  `Dimensionals.service_auth_fastapi`; `gateway-service` does have RBAC/ABAC but
+  `service.py:237` turns an unauthenticated request into an anonymous *user*
+  principal rather than a refusal, which is fail-open in a proxy. The merge analysis
+  came out against the obvious answer twice: the four identity services are four
+  distinct concerns, not duplicates, and what is actually wrong is that three of them
+  key on `user_id` with no declared authority over what one is; and
+  `infinity-bridge-service` and `dimensional-nexus-service` are two of three
+  deliberate bridges carrying different traffic. Read it before deploying or merging
+  any of the seven
 - `docs/architecture/topology-3d.json` — the estate's shape derived from compose, `api.py` and
   the entity register; regenerated by `scripts/build_topology_3d.py --check`
 - `docker-compose.production.yml` — Full production stack (29 workers + infrastructure)

@@ -1,12 +1,21 @@
-# Service Doc-Pack — ChronosSphere / ArcStream
+# Service Doc-Pack — ChronosSphere
 
 | Field | Value |
 |---|---|
 | **ServiceID (CMDB)** | `SRV-CRON-001` |
-| **Entity** | ChronosSphere / ArcStream |
-| **Lead AI** | Chronos |
+| **Entity** | ChronosSphere (`PID-CHR`) |
+| **Lead AI** | Chronos (`AID-CHR-01`) |
 | **Status** | ✅ Live (deployed worker, port 8021) |
 | **Foundation** | `workers/cron-service/worker.py` — 8-backend ACO-routed cron scheduler |
+
+> **Split from ArcStream, 2026-12-12.** This pack described one entity,
+> "ChronosSphere / ArcStream", until the owner said they are two Locations
+> managed by the same Lead AI. ChronosSphere kept `PID-CHR`, `AID-CHR-01` and
+> `workers/cron-service/` on 8021, because that worker is a cron scheduler and
+> nothing in it rewinds state. The temporal-debugging half — Time Travel
+> debugging, timeline rendering, state replay — moved to `ArcStream`
+> (`PID-ARC`), which has its own pack at `docs/services/arcstream/README.md` and
+> no implementation at all. Everything below describes the scheduler.
 
 > **Truthfulness header (2026-07-07 rewrite).** This pack was previously Planned-tier
 > (GOV+RACI+TFM+POL+STD only), asserting "no implementation exists yet." That was false: a

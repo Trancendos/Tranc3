@@ -177,8 +177,13 @@ class TestAgentTeams:
 
 
 class TestPlatformEntities:
-    def test_43_locations(self):
-        assert len(PLATFORM_ENTITIES) == 43
+    def test_44_locations(self):
+        """44 since the owner split "ChronosSphere / ArcStream" on 2026-12-12.
+
+        Named for the number on purpose: a test called test_43_locations that
+        asserts 44 is read as a bug by everyone who opens it.
+        """
+        assert len(PLATFORM_ENTITIES) == 44
 
     def test_all_pillars_represented(self):
         pillars = {e.pillar for e in PLATFORM_ENTITIES.values()}
@@ -358,7 +363,10 @@ class TestGetAllIds:
         Orisis, plus 2 for The Chaos Party's Alice Dream (The White Rabbit,
         The Looking-Glass) = 360."""
         ids = get_all_ids()
-        assert len(ids) == 360
+        # 368, not 360: the ChronosSphere / ArcStream split on 2026-12-12 added
+        # one Location, and a Location is eight IDs — 1 PID, 1 AID, 2 SIDs for
+        # its agents and 4 NIDs for its bots.
+        assert len(ids) == 368
 
     def test_each_entry_has_id_field(self):
         ids = get_all_ids()

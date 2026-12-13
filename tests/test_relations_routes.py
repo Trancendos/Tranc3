@@ -74,10 +74,14 @@ class TestReadRoutes:
         assert body["location"] == "Royal Bank of Arcadia"
         assert body["current_resident"] == "Dorris Fontaine"
 
-    def test_brochure_for_slash_location(self, client):
-        resp = client.get("/relations/locations/ChronosSphere / ArcStream/brochure")
+    def test_brochure_for_slash_location(self, slash_location, client):
+        """The `{location:path}` converter must resolve an embedded slash
+        without the literal "/brochure" suffix being swallowed. The estate's
+        only slash-containing Location was split on 2026-12-12, so the
+        fixture is synthetic — see tests/conftest.py SLASH_LOCATION_NAME."""
+        resp = client.get(f"/relations/locations/{slash_location}/brochure")
         assert resp.status_code == 200
-        assert resp.json()["location"] == "ChronosSphere / ArcStream"
+        assert resp.json()["location"] == slash_location
 
     def test_brochure_for_unknown_location_404s(self, client):
         resp = client.get("/relations/locations/Nonexistent Place/brochure")

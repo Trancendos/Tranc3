@@ -69,8 +69,9 @@ class TestMatrixReadRoutes:
     def test_get_matrix_is_public(self, client):
         resp = client.get("/models/matrix")
         assert resp.status_code == 200
-        # 51 — see test_models_matrix.py; Alice Dream added to The Chaos Party.
-        assert resp.json()["total_ais"] == 51
+        # 52 seats held by 47 AIs — see test_models_matrix.py; the 44th
+        # Location (ArcStream) adds a seat, not an AI, since Chronos leads both.
+        assert resp.json()["total_ais"] == 52
 
     def test_get_ai_model_specialized(self, client):
         resp = client.get("/models/matrix/George Porter")

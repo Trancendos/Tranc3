@@ -505,6 +505,52 @@ jobs:
       - name: Workflow inventory matches CLAUDE.md
         run: python scripts/check_workflow_inventory.py
 
+      # The CMDB had no network dimension at all: 02_service_inventory.csv
+      # carried a health-check path, 09_servers.csv three rows and
+      # 13_load_balancers.csv one, and nothing recorded which port a Location
+      # answers on. 20_network.csv is that register, derived from compose, the
+      # entity register, the worker Dockerfiles and the worker sources, and it
+      # refuses a port that is already taken. Host conflicts have a ceiling of
+      # zero -- the host namespace is shared, so two services publishing one
+      # port means the stack does not come up, and there was one: woodpecker
+      # and nexus-ws-rs both on 8100. Allocation conflicts need a written
+      # reason in config/estate/port_allocations.yaml. It also cross-checks
+      # Prometheus, where six services named a port belonging to a different
+      # service -- including observatory:8040, which had the platform's audit
+      # log scraped on a port nothing listens on.
+      - name: CMDB network register is current and no port is double-claimed
+        run: python scripts/build_cmdb_network.py --check
+
+      # The Location-to-web-page, Location-to-document and Location-to-AI join,
+      # both directions, with the Job Description seats and the Infinity Shards
+      # power-ups interlinked. It fails when a Location has no doc pack or no
+      # solution pack -- both were 43 of 43 when it was written, and the point
+      # is that adding a Location without documenting it should not be quiet --
+      # and when an AI has no loadable persona, which is the defect that made
+      # The Spark answer in The Observatory's voice for four months.
+      - name: CMDB cross-reference register is current
+        run: python scripts/build_cmdb_crossref.py --check
+
+      # Discovery reads the estate's declarations rather than probing a
+      # network, because in the cloud-only phase there is nothing to probe and
+      # a probe that finds nothing reports an empty estate -- which looks like
+      # a clean result. This does NOT fail on a new detection: discovery
+      # finding something is discovery working, and a gate that goes red every
+      # time it works gets turned off. It fails on a stale report, and on an
+      # ignore entry that matches nothing, because a stale decision in an
+      # ignore file silently widens itself when that id comes back.
+      - name: CMDB discovery report is current
+        run: python scripts/cmdb_discovery.py --check
+
+      # The view over all of it, with the colour flags the owner asked for:
+      # red for a record that is not fully filled in, a gold border with green
+      # inside for complete and ready to go live, amber for the third state the
+      # two-colour brief has nowhere to put. Static on purpose -- it has to be
+      # readable when nothing is running, which in the cloud-only phase is most
+      # of the time.
+      - name: CMDB view page is current
+        run: python scripts/build_cmdb_view.py --check
+
       # tests/test_immune.py is deliberately NOT run here. It was, for one
       # commit, and failed with "No module named pytest": this job installs the
       # handful of packages its static checks need, not the test stack. The

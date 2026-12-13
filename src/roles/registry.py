@@ -180,7 +180,18 @@ class RoleRegistry:
     #: tail fragment that spelling it out would produce reads to the `typos`
     #: hook as a misspelling of "also", which failed pre-commit.ci on PR #1244.
     _RETIRED_DIMENSIONAL_ID = "Dimension" + "al"
-    RENAMED_ROLE_IDS = {_RETIRED_DIMENSIONAL_ID: _RETIRED_DIMENSIONAL_ID + "s"}
+    #: "ChronosSphere / ArcStream" was split into two Locations on 2026-12-12.
+    #: ChronosSphere is the continuing one — it keeps PID-CHR, AID-CHR-01, the
+    #: cron worker and port 8021 — so an operator's assignment or vacancy under
+    #: the combined name belongs to it. Without this entry `_seed_defaults`
+    #: inserts a fresh ChronosSphere row with the default holder and the
+    #: operator's own reassignment is silently replaced, which is the exact
+    #: failure the Dimensionals rename above was written to prevent.
+    _RETIRED_CHRONOS_ID = "ChronosSphere / ArcStream"
+    RENAMED_ROLE_IDS = {
+        _RETIRED_DIMENSIONAL_ID: _RETIRED_DIMENSIONAL_ID + "s",
+        _RETIRED_CHRONOS_ID: "ChronosSphere",
+    }
 
     def _migrate_renamed_role_ids(self) -> None:
         """Carry assignments and history from a retired role id to its new one.

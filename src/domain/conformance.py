@@ -141,12 +141,27 @@ def _registry_refs() -> Dict[str, str]:
 
 
 def _documentation_for(location: str) -> Optional[str]:
-    """A docs pack for this Location, if one exists."""
+    """A docs pack for this Location, if one exists.
+
+    Uses `src.townhall.routing.pack_slug` — the expression the solution packs,
+    the Backlog Routing Register and `scripts/build_action_backlog.py` already
+    share — and **not** `src.domain.model._snake`, which this function used
+    until 2026-12-07.
+
+    `_snake` is a CamelCase-to-snake_case converter, right for generating a
+    database table name and wrong for finding a directory. It splits on case
+    boundaries, so `DocUtari` became `doc-utari`, `TateKing` `tate-king`,
+    `tAimra` `t-aimra` and `VRAR3D` `vrar3-d`. Seven Locations' doc packs
+    therefore read as missing while sitting on disk, and this report said 36 of
+    43 were documented when the answer was 43. A third slug expression for one
+    job is how that happens; there are now two, one for identifiers and one for
+    paths, and this is the path one.
+    """
     if not DOCS_SERVICES.is_dir():
         return None
-    from src.domain.model import _snake
+    from src.townhall.routing import pack_slug
 
-    slug = _snake(location).replace("_", "-")
+    slug = pack_slug(location)
     for candidate in DOCS_SERVICES.iterdir():
         if not candidate.is_dir():
             continue

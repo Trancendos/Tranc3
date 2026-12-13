@@ -55,14 +55,27 @@ def test_every_exemption_carries_a_reason():
 
 
 def test_exemptions_stay_bounded():
-    """Four Locations are genuinely not workers. A fifth needs a conversation.
+    """Five Locations are genuinely not workers. A sixth needs a conversation.
+
+    This said four until 2026-12-12, and the fifth is the conversation it asked
+    for. Arcadia, The Workshop, The Chaos Party and The Citadel each HAVE code,
+    just not in a worker directory. ArcStream has none at all: it was split from
+    "ChronosSphere / ArcStream" that day, and the worker that existed
+    (workers/cron-service/, port 8021) schedules future work, which is
+    ChronosSphere's half. Nothing in this repository replays state.
+
+    The alternative was to give it a worker_path to satisfy the guard, which
+    would point the solution-pack generator, the flow contract and the ownership
+    check at somebody else's code — the exact failure this script's header
+    describes. The exemption is the honest option, and it comes out the day
+    something implements ArcStream.
 
     Arcadia (web/), The Workshop (Forgejo), The Chaos Party (tests/) and
     The Citadel (deploy/) are not FastAPI services, so asking "is it mounted
     or backed by workers/" is the wrong question. If this ever needs to grow,
     that should be a deliberate decision rather than a quiet append.
     """
-    assert len(NON_WORKER_LOCATIONS) == 4, (
+    assert len(NON_WORKER_LOCATIONS) == 5, (
         f"exemption list changed to {sorted(NON_WORKER_LOCATIONS)}; "
         f"widening it weakens the guard -- confirm this is intended"
     )

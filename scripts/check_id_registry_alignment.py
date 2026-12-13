@@ -88,6 +88,223 @@ def _entity_paths() -> dict[str, str]:
     }
 
 
+def _pid_collisions() -> dict[str, list[str]]:
+    """PIDs held by more than one Location.
+
+    A dict keyed by PID — which is what `_entity_paths()` returns and what every
+    other join in the estate uses — silently keeps the last Location to claim a
+    PID and drops the rest. So a collision looks exactly like a correct
+    register, and the count stays right because one Location simply vanishes
+    from the mapping.
+
+    Found on 2026-12-12 splitting "ChronosSphere / ArcStream" in two: the new
+    ArcStream was given the three-letter code "ARC", which Arcadia already held.
+    Both resolved to PID-ARC, every check here passed, and `len()` of the
+    registry still read 43. The identity register had two Locations wearing one
+    identity and no control could see it. This is the control.
+    """
+    from src.entities.platform import PLATFORM_ENTITIES  # noqa: PLC0415
+
+    by_pid: dict[str, list[str]] = {}
+    for name, entity in PLATFORM_ENTITIES.items():
+        pid = getattr(entity, "pid", None)
+        if pid:
+            by_pid.setdefault(pid, []).append(name)
+    return {pid: sorted(names) for pid, names in sorted(by_pid.items()) if len(names) > 1}
+
+
+def _agent_and_bot_collisions() -> dict[str, list[str]]:
+    """SIDs and NIDs held by more than one Location, and AIDs likewise.
+
+    The PID guard above was written on 2026-12-12 and it was not enough. The
+    same split that collided the PIDs also ran an over-broad find/replace
+    across `PLATFORM_ENTITIES.md`, which rewrote **Arcadia's** `SID-ARC-01/02`
+    and `NID-ARC-01..04` to `SID-ARS-*` / `NID-ARS-*` — the codes ArcStream
+    legitimately owns. Two Locations' agents and bots then answered to one set
+    of identities in the canonical document, the PID guard saw nothing because
+    the PIDs were by then correct, and the count still read 44.
+
+    A collision here is not cosmetic: `docs/architecture/ea-workbook/` and the
+    cross-reference register join agents and bots by SID and NID, so a shared
+    code does not read as an error either — it reads as one Location's agents
+    belonging to the other.
+    """
+    from src.entities.platform import PLATFORM_ENTITIES  # noqa: PLC0415
+
+    holders: dict[str, list[str]] = {}
+    for name, entity in PLATFORM_ENTITIES.items():
+        codes = [getattr(entity, "aid", None)]
+        for attr in ("agent_alpha", "agent_beta"):
+            agent = getattr(entity, attr, None)
+            codes.append(getattr(agent, "sid", None) if agent else None)
+        for attr in ("bot_01", "bot_02", "bot_03", "bot_04"):
+            bot = getattr(entity, attr, None)
+            codes.append(getattr(bot, "nid", None) if bot else None)
+        for code in codes:
+            if code:
+                holders.setdefault(code, []).append(name)
+    return {
+        code: sorted(set(names)) for code, names in sorted(holders.items()) if len(set(names)) > 1
+    }
+
+
+def _markdown_identity_drift() -> list[str]:
+    """Identities in `PLATFORM_ENTITIES.md` that disagree with the code.
+
+    This is the control the collision guards above could not be. On
+    2026-12-12 an over-broad find/replace gave **Arcadia's** row ArcStream's
+    `SID-ARS-*` / `NID-ARS-*` codes in the canonical *document*, while
+    `src/entities/platform.py` kept the correct `SID-ARC-*` / `NID-ARC-*`.
+    Both collision guards read the code, so both reported clean: the register
+    was right and the document that every human reads was wrong, which is the
+    harder of the two failures to notice and the one nothing was watching.
+
+    Each table row is matched to its Location by name and every `(XID-...)`
+    code in the row is compared, as a set, against the identities the code
+    gives that Location. Comparing sets rather than columns keeps this working
+    if the table's column order ever changes.
+
+    Every matching row is checked, not the first one per Location. The first
+    draft stopped at one row each and reported clean against the planted
+    Arcadia defect: the worker-map table earlier in the document also names
+    Arcadia, carries only its PID, and so passed — consuming the Location and
+    leaving the entity row with the wrong codes unexamined. A sensor that
+    cannot see its own probe is worth nothing, which is why the probe is run.
+    """
+    import re  # noqa: PLC0415
+
+    from src.entities.platform import PLATFORM_ENTITIES  # noqa: PLC0415
+
+    doc = REPO / "PLATFORM_ENTITIES.md"
+    if not doc.exists():
+        return [f"{doc.name} is missing — it is the canonical document this compares against."]
+
+    code_pattern = re.compile(r"\b((?:PID|AID|SID|NID)-[A-Z0-9]+(?:-\d+)?)\b")
+    failures: list[str] = []
+
+    for line in doc.read_text().splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip().strip("*").strip() for cell in line.strip("|").split("|")]
+        match = next((c for c in cells if c in PLATFORM_ENTITIES), None)
+        if match is None:
+            continue
+        entity = PLATFORM_ENTITIES[match]
+        expected = {entity.pid, entity.aid}
+        for attr in ("agent_alpha", "agent_beta"):
+            agent = getattr(entity, attr, None)
+            if agent is not None:
+                expected.add(agent.sid)
+        for attr in ("bot_01", "bot_02", "bot_03", "bot_04"):
+            bot = getattr(entity, attr, None)
+            if bot is not None:
+                expected.add(bot.nid)
+        expected.discard(None)
+        found = set(code_pattern.findall(line))
+        if not found:
+            continue
+        wrong = found - expected
+        if wrong:
+            failures.append(
+                f"{match}: PLATFORM_ENTITIES.md carries {', '.join(sorted(wrong))}, which "
+                f"src/entities/platform.py does not give this Location "
+                f"(it gives {', '.join(sorted(expected))}). The document every human reads "
+                "disagrees with the register every join uses."
+            )
+    return failures
+
+
+#: Named AIs the estate documents but has issued no AID to.
+#:
+#: Each is the *second* (or later) Lead AI at one of the five multi-AI
+#: Locations. `PLATFORM_ENTITIES.md` gives each such pair a single shared AID —
+#: "Benji Tate & Sam King (AID-TKG-01)" — so the estate names 47 AIs and has
+#: issued 44 identifiers, and a join keyed on AID cannot tell the two apart.
+#: Their dedicated agent pairs DO have their own SIDs and are registered; only
+#: the AIs themselves are unidentified.
+#:
+#: Listed rather than minted. Allocating a canonical identifier to a named
+#: entity is the owner's decision: `docs/governance/REFERENCE-NUMBERING.md`
+#: makes allocation append-only and deliberate, and this session already
+#: produced one identity collision (PID-ARC held by both Arcadia and ArcStream)
+#: by choosing a code without checking. An entry here is a question waiting for
+#: an answer; it is not an exemption that makes the gap acceptable.
+AIS_AWAITING_AN_AID = {
+    "Sam King": "TateKing, alongside Benji Tate (AID-TKG-01)",
+    "Slime": "The Lab, alongside The Dr. (AID-LAB-01)",
+    "Alice Dream": "The Chaos Party, alongside The Mad Hatter (AID-TCP-01)",
+    "The Orb of Orisis": "Infinity, alongside The Guardian (AID-INF-01)",
+    "Ann Porter": "Arcadian Exchange, alongside Clarence Porter (AID-AEX-01)",
+    "George Porter": "Arcadian Exchange, alongside Clarence Porter (AID-AEX-01)",
+    "Edward Porter": "Arcadian Exchange, alongside Clarence Porter (AID-AEX-01)",
+    "James Porter": "Arcadian Exchange, alongside Clarence Porter (AID-AEX-01)",
+}
+
+
+def _unregistered_identities() -> list[str]:
+    """Agents and bots the entity register names that the ID registry does not.
+
+    The ID registry was built one Lead AI per Location and did not keep up with
+    the five Locations that run more than one. It held exactly two agents per
+    Location — 88 rows — while the entity register's `agent_teams` give each
+    additional Lead AI its own dedicated pair, so sixteen agents that CLAUDE.md
+    describes in detail (The Director-S, The White Rabbit, the four extra
+    Porters' Speculator/Trader pairs, and the rest) had no record at all. All
+    176 bots were present; only the agents were missing, because bots are
+    per-Location and agents are per-Lead-AI.
+
+    Found on 2026-12-13 by someone asking whether the agents and bots had all
+    been covered. Nothing had checked, which is why this exists.
+    """
+    import csv as _csv  # noqa: PLC0415
+
+    from src.entities.platform import PLATFORM_ENTITIES  # noqa: PLC0415
+
+    registry_csv = REPO / "src" / "config" / "id_registry.csv"
+    if not registry_csv.exists():
+        return [f"{registry_csv.name} is missing — it is the identity register."]
+    with registry_csv.open(newline="", encoding="utf-8") as handle:
+        known = {row[0] for row in _csv.reader(handle) if row}
+
+    failures: list[str] = []
+    for name, entity in sorted(PLATFORM_ENTITIES.items()):
+        wanted: list[tuple[str, str]] = []
+        for attr in ("agent_alpha", "agent_beta"):
+            agent = getattr(entity, attr, None)
+            if agent is not None:
+                wanted.append((agent.sid, agent.code_name))
+        for attr in ("bot_01", "bot_02", "bot_03", "bot_04"):
+            bot = getattr(entity, attr, None)
+            if bot is not None:
+                wanted.append((bot.nid, bot.code_name))
+        for ai, pair in (getattr(entity, "agent_teams", {}) or {}).items():
+            for slot in ("alpha", "beta"):
+                agent = getattr(pair, slot, None)
+                if agent is not None:
+                    wanted.append((agent.sid, f"{agent.code_name} ({ai}'s pair)"))
+        for code, label in wanted:
+            if code and code not in known:
+                failures.append(
+                    f"{code} ({label}) at {name}: named in src/entities/platform.py with no "
+                    "row in src/config/id_registry.csv. An agent or bot the estate runs and "
+                    "the identity register has never heard of."
+                )
+
+    ais: set[str] = set()
+    for entity in PLATFORM_ENTITIES.values():
+        ais.add(entity.lead_ai)
+        ais.update(getattr(entity, "lead_ais", []) or [])
+    with registry_csv.open(newline="", encoding="utf-8") as handle:
+        named = {row[3] for row in _csv.reader(handle) if len(row) > 3}
+    for ai in sorted(ais - named):
+        if ai not in AIS_AWAITING_AN_AID:
+            failures.append(
+                f"{ai}: a named AI with no row in src/config/id_registry.csv and no entry in "
+                "AIS_AWAITING_AN_AID. Either allocate an AID or record why it has none."
+            )
+    return failures
+
+
 def drift() -> list[str]:
     """Disagreements between the CMDB and the canonical entity register.
 
@@ -98,6 +315,24 @@ def drift() -> list[str]:
     registry, duplicates = _registry_paths()
     entities = _entity_paths()
     failures: list[str] = []
+
+    for pid, names in _pid_collisions().items():
+        failures.append(
+            f"{pid}: held by {len(names)} Locations — {', '.join(names)}. One PID, one "
+            "Location. Every join in the estate keys on the PID, so a shared one does "
+            "not read as an error; it reads as one of the two Locations not existing."
+        )
+
+    failures.extend(_markdown_identity_drift())
+    failures.extend(_unregistered_identities())
+
+    for code, names in _agent_and_bot_collisions().items():
+        failures.append(
+            f"{code}: held by {len(names)} Locations — {', '.join(names)}. One code, one "
+            "holder. The workbook and the cross-reference register join agents and bots "
+            "by SID and NID, so a shared code reads as one Location's agents belonging "
+            "to the other rather than as an error."
+        )
 
     for pid, paths in sorted(duplicates.items()):
         failures.append(

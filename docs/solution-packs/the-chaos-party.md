@@ -243,9 +243,9 @@ actually missing rather than a generic phase 1.
 
 ## 13. Prioritisation — DERIVED
 
-**Criticality 4/10 · Readiness 9/10 → Harvest — built out, below-median dependency; polish and ship**
+**Criticality 4/10 · Readiness 9/10 → Finish first — above-median dependency, above-median readiness**
 
-Classified against the estate's own medians (criticality 4, readiness
+Classified against the estate's own medians (criticality 3.5, readiness
 8 across all 43 Locations), not a fixed threshold — the two axes do not
 share a scale, so one absolute cut-off would bucket almost everything together.
 

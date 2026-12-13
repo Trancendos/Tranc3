@@ -1166,41 +1166,125 @@ PLATFORM_ENTITIES: Dict[str, LocationEntity] = {
         worker_port=None,
         worker_path="src/personality/",
     ),
-    "ChronosSphere / ArcStream": LocationEntity(
-        location="ChronosSphere / ArcStream",
+    # ── ChronosSphere and ArcStream: split 2026-12-12 by the owner ────────────
+    #
+    # These were ONE entity, "ChronosSphere / ArcStream", from the registry's
+    # first version until 2026-12-12, when the owner said plainly that they are
+    # two Locations: "ArcStream and ChronosSphere are 2 separate locations so
+    # they'll need splitting they are both managed by chronos though."
+    #
+    # So the platform has 44 Locations, not 43, and Chronos is Lead AI of two of
+    # them — which is not new in kind: Rocking Ricki leads three (The Lighthouse,
+    # The Warp Tunnel, Warp Radio), Voxx two, Trancendos two.
+    #
+    # The split follows the line the combined entity already drew in its own
+    # fields. It listed two abilities, and they are different jobs:
+    #
+    #   "Temporal Task Prioritization: Shifts task queues by deadlines."
+    #       -> ChronosSphere. Work that has not happened yet: queues, cron,
+    #          calendars, deadlines, time limits. It keeps PID-CHR, AID-CHR-01
+    #          and workers/cron-service/ on 8021, because that worker is a cron
+    #          scheduler and nothing in it rewinds anything.
+    #
+    #   "Temporal Debugging: 'Rewinds' states to pinpoint failure."
+    #       -> ArcStream. Work that has already happened: timelines, run-time
+    #          evaluation, state rollback, Gantt views of what occurred. New
+    #          PID-ARC / AID-ARC-01, and NO worker port, because no worker
+    #          implements it — recorded as not deployed rather than given a
+    #          port it does not answer on.
+    #
+    # The two agents and four bots divide along the same line: The Timekeeper
+    # (backlogs) and Tick-Bot (cron) and Sandglass-Bot (deadlines) are
+    # ChronosSphere's; The Time-Weaver (timeline views), Tock-Bot (run times)
+    # and Pendulum-Bot (rollbacks) are ArcStream's.
+    #
+    # The LocationEntity model requires two agents and four bots each, so one
+    # agent and two bots per side are NEW and are marked below. They follow the
+    # established naming (horology for ChronosSphere, river/current for
+    # ArcStream) and are the owner's to rename.
+    "ChronosSphere": LocationEntity(
+        location="ChronosSphere",
         pillar=Pillar.DEVOPS,
         lead_ai="Chronos",
         abilities=[
             "Temporal Task Prioritization: Shifts task queues by deadlines.",
-            "Temporal Debugging: 'Rewinds' states to pinpoint failure.",
+            "Cadence Enforcement: Holds recurring work to its declared interval.",
         ],
         primary_function="Task, Time and Scheduling Management",
         primes=["Trancendos"],
-        online_mode="Live scheduling; temporal logic application; Time Travel debugging.",
+        online_mode="Live scheduling; temporal logic application; calendar federation.",
         offline_mode="Local scheduling; offline calendar viewing; delayed execution.",
         agent_alpha=Agent(
             "The Timekeeper", "Rearranges task backlogs and priorities to prevent bottlenecks."
         ),
+        # NEW at the split — ChronosSphere kept The Timekeeper and the model
+        # requires a second agent.
         agent_beta=Agent(
-            "The Time-Weaver", "Translates timeline parameters into interactive visual Gantt views."
+            "The Horologist",
+            "Tunes schedules against real run durations so declared intervals stay honest.",
         ),
         bot_01=Bot(
             "Tick-Bot",
             "Triggers routine cron jobs and automated calendar actions across platforms.",
         ),
         bot_02=Bot(
-            "Tock-Bot", "Evaluates run times, flagging processes that run over temporal parameters."
-        ),
-        bot_03=Bot(
-            "Pendulum-Bot",
-            "Manages state changes, supporting task rollbacks during troubleshooting.",
-        ),
-        bot_04=Bot(
             "Sandglass-Bot",
             "Monitors deadlines, safely shutting down operations that exceed time limits.",
         ),
+        # NEW at the split.
+        bot_03=Bot(
+            "Escapement-Bot",
+            "Spaces queued work so a burst of due tasks does not fire at one instant.",
+        ),
+        bot_04=Bot(
+            "Quartz-Bot",
+            "Holds one clock for the estate, reporting drift between a schedule and the wall.",
+        ),
         worker_port=8021,
         worker_path="workers/cron-service/",
+    ),
+    "ArcStream": LocationEntity(
+        location="ArcStream",
+        pillar=Pillar.DEVOPS,
+        lead_ai="Chronos",
+        abilities=[
+            "Temporal Debugging: 'Rewinds' states to pinpoint failure.",
+            "Timeline Rendering: Turns what happened into an interactive sequence.",
+        ],
+        primary_function="Temporal Debugging and Timeline Analysis",
+        primes=["Trancendos"],
+        online_mode="Time Travel debugging; live timeline rendering; state replay.",
+        offline_mode="Replay from recorded state; local timeline viewing; deferred analysis.",
+        agent_alpha=Agent(
+            "The Time-Weaver", "Translates timeline parameters into interactive visual Gantt views."
+        ),
+        # NEW at the split — ArcStream kept The Time-Weaver and the model
+        # requires a second agent.
+        agent_beta=Agent(
+            "The Cartographer of Currents",
+            "Traces one failure back through the states that produced it.",
+        ),
+        bot_01=Bot(
+            "Tock-Bot", "Evaluates run times, flagging processes that run over temporal parameters."
+        ),
+        bot_02=Bot(
+            "Pendulum-Bot",
+            "Manages state changes, supporting task rollbacks during troubleshooting.",
+        ),
+        # NEW at the split.
+        bot_03=Bot(
+            "Eddy-Bot",
+            "Spots where a sequence doubles back on itself, which is what a retry loop looks like.",
+        ),
+        bot_04=Bot(
+            "Delta-Bot",
+            "Reports what changed between two points on a timeline, and nothing that did not.",
+        ),
+        # No worker_port and no worker_path on purpose. ChronosSphere's
+        # cron-service schedules; nothing in this repository replays state. A
+        # port here would be a claim the estate cannot answer, and
+        # 20_network.csv would record it as deployed. It is recorded as not
+        # deployed, which is the measurement.
     ),
     "DevOcity": LocationEntity(
         location="DevOcity",
@@ -1521,7 +1605,15 @@ LOCATION_ABBREVS: Dict[str, str] = {
     "The Citadel": "CTL",
     "Think Tank": "TNK",
     "Turing's Hub": "THB",
-    "ChronosSphere / ArcStream": "CHR",
+    "ChronosSphere": "CHR",
+    # ARS, not ARC: Arcadia already holds PID-ARC. The first attempt at this
+    # split used "ARC" and both Locations resolved to PID-ARC, which neither
+    # this table nor scripts/check_id_registry_alignment.py caught — the
+    # checker compares paths per PID and never asked whether two Locations
+    # share one. It does now. src/library/references.py already records three
+    # colliding name pairs (Arcadia/Arcadian Exchange, TranceFlow/Tranquility,
+    # Warp Tunnel/Warp Radio); Arcadia/ArcStream is the fourth.
+    "ArcStream": "ARS",
     "DevOcity": "DEV",
     # Wellbeing
     "Tranquility": "TRQ",
@@ -1830,7 +1922,8 @@ JOB_DESCRIPTIONS: Dict[str, str] = {
     "The Citadel": "Chief Operations Officer",
     "Think Tank": "Head of Research & Development",
     "Turing's Hub": "Head of AI Entity Creation",
-    "ChronosSphere / ArcStream": "Head of Scheduling & Task Management",
+    "ChronosSphere": "Head of Scheduling & Task Management",
+    "ArcStream": "Head of Temporal Debugging & Timeline Analysis",
     "DevOcity": "Head of DevOps",
     "Tranquility": "Chief Wellbeing Officer",
     "I-Mind": "Head of Emotional Intelligence",

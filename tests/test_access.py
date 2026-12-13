@@ -212,4 +212,7 @@ def test_current_terms_version_matches_all_43_locations_are_subscribable():
     # Sanity check that CURRENT_TERMS_VERSION is a real, non-empty version
     # string and every canonical Location can be subscribed to.
     assert CURRENT_TERMS_VERSION
-    assert len(PLATFORM_ENTITIES) == 43
+    # 44, not 43: the owner split "ChronosSphere / ArcStream" into ChronosSphere
+    # and ArcStream on 2026-12-12. Both are led by Chronos. See the split note in
+    # src/entities/platform.py.
+    assert len(PLATFORM_ENTITIES) == 44

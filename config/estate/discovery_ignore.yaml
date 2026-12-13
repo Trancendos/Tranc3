@@ -1,0 +1,58 @@
+# Discovery detections with a written reason not to act on them.
+#
+# Read by src/cmdb/discovery.py. An entry with no `reason` is not an ignore —
+# the loader drops it — because an ignore without a reason is a silent deletion
+# from the queue, which is the thing this file exists to prevent.
+#
+# The rule is the Backlog Routing Register's: an undecided detection stays in
+# the queue rather than being assigned away by judgement. So this file is short
+# on purpose, and `stale_ignores` in the report names any entry that no longer
+# matches anything — a stale decision silently widens itself the next time that
+# id comes back around.
+#
+# What is deliberately NOT here: the eight undeployed workers, five of which
+# are the Infinity segments (Portal, One, Admin, Shards, Bridge). They are
+# documented in CLAUDE.md's worker map with ports 8042-8045 and 8070 and have
+# no docker-compose.production.yml service at all, so they cannot receive
+# traffic. That is a decision for the owner, not an ignore.
+
+ignored:
+  - detection_id: DET-UNMAPPED-PERSONA-VESPER-NIGHTINGALE
+    reason: >-
+      CLAUDE.md names vesper-nightingale and atlas-meridian explicitly as
+      "internal legacy profiles in src/personality/profiles/; NOT platform
+      entities; unmapped pending future assignment". The detection is correct
+      and the disposition is already recorded in the platform's own naming
+      rules, so it does not need deciding again here. It stops being ignored
+      the day either profile is assigned to a named AI.
+    decided: 2026-12-07
+
+  - detection_id: DET-UNMAPPED-PERSONA-ATLAS-MERIDIAN
+    reason: >-
+      The same CLAUDE.md naming rule as vesper-nightingale above. Both are
+      listed together there, and both stay unmapped pending future assignment.
+    decided: 2026-12-07
+
+  - detection_id: DET-MOUNTED-ROUTER-AEONMIND
+    reason: >-
+      AeonMind is explicitly NOT one of the 43 platform entities — CLAUDE.md
+      devotes a naming rule to saying so and to warning against conflating its
+      Tier 0-5 vocabulary with the platform's. Only the thin Python bridge
+      src/routers/aeonmind.py is live; the Rust/Go/WASM runtime is scanned in
+      CI and is not deployed. A service row for it would put a generic agent
+      framework into a register of this platform's named entities.
+    decided: 2026-12-07
+
+  - detection_id: DET-MOUNTED-ROUTER-TRANCE-ONE
+    reason: >-
+      Trance-One is an orchestration TIER in the Models Matrix (Tier 1,
+      Sovereign), not a Location. Its router exposes the tier's own surface.
+      Registering a tier as a service would make the Models Matrix and the
+      service inventory describe each other.
+    decided: 2026-12-07
+
+  - detection_id: DET-MOUNTED-ROUTER-T2ANCE
+    reason: >-
+      T2ance is the Tier-2 (Primes) orchestration tier, for the same reason as
+      Trance-One above.
+    decided: 2026-12-07
