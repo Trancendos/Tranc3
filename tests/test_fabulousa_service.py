@@ -3,6 +3,7 @@
 No network: Penpot and Figma calls are replaced. Penpot is the primary backend and Figma only an
 optional fallback, so the offline tests also prove the service works with neither configured.
 """
+
 import importlib.util
 import sys
 from pathlib import Path
@@ -64,8 +65,10 @@ def test_status_with_penpot_up(client, worker, monkeypatch):
 
 
 def test_routes_refuse_a_missing_or_wrong_secret(client):
-    assert client.get("/fabulousa/projects").status_code in (401, 403)
-    assert client.get("/fabulousa/projects", headers={"x-internal-secret": "wrong"}).status_code == 403
+    assert client.get("/fabulousa/projects").status_code == 403
+    assert (
+        client.get("/fabulousa/projects", headers={"x-internal-secret": "wrong"}).status_code == 403
+    )
 
 
 def test_projects_offline_returns_degraded_without_raising(client, worker, monkeypatch):
@@ -96,7 +99,9 @@ def test_assets_offline_is_degraded_and_empty(client, worker, monkeypatch):
 
 def test_create_project_returns_503_when_penpot_is_down(client, worker, monkeypatch):
     _penpot_down(worker, monkeypatch)
-    assert client.post("/fabulousa/projects", headers=HEADERS, json={"name": "x"}).status_code == 503
+    assert (
+        client.post("/fabulousa/projects", headers=HEADERS, json={"name": "x"}).status_code == 503
+    )
 
 
 def test_create_project_validates_the_name(client):
@@ -111,5 +116,5 @@ def test_export_rejects_an_unknown_format(client):
 def test_figma_without_token_raises_a_clear_error(worker):
     import asyncio
 
-    with pytest.raises(RuntimeError):
+    with pytest.raises(RuntimeError, match="FIGMA_TOKEN not set"):
         asyncio.run(worker._figma_get("/me"))
