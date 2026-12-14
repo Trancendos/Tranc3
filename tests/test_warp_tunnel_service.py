@@ -3,6 +3,7 @@
 Every test runs against a temporary SQLite file and a temporary quarantine folder: the module's
 DB_PATH and QUARANTINE_DIR are redirected after import, so nothing is written under the worker.
 """
+
 import importlib.util
 import sys
 from pathlib import Path
