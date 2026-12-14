@@ -161,7 +161,8 @@ def test_stats_group_by_threat_level(client):
 def test_metrics_text_counts_requests(client):
     # The route returns a plain str, which FastAPI serialises as a JSON string.
     def counter(text, name):
-        line = next(ln for ln in text.splitlines() if ln.startswith(name + " "))
+        line = next((ln for ln in text.splitlines() if ln.startswith(name + " ")), None)
+        assert line is not None, f"metric {name} missing from /metrics"
         return float(line.split()[1])
 
     before = counter(client.get("/metrics").json(), "requests_total")
