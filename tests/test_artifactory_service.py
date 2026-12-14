@@ -2,10 +2,10 @@
 
 No network: the Zot and Gitea calls are replaced, and the local artifact folder is a temp dir.
 """
+
 import importlib.util
-import os
+import logging
 import sys
-import tempfile
 from pathlib import Path
 
 import pytest
@@ -61,8 +61,12 @@ def test_status_when_zot_is_up(client, worker, monkeypatch):
 
 
 def test_internal_routes_need_the_secret(client):
-    assert client.get("/artifactory/repositories").status_code in (401, 403)
-    assert client.get("/artifactory/repositories", headers={"x-internal-secret": "wrong"}).status_code == 403
+    # The worker passes mismatch_status=403, so a missing header is exactly 403.
+    assert client.get("/artifactory/repositories").status_code == 403
+    assert (
+        client.get("/artifactory/repositories", headers={"x-internal-secret": "wrong"}).status_code
+        == 403
+    )
 
 
 def test_list_repositories_from_zot(client, worker, monkeypatch):
@@ -73,6 +77,7 @@ def test_list_repositories_from_zot(client, worker, monkeypatch):
     body = client.get("/artifactory/repositories", headers=HEADERS).json()
     assert body["source"] == "zot"
     assert body["total"] == 2
+    assert {r["name"] for r in body["repositories"]} == {"a/app", "b/lib"}
 
 
 def test_search_falls_back_to_local_files(client, worker, monkeypatch, tmp_path):
@@ -94,12 +99,19 @@ def test_search_filters_zot_results_case_insensitively(client, worker, monkeypat
     monkeypatch.setattr(worker, "_zot_get", catalog)
     body = client.get("/artifactory/search?q=TEAM", headers=HEADERS).json()
     assert body["total"] == 2
+    assert {r["name"] for r in body["results"]} == {"Team/App", "team/lib"}
 
 
-def test_pull_is_logged_not_executed_and_sanitised(client):
-    r = client.post("/artifactory/pull", headers=HEADERS, json={"image": "app:1\nforged", "repo": "r"})
+def test_pull_is_logged_not_executed_and_sanitised(client, caplog):
+    with caplog.at_level(logging.INFO, logger="artifactory-service"):
+        r = client.post(
+            "/artifactory/pull", headers=HEADERS, json={"image": "app:1\nforged", "repo": "r"}
+        )
     assert r.status_code == 200
     assert r.json()["logged"] is True
+    line = next(rec.getMessage() for rec in caplog.records if "pull requested" in rec.getMessage())
+    assert "forged" in line
+    assert "\n" not in line
 
 
 @pytest.mark.parametrize("path", ["/v2/../etc/passwd", "/v2/other", "/etc/passwd"])
