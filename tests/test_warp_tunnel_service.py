@@ -106,7 +106,7 @@ def test_scan_rejects_oversized_files(client, worker, monkeypatch):
 
 
 def test_routes_need_the_secret(client):
-    assert client.get("/stats").status_code in (401, 403)
+    assert client.get("/stats").status_code == 401
     assert client.get("/stats", headers={"x-internal-secret": "wrong"}).status_code == 401
 
 
@@ -159,6 +159,13 @@ def test_stats_group_by_threat_level(client):
 
 
 def test_metrics_text_counts_requests(client):
+    # The route returns a plain str, which FastAPI serialises as a JSON string.
+    def counter(text, name):
+        line = next(ln for ln in text.splitlines() if ln.startswith(name + " "))
+        return float(line.split()[1])
+
+    before = counter(client.get("/metrics").json(), "requests_total")
     client.get("/stats", headers=HEADERS)
-    text = client.get("/metrics").text
-    assert "requests_total" in text and "uptime_seconds" in text
+    after = client.get("/metrics").json()
+    assert counter(after, "requests_total") > before
+    assert "uptime_seconds" in after
